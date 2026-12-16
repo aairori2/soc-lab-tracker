@@ -44,7 +44,7 @@ After freeze-drying and carbon analysis, each sample gets a **Carbon Results** p
 
 ### 1. From % C to carbon stock
 
-Inputs: dry mass of each fraction, % C for each fraction and the bulk soil (replicates separated by commas), DOM in mg C/L, bulk density and depth. Part II soil mass, DOM volume and the OPOM/MAOM cup tares come from the protocol steps.
+Inputs: dry mass of each fraction, % C for each fraction and the bulk soil (replicates separated by commas), DOM in mg C/L, bulk density and depth. The Part I and Part II soil weights (steps 1 and 8), DOM volume (step 18) and the OPOM/MAOM cup tares (steps 28 and 27) come from the protocol steps and show in Carbon Results, where they can be edited.
 
 | Step | Formula |
 |---|---|
@@ -57,7 +57,8 @@ Inputs: dry mass of each fraction, % C for each fraction and the bulk soil (repl
 Two details matter:
 
 - **% C of a fraction is not carbon in the soil.** MAOM at 2.1 % C is about 2.2 g C/kg soil once you weight it by how much of the soil is MAOM, not 21. Graphing % C of the fraction makes MAOM look richer than the bulk soil.
-- **The Part II subsample.** Dry FPOM is removed from the whole 20 g, then 10 g of what is left goes on. So that 10 g stands for 10 × 20 ÷ (20 − dry FPOM mass) g of original soil, and every later fraction is scaled to that.
+- **One FPOM.** Dry and wet FPOM are separated by different methods but combined and analyzed together, so FPOM has one dry mass and one % C.
+- **The Part II subsample.** Dry FPOM is removed from the whole 20 g, then 10 g of what is left goes on. So that 10 g stands for 10 × 20 ÷ (20 − dry FPOM mass) g of original soil, and DOM, OPOM and MAOM are scaled to that. If the dry FPOM mass before combining is entered (optional), the FPOM share is exact: dry ÷ 20 + wet ÷ that scaled soil. If it is left blank, FPOM is shared over the Part I soil, which is exact when all the Part I soil goes on to Part II and slightly understates the wet part when only a subsample does. The app says so when that happens.
 
 ### 2. Checks
 

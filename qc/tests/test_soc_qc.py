@@ -41,7 +41,7 @@ def test_clean_sample_matches_hand_calculation(out):
     assert f["BULK"]["stock_mg_ha"] == pytest.approx(9.0 * 1.45 * 15 * 0.1)  # 19.575
     assert f["MAOM"]["c_g_kg"] == pytest.approx(2.10 * 10 * 1.05 / sub_equiv)
     assert f["DOM"]["c_g_kg"] == pytest.approx(40 * 0.1 / sub_equiv)
-    assert r["carbon_recovery"] == pytest.approx(0.9554, abs=1e-3)
+    assert r["carbon_recovery"] == pytest.approx(0.9720, abs=1e-3)
     assert r["mass_recovery"] == pytest.approx(0.9770, abs=1e-3)
     assert checks(out, "S01") == set()
 
