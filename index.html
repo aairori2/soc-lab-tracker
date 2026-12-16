@@ -543,6 +543,20 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
 .detail-stat-label { font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; font-family: var(--font-mono); }
 .detail-stat-val { font-size: 0.9rem; color: var(--text); margin-top: 0.1rem; }
 
+/* Carbon results panel */
+.carbon-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; margin-bottom: 1rem; }
+.carbon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.5rem 1rem; margin-bottom: 0.9rem; }
+.carbon-field { display: flex; flex-direction: column; gap: 0.2rem; }
+.carbon-field span { font-size: 0.74rem; color: var(--text-mid); }
+.carbon-field input { font-size: 0.85rem; padding: 0.3rem 0.6rem; font-family: var(--font-mono); }
+.carbon-help { font-size: 0.76rem; color: var(--text-dim); margin: 0 0 0.8rem; }
+.carbon-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-family: var(--font-mono); margin-bottom: 0.8rem; }
+.carbon-table th, .carbon-table td { text-align: right; padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--border); }
+.carbon-table th:first-child, .carbon-table td:first-child { text-align: left; }
+.carbon-flags { list-style: none; padding: 0; margin: 0; font-size: 0.8rem; }
+.carbon-flags li { padding: 0.35rem 0.5rem; border-left: 3px solid var(--clay); margin-bottom: 0.3rem; background: var(--clay-dim); }
+.carbon-ok { font-size: 0.8rem; color: var(--green-lt); }
+
 /* Protocol parts */
 .protocol-part {
   margin-bottom: 1rem;
@@ -1741,6 +1755,15 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
           </div>
 
           <div class="exp-export-card">
+            <div class="exp-export-icon">🧪</div>
+            <div class="exp-export-info">
+              <div class="exp-export-name">CSV — Carbon Results</div>
+              <div class="exp-export-desc">One row per sample and fraction: inputs, replicate carbon values, g C/kg soil and Mg C/ha. This is the input for the QC pipeline in qc/soc_qc.py.</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="exportCarbonCSV()">↓ CSV</button>
+          </div>
+
+          <div class="exp-export-card">
             <div class="exp-export-icon">🐍</div>
             <div class="exp-export-info">
               <div class="exp-export-name">JSON — Full Dataset</div>
@@ -1869,6 +1892,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
   </main>
 </div>
 
+<script src="carbon.js"></script>
 <script>
 /* ══════════════════════════════════════
    PROTOCOL DATA — from Airori 2026
@@ -2431,6 +2455,8 @@ function renderDetail() {
       </div>`;
   });
 
+  html += renderCarbonPanel(sample);
+
   // Danger zone
   html += `
     <div style="margin-top:2rem; padding-top:1rem; border-top:1px solid var(--border);">
@@ -2441,6 +2467,140 @@ function renderDetail() {
 }
 
 function renderView_detail() { renderDetail(); }
+
+/* ══════════════════════════════════════
+   CARBON RESULTS (stock + QC flags)
+   Formulas live in carbon.js
+══════════════════════════════════════ */
+const CARBON_FIELDS = [
+  { key:'site',            label:'Site',                                   type:'text',   placeholder:'e.g. SH' },
+  { key:'depthTopCm',      label:'Depth top (cm)',                         type:'number', placeholder:'0' },
+  { key:'depthBottomCm',   label:'Depth bottom (cm)',                      type:'number', placeholder:'15' },
+  { key:'bulkDensity',     label:'Bulk density (g/cm³)',                   type:'number', placeholder:'e.g. 1.45' },
+  { key:'coarseFrag',      label:'Coarse fragments (0–1, optional)',       type:'number', placeholder:'0' },
+  { key:'dryFpomMassG',    label:'Dry FPOM dry mass (g)',                  type:'number', placeholder:'e.g. 0.0400' },
+  { key:'wetFpomMassG',    label:'Wet FPOM dry mass (g)',                  type:'number', placeholder:'e.g. 0.1200' },
+  { key:'opomGrossG',      label:'OPOM cup + dry sample (g)',              type:'number', placeholder:'cup tare from step 28 is subtracted' },
+  { key:'maomGrossG',      label:'MAOM cup + dry sample (g)',              type:'number', placeholder:'cup tare from step 27 is subtracted' },
+  { key:'bulkC',           label:'Bulk soil % C (reps)',                   type:'text',   placeholder:'e.g. 0.90, 0.91, 0.89' },
+  { key:'dryFpomC',        label:'Dry FPOM % C (reps)',                    type:'text',   placeholder:'e.g. 30.1' },
+  { key:'wetFpomC',        label:'Wet FPOM % C (reps)',                    type:'text',   placeholder:'e.g. 20.4' },
+  { key:'domC',            label:'DOM mg C/L (reps)',                      type:'text',   placeholder:'e.g. 40.2, 39.8' },
+  { key:'opomC',           label:'OPOM % C (reps)',                        type:'text',   placeholder:'e.g. 0.35' },
+  { key:'maomC',           label:'MAOM % C (reps)',                        type:'text',   placeholder:'e.g. 2.10, 2.08' },
+];
+
+function stepFieldValue(sample, partId, stepN, key) {
+  const state = sample.steps?.[partId]?.[stepN];
+  if (!state) return null;
+  const v = (state.values && state.values[key]) ?? state.value;
+  return v === '' || v === undefined ? null : v;
+}
+
+function numOrNull(v) {
+  if (v === null || v === undefined || v === '') return null;
+  const n = parseFloat(v);
+  return Number.isFinite(n) ? n : null;
+}
+
+/** Gather everything the carbon calculation needs from one sample. */
+function buildCarbonInput(sample) {
+  const r = sample.results || {};
+  const top = numOrNull(r.depthTopCm) || 0;
+  const bottom = numOrNull(r.depthBottomCm);
+  const opomTare = numOrNull(stepFieldValue(sample, 'III', 28, 'opom_cup_tare_g'));
+  const maomTare = numOrNull(stepFieldValue(sample, 'III', 27, 'maom_cup_tare_g'));
+  const opomGross = numOrNull(r.opomGrossG);
+  const maomGross = numOrNull(r.maomGrossG);
+  return {
+    site: r.site || '',
+    depthTopCm: top,
+    depthBottomCm: bottom,
+    totalSoilG: sample.weight,
+    subsampleG: numOrNull(stepFieldValue(sample, 'IIA', 8, 'iia_soil_weight_g')),
+    bulkDensity: numOrNull(r.bulkDensity),
+    depthCm: bottom !== null ? bottom - top : null,
+    coarseFrag: numOrNull(r.coarseFrag) || 0,
+    domVolumeMl: numOrNull(stepFieldValue(sample, 'IIB', 18, 'dom_volume_ml')),
+    fractions: {
+      BULK:     { cReps: r.bulkC },
+      DRY_FPOM: { massG: numOrNull(r.dryFpomMassG), cReps: r.dryFpomC },
+      WET_FPOM: { massG: numOrNull(r.wetFpomMassG), cReps: r.wetFpomC },
+      DOM:      { cReps: r.domC },
+      OPOM:     { massG: opomGross !== null && opomTare !== null ? opomGross - opomTare : null, cReps: r.opomC },
+      MAOM:     { massG: maomGross !== null && maomTare !== null ? maomGross - maomTare : null, cReps: r.maomC },
+    },
+  };
+}
+
+function saveResultField(sampleId, key, value) {
+  const sample = getSample(sampleId);
+  if (!sample) return;
+  if (!sample.results) sample.results = {};
+  sample.results[key] = value;
+  saveSample(sample);
+  renderDetail();
+}
+
+function fmt(x, d) {
+  return x === null || x === undefined || !Number.isFinite(x) ? '—' : x.toFixed(d);
+}
+
+function renderCarbonPanel(sample) {
+  const r = sample.results || {};
+  const anyEntered = CARBON_FIELDS.some(f => r[f.key] !== undefined && r[f.key] !== '');
+  const input = buildCarbonInput(sample);
+  const calc = SOCCarbon.computeCarbon(input);
+
+  let html = `
+    <p class="section-label" style="margin-top:1.2rem">Carbon Results</p>
+    <div class="carbon-panel">
+      <p class="carbon-help">Enter analyzer results after freeze-drying. Separate replicates with commas.
+        Part II soil mass, DOM volume and the OPOM/MAOM cup tares come from the protocol steps above.
+        Carbon is converted to g C per kg soil using each fraction's mass, then to a stock in Mg C/ha.</p>
+      <div class="carbon-grid">
+        ${CARBON_FIELDS.map(f => `
+          <label class="carbon-field">
+            <span>${f.label}</span>
+            <input type="${f.type}" step="any" value="${escHtml(String(r[f.key] ?? ''))}"
+              placeholder="${escHtml(f.placeholder)}"
+              onchange="saveResultField('${sample.id}','${f.key}',this.value)">
+          </label>`).join('')}
+      </div>`;
+
+  if (!anyEntered) {
+    html += `<p class="carbon-help" style="margin:0">No results entered yet.</p></div>`;
+    return html;
+  }
+
+  html += `
+      <table class="carbon-table">
+        <thead><tr><th>Fraction</th><th>Mean C</th><th>Reps</th><th>CV %</th><th>Mass share</th><th>g C/kg soil</th><th>Mg C/ha</th></tr></thead>
+        <tbody>
+          ${SOCCarbon.FRACTIONS.map(({ key, label, unit }) => {
+            const f = calc.fractions[key];
+            return `<tr>
+              <td>${label}</td>
+              <td>${fmt(f.cMean, key === 'DOM' ? 1 : 2)} ${f.cMean === null ? '' : unit}</td>
+              <td>${f.n}</td>
+              <td>${fmt(f.cvPct, 1)}</td>
+              <td>${f.proportion === null || key === 'BULK' ? '—' : (f.proportion * 100).toFixed(2) + ' %'}</td>
+              <td>${fmt(f.cGkg, 2)}</td>
+              <td>${fmt(f.stockMgHa, 2)}</td>
+            </tr>`;
+          }).join('')}
+          <tr><td>Recovery</td><td colspan="3"></td>
+            <td>${calc.massRecovery === null ? '—' : (calc.massRecovery * 100).toFixed(1) + ' % mass'}</td>
+            <td colspan="2">${calc.carbonRecovery === null ? '—' : (calc.carbonRecovery * 100).toFixed(1) + ' % of bulk C'}</td></tr>
+        </tbody>
+      </table>`;
+
+  html += calc.flags.length
+    ? `<ul class="carbon-flags">${calc.flags.map(f => `<li><strong>${escHtml(f.check)}</strong> · ${escHtml(f.message)}</li>`).join('')}</ul>`
+    : `<div class="carbon-ok">✓ All carbon checks passed</div>`;
+  html += `</div>`;
+  return html;
+}
 
 /* ══════════════════════════════════════
    STEP INTERACTIONS
@@ -3668,6 +3828,38 @@ function exportCSV() {
   toast('✓ CSV downloaded');
 }
 
+/* CSV — carbon results (input for qc/soc_qc.py) */
+function exportCarbonCSV() {
+  const samples = getSamples().filter(s => s.results && Object.keys(s.results).length);
+  if (!samples.length) { toast('⚠ No carbon results entered yet'); return; }
+
+  const headers = [
+    'sample_id','site','depth_top_cm','depth_bottom_cm','bulk_density_g_cm3','coarse_frag_frac',
+    'total_soil_g','subsample_g','dom_volume_ml',
+    'fraction','fraction_mass_g','c_reps','c_mean','c_g_per_kg_soil','stock_mg_ha'
+  ];
+  const rows = [];
+  samples.forEach(s => {
+    const input = buildCarbonInput(s);
+    const calc = SOCCarbon.computeCarbon(input);
+    SOCCarbon.FRACTIONS.forEach(({ key }) => {
+      const f = calc.fractions[key];
+      const reps = SOCCarbon.parseReps(input.fractions[key].cReps);
+      rows.push([
+        s.id, input.site, input.depthTopCm ?? '', input.depthBottomCm ?? '',
+        input.bulkDensity ?? '', input.coarseFrag ?? '',
+        input.totalSoilG ?? '', input.subsampleG ?? '', input.domVolumeMl ?? '',
+        key, f.massG === null ? '' : SOCCarbon.round(f.massG, 4), reps.join(';'),
+        f.cMean === null ? '' : SOCCarbon.round(f.cMean, 4),
+        f.cGkg === null ? '' : SOCCarbon.round(f.cGkg, 4),
+        f.stockMgHa === null ? '' : SOCCarbon.round(f.stockMgHa, 4),
+      ]);
+    });
+  });
+  downloadCSV('soc_carbon_results_' + dateStamp() + '.csv', headers, rows);
+  toast('✓ Carbon results CSV downloaded');
+}
+
 /* CSV — step log */
 function exportStepLog() {
   const samples = getSamples();
@@ -3722,6 +3914,8 @@ function exportJSON() {
       notes: s.notes || null,
       dom_volume_ml: s.steps['IIB']?.[18]?.value || null,
       sonication_volume_ml: s.steps['III']?.[25]?.value || null,
+      results: s.results || null,
+      carbon: s.results ? SOCCarbon.computeCarbon(buildCarbonInput(s)) : null,
       steps: s.steps
     }))
   };

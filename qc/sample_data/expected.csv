@@ -1,0 +1,7 @@
+site,depth_top_cm,depth_bottom_cm,fraction,expected_c,expected_sd,source
+SH,0,15,BULK,0.90,0.10,example values; replace with your site history
+SH,0,15,DRY_FPOM,30.0,5.0,example values; replace with your site history
+SH,0,15,WET_FPOM,20.0,4.0,example values; replace with your site history
+SH,0,15,DOM,40,8,example values; replace with your site history
+SH,0,15,OPOM,0.35,0.08,example values; replace with your site history
+SH,0,15,MAOM,2.10,0.25,example values; replace with your site history
