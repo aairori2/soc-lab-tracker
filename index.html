@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>SOC Fractionation Tracker</title>
+<title>SOC Lab · Fractionation LIMS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ══════════════════════════════════════
    CSS VARIABLES — Soil Science Palette
@@ -40,9 +40,16 @@
   --text-mid:     #a9b0b9;
   --text-dim:     #7a828d;
 
-  --font-display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-display: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body:    'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:    'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Brand: one color for the logo, primary buttons, focus and the active tab.
+     Swap these four values (and BRAND in the script) to rebrand. */
+  --brand:        #4cb4cf;
+  --brand-hover:  #6cc3da;
+  --brand-dim:    rgba(76,180,207,0.14);
+  --brand-ink:    #06222b;
 
   --radius:       6px;
   --radius-lg:    8px;
@@ -89,6 +96,11 @@
   --text:         #14171b;
   --text-mid:     #4a5260;
   --text-dim:     #747d8a;
+
+  --brand:        #0a6c86;
+  --brand-hover:  #085a70;
+  --brand-dim:    rgba(10,108,134,0.10);
+  --brand-ink:    #ffffff;
 
   --shadow:       0 1px 2px rgba(15,23,42,0.06), 0 8px 24px rgba(15,23,42,0.08);
 }
@@ -1495,7 +1507,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
    UI REFRESH — look only (screen; print styles above are unchanged)
 ══════════════════════════════════════ */
 @media screen {
-  body { line-height: 1.55; font-feature-settings: 'cv11', 'ss01'; }
+  body { line-height: 1.55; }
 
   /* Icons */
   .i { width: 1em; height: 1em; flex-shrink: 0; fill: none; stroke: currentColor;
@@ -1619,13 +1631,78 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
   .page-title { font-size: 1.3rem; }
   .nav-sync { font-size: 0.7rem; }
 }
+
+/* ══════════════════════════════════════
+   BRAND LAYER — one brand color, logo, overview
+══════════════════════════════════════ */
+@media screen {
+  .nav-logo { background: var(--brand); color: var(--brand-ink); width: 32px; height: 32px; font-size: 1.15rem; }
+  .nav-title { font-size: 1rem; font-weight: 600; letter-spacing: -0.015em; }
+  .nav-sub { color: var(--text-dim); }
+  .nav-tab.active { box-shadow: inset 0 -2px 0 var(--brand); }
+  input:focus, select:focus, textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-dim); }
+  .btn-primary, [data-theme="dark"] .btn-primary, :root:not([data-theme]) .btn-primary { background: var(--brand); color: var(--brand-ink); }
+  .btn-primary:hover { background: var(--brand-hover); }
+  .progress-bar-fill { background: var(--brand); }
+  .page-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+  /* Overview */
+  .ov-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--border);
+             border-radius: var(--radius-lg); background: var(--surface); margin-bottom: 1.25rem; overflow: hidden; }
+  .ov-kpi { padding: 1rem 1.1rem; border-left: 1px solid var(--border); }
+  .ov-kpi:first-child { border-left: none; }
+  .ov-kpi-label { font-size: 0.78rem; font-weight: 500; color: var(--text-mid); }
+  .ov-kpi-value { font-size: 2rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0.2rem 0 0.15rem;
+                  font-variant-numeric: tabular-nums; color: var(--text); }
+  .ov-kpi-value.good { color: var(--green); } .ov-kpi-value.warn { color: var(--clay); } .ov-kpi-value.bad { color: var(--red); }
+  .ov-unit { font-size: 0.95rem; font-weight: 500; color: var(--text-mid); letter-spacing: 0; }
+  .ov-kpi-note { font-size: 0.75rem; color: var(--text-dim); }
+
+  .ov-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 1.25rem; margin-bottom: 1.5rem; }
+  .ov-panel { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); padding: 1rem 1.1rem; }
+  .ov-panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin-bottom: 0.8rem; flex-wrap: wrap; }
+  .ov-panel-title { font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; }
+  .ov-panel-sub { font-size: 0.75rem; color: var(--text-dim); }
+  .ov-recent-head { margin-bottom: 0.7rem; align-items: center; }
+
+  .ov-bars { display: flex; flex-direction: column; gap: 0.15rem; }
+  .ov-bar-row { display: grid; grid-template-columns: 7.5rem 1fr 2rem; align-items: center; gap: 0.75rem;
+                padding: 0.35rem 0.4rem; border-radius: var(--radius); color: var(--text); text-align: left; }
+  .ov-bar-row:hover { background: var(--surface2); }
+  .ov-bar-label { font-size: 0.83rem; color: var(--text-mid); }
+  .ov-bar-track { height: 10px; background: var(--surface2); border-radius: 2px; overflow: hidden; }
+  .ov-bar-fill { display: block; height: 100%; background: var(--brand); border-radius: 2px; min-width: 0; }
+  .ov-bar-count { font-size: 0.85rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
+  .ov-review-list { display: flex; flex-direction: column; }
+  .ov-review-row { display: grid; grid-template-columns: auto 1fr auto; gap: 0.6rem; align-items: center; text-align: left;
+                   padding: 0.5rem 0.4rem; border-top: 1px solid var(--border); color: var(--text); }
+  .ov-review-row:first-child { border-top: none; }
+  .ov-review-row:hover { background: var(--surface2); }
+  .ov-review-id { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 500; }
+  .ov-review-checks { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .ov-chip { font-family: var(--font-mono); font-size: 0.66rem; padding: 0.08rem 0.4rem; border-radius: 3px;
+             background: var(--red-dim); color: var(--red); }
+  .ov-review-n { font-size: 0.75rem; color: var(--text-dim); white-space: nowrap; }
+  .ov-more, .ov-empty { font-size: 0.8rem; color: var(--text-dim); padding: 0.5rem 0.4rem; }
+}
+@media screen and (max-width: 1023px) {
+  .ov-grid { grid-template-columns: 1fr; }
+  .ov-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ov-kpi:nth-child(3) { border-left: none; }
+  .ov-kpi:nth-child(n+3) { border-top: 1px solid var(--border); }
+}
+@media screen and (max-width: 480px) {
+  .ov-kpi-value { font-size: 1.6rem; }
+  .ov-bar-row { grid-template-columns: 6rem 1fr 1.6rem; gap: 0.5rem; }
+}
 </style>
 </head>
 <body>
 
 <!-- ══════ ICONS (inline SVG sprite) ══════ -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
-  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M4.5 8.5c2.5-1.6 5-1.6 7.5 0s5 1.6 7.5 0"/><path d="M4.5 13h15"/><path d="M4.5 17.5h9"/><circle cx="17.6" cy="17.5" r="1.4" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></symbol>
   <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.6 18.9A1.4 1.4 0 0 0 5.8 21h12.4a1.4 1.4 0 0 0 1.2-2.1L14 9V3"/><path d="M7.5 15h9"/></symbol>
@@ -1702,12 +1779,12 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
     <div class="nav-brand">
       <span class="nav-logo"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></span>
       <div>
-        <div class="nav-title">SOC Tracker</div>
-        <div class="nav-sub">Fractionation Lab · UNL IANR</div>
+        <div class="nav-title" data-brand="name">SOC Lab</div>
+        <div class="nav-sub" data-brand="product">Fractionation LIMS</div>
       </div>
     </div>
     <div class="nav-tabs">
-      <button class="nav-tab active" data-view="dashboard" onclick="showView('dashboard', this)"><span>Dashboard</span></button>
+      <button class="nav-tab active" data-view="dashboard" onclick="showView('dashboard', this)"><span>Overview</span></button>
       <button class="nav-tab" data-view="today" onclick="showView('today', this)"><span>Today</span></button>
       <button class="nav-tab" data-view="timeline" onclick="showView('timeline', this)"><span>Timeline</span></button>
       <button class="nav-tab" data-view="samples" onclick="showView('samples', this)"><span>Samples</span></button>
@@ -1723,51 +1800,41 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
   <!-- MAIN -->
   <main class="main">
 
-    <!-- ══════ DASHBOARD VIEW ══════ -->
+    <!-- ══════ DASHBOARD VIEW (lab overview) ══════ -->
     <div class="view active" id="view-dashboard">
       <div class="page-header">
         <div>
-          <div class="page-title">Lab Dashboard</div>
-          <div class="page-sub">SOC Sequential Fractionation — 5 fractions, 29 steps</div>
+          <div class="page-title">Lab overview</div>
+          <div class="page-sub" id="ov-sub">Soil organic carbon fractionation</div>
         </div>
-        <button class="btn btn-primary" onclick="openAddModal()"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> New Sample</button>
-      </div>
-
-      <p class="section-label">Status Pipeline</p>
-      <div class="pipeline" id="pipeline-counts"></div>
-
-      <p class="section-label">Fractions</p>
-      <div class="fraction-row">
-        <div class="fraction-card" style="border-color:color-mix(in srgb, var(--gold) 30%, transparent)">
-          <div class="fraction-abbr" style="color:var(--gold)">Dry FPOM</div>
-          <div class="fraction-name">Free Particulate OM (dry)</div>
-          <div class="fraction-cut">&gt;53 μm · electrostatic</div>
-        </div>
-        <div class="fraction-card" style="border-color:color-mix(in srgb, var(--green) 30%, transparent)">
-          <div class="fraction-abbr" style="color:var(--green)">Wet FPOM</div>
-          <div class="fraction-name">Free Particulate OM (wet)</div>
-          <div class="fraction-cut">&gt;53 μm · wet-sieve</div>
-        </div>
-        <div class="fraction-card" style="border-color:color-mix(in srgb, var(--slate) 30%, transparent)">
-          <div class="fraction-abbr" style="color:var(--slate)">DOM</div>
-          <div class="fraction-name">Dissolved Organic Matter</div>
-          <div class="fraction-cut">&lt;0.45 μm · 0.45μm filter</div>
-        </div>
-        <div class="fraction-card" style="border-color:color-mix(in srgb, var(--clay) 30%, transparent)">
-          <div class="fraction-abbr" style="color:var(--clay)">OPOM</div>
-          <div class="fraction-name">Occluded POM</div>
-          <div class="fraction-cut">&gt;20 μm · sonication</div>
-        </div>
-        <div class="fraction-card" style="border-color:color-mix(in srgb, var(--mauve) 30%, transparent)">
-          <div class="fraction-abbr" style="color:var(--mauve)">MAOM</div>
-          <div class="fraction-name">Mineral-Associated OM</div>
-          <div class="fraction-cut">&lt;20 μm · sonication</div>
+        <div class="page-actions">
+          <button class="btn btn-ghost" onclick="openLabReport()"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg> Lab report</button>
+          <button class="btn btn-primary" onclick="openAddModal()"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> New sample</button>
         </div>
       </div>
 
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.7rem;">
-        <p class="section-label" style="margin-bottom:0">Recent Samples</p>
-        <button class="btn btn-ghost btn-sm" onclick="showView('samples', document.querySelector('[data-view=samples]'))">View all →</button>
+      <div class="ov-kpis" id="ov-kpis"></div>
+
+      <div class="ov-grid">
+        <section class="ov-panel">
+          <div class="ov-panel-head">
+            <div class="ov-panel-title">Work in progress by step</div>
+            <div class="ov-panel-sub">Click a step to see its samples</div>
+          </div>
+          <div id="ov-wip"></div>
+        </section>
+        <section class="ov-panel">
+          <div class="ov-panel-head">
+            <div class="ov-panel-title">Needs review</div>
+            <div class="ov-panel-sub">Samples with QC flags on entered results</div>
+          </div>
+          <div id="ov-review"></div>
+        </section>
+      </div>
+
+      <div class="ov-panel-head ov-recent-head">
+        <div class="ov-panel-title">Recent samples</div>
+        <button class="btn btn-ghost btn-sm" onclick="showView('samples', document.querySelector('[data-view=samples]'))">View all</button>
       </div>
       <div id="dashboard-recent"></div>
     </div>
@@ -1949,6 +2016,17 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
         <div class="exp-card" style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
           <input type="file" id="restore-file" accept=".json" style="flex:1;min-width:180px;" onchange="importBackup(this)">
           <div style="font-size:0.75rem;color:var(--text-dim);font-family:var(--font-mono)">⚠ This will overwrite all current data</div>
+        </div>
+      </div>
+
+      <!-- Batch lab report -->
+      <div class="exp-section">
+        <div class="exp-section-header">
+          <div>
+            <div class="exp-section-title">Lab report</div>
+            <div class="exp-section-sub">Branded carbon results and QC summary for all samples with results. Print or save as PDF from the browser.</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openLabReport()"><svg class="i" aria-hidden="true"><use href="#i-printer"/></svg> Open report</button>
         </div>
       </div>
 
@@ -2143,6 +2221,21 @@ const STATUS_STAGES = [
   { id:'analysis',      label:'Analysis',       color:'var(--green-lt)',  dot:'var(--green-lt)' },
   { id:'done',          label:'Done',           color:'var(--gold-lt)',   dot:'var(--gold-lt)' },
 ];
+
+/* ══════════════════════════════════════
+   BRAND — placeholder name and lab, swap here
+══════════════════════════════════════ */
+const BRAND = {
+  name:    'SOC Lab',
+  product: 'Fractionation LIMS',
+  lab:     'Soil Carbon Laboratory',
+  footer:  'SOC Lab · Fractionation LIMS',
+};
+
+function applyBrand() {
+  document.querySelectorAll('[data-brand]').forEach(el => { el.textContent = BRAND[el.dataset.brand] || el.textContent; });
+  document.title = BRAND.name + ' · ' + BRAND.product;
+}
 
 /* ══════════════════════════════════════
    SUPABASE CONFIG
@@ -2391,23 +2484,92 @@ function renderView(id) {
 /* ══════════════════════════════════════
    DASHBOARD
 ══════════════════════════════════════ */
+/* ══════════════════════════════════════
+   LAB OVERVIEW — summary numbers only, from existing data
+══════════════════════════════════════ */
+function hasCarbonResults(sample) {
+  return Object.values(sample.results || {}).some(v => v !== undefined && v !== null && v !== '');
+}
+
+function sampleQC(sample) {
+  if (!hasCarbonResults(sample)) return null;
+  const input = buildCarbonInput(sample);
+  return { input, calc: SOCCarbon.computeCarbon(input) };
+}
+
+function turnaroundDays(sample) {
+  if (!sample.completedAt) return null;
+  const start = sample.dateReceived ? new Date(sample.dateReceived + 'T00:00:00') : new Date(sample.createdAt);
+  const days = (new Date(sample.completedAt) - start) / 86400000;
+  return Number.isFinite(days) && days >= 0 ? days : null;
+}
+
+function median(xs) {
+  if (!xs.length) return null;
+  const a = [...xs].sort((p, q) => p - q), m = Math.floor(a.length / 2);
+  return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+}
+
+function labSummary(samples) {
+  const now = Date.now();
+  const inProgress = samples.filter(s => s.status !== 'done');
+  const notStarted = inProgress.filter(s => s.status === 'received').length;
+  const done30 = samples.filter(s => s.completedAt && now - new Date(s.completedAt) <= 30 * 86400000).length;
+  const tat = samples.map(turnaroundDays).filter(d => d !== null);
+  const qc = samples.map(s => ({ s, q: sampleQC(s) })).filter(x => x.q);
+  const passed = qc.filter(x => x.q.calc.flags.length === 0).length;
+  const byCheck = {};
+  qc.forEach(x => x.q.calc.flags.forEach(f => { byCheck[f.check] = (byCheck[f.check] || 0) + 1; }));
+  return { inProgress: inProgress.length, notStarted, done30, tatMedian: median(tat), tatN: tat.length,
+           qcN: qc.length, qcPassed: passed, qcRate: qc.length ? passed / qc.length : null, qc, byCheck };
+}
+
 function renderDashboard() {
   const samples = getSamples();
+  const sum = labSummary(samples);
+  const sub = document.getElementById('ov-sub');
+  if (sub) sub.textContent = `${BRAND.lab} · ${new Date().toLocaleDateString(undefined, { weekday:'long', month:'long', day:'numeric' })}`;
 
-  // Pipeline counts
+  const kpi = (label, value, note, tone) => `
+    <div class="ov-kpi">
+      <div class="ov-kpi-label">${label}</div>
+      <div class="ov-kpi-value ${tone || ''}">${value}</div>
+      <div class="ov-kpi-note">${note}</div>
+    </div>`;
+  const rateTone = sum.qcRate === null ? '' : sum.qcRate >= 0.9 ? 'good' : sum.qcRate >= 0.7 ? 'warn' : 'bad';
+  document.getElementById('ov-kpis').innerHTML =
+    kpi('In progress', sum.inProgress, `${sum.notStarted} received, not started`) +
+    kpi('Completed, last 30 days', sum.done30, `${samples.filter(s => s.status === 'done').length} completed in total`) +
+    kpi('Median turnaround', sum.tatMedian === null ? '—' : sum.tatMedian.toFixed(1) + '<span class="ov-unit"> days</span>',
+        sum.tatN ? `received to done, ${sum.tatN} sample${sum.tatN !== 1 ? 's' : ''}` : 'no completed samples yet') +
+    kpi('QC pass rate', sum.qcRate === null ? '—' : Math.round(sum.qcRate * 100) + '<span class="ov-unit"> %</span>',
+        sum.qcN ? `${sum.qcPassed} of ${sum.qcN} with results passed every check` : 'no carbon results entered yet', rateTone);
+
+  // Work in progress by step
+  const stages = STATUS_STAGES.filter(st => st.id !== 'done');
   const counts = {};
-  STATUS_STAGES.forEach(s => counts[s.id] = 0);
+  stages.forEach(st => counts[st.id] = 0);
   samples.forEach(s => { if (counts[s.status] !== undefined) counts[s.status]++; });
+  const max = Math.max(1, ...Object.values(counts));
+  document.getElementById('ov-wip').innerHTML = `<div class="ov-bars">` + stages.map(st => `
+    <button class="ov-bar-row" onclick="filterByStatus('${st.id}')">
+      <span class="ov-bar-label">${st.label.replace('\n', ' ')}</span>
+      <span class="ov-bar-track"><span class="ov-bar-fill" style="width:${counts[st.id] / max * 100}%"></span></span>
+      <span class="ov-bar-count">${counts[st.id]}</span>
+    </button>`).join('') + `</div>`;
 
-  const pipelineEl = document.getElementById('pipeline-counts');
-  pipelineEl.innerHTML = STATUS_STAGES.map(stage => `
-    <div class="pipeline-stage ${counts[stage.id] > 0 ? 'has-samples' : ''}"
-         onclick="filterByStatus('${stage.id}')">
-      <div class="pipeline-count" style="color:${stage.color}">${counts[stage.id]}</div>
-      <div class="pipeline-label">${stage.label}</div>
-      <div class="pipeline-dot" style="background:${stage.dot}"></div>
-    </div>
-  `).join('');
+  // Needs review: flagged samples, most flags first
+  const flagged = sum.qc.filter(x => x.q.calc.flags.length).sort((a, b) => b.q.calc.flags.length - a.q.calc.flags.length);
+  document.getElementById('ov-review').innerHTML = flagged.length
+    ? `<div class="ov-review-list">` + flagged.slice(0, 6).map(({ s, q }) => {
+        const checks = [...new Set(q.calc.flags.map(f => f.check))];
+        return `<button class="ov-review-row" onclick="openDetail('${s.id}')">
+          <span class="ov-review-id">${escHtml(s.id)}</span>
+          <span class="ov-review-checks">${checks.map(c => `<span class="ov-chip">${escHtml(c)}</span>`).join('')}</span>
+          <span class="ov-review-n">${q.calc.flags.length} flag${q.calc.flags.length !== 1 ? 's' : ''}</span>
+        </button>`;
+      }).join('') + (flagged.length > 6 ? `<div class="ov-more">and ${flagged.length - 6} more in the lab report</div>` : '') + `</div>`
+    : `<div class="ov-empty">${sum.qcN ? 'Every sample with results passed QC.' : 'QC runs once carbon results are entered on a sample.'}</div>`;
 
   // Recent samples (last 5)
   const recent = samples.slice(0, 5);
@@ -2418,6 +2580,116 @@ function renderDashboard() {
         <div class="empty-title">No samples yet</div>
         <div class="empty-sub">Add your first sample to begin tracking</div>
        </div>`;
+}
+
+/* ══════════════════════════════════════
+   LAB REPORT — printable, branded, all samples with results
+══════════════════════════════════════ */
+const LOGO_SVG = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><path d="M4.5 8.5c2.5-1.6 5-1.6 7.5 0s5 1.6 7.5 0"/><path d="M4.5 13h15"/><path d="M4.5 17.5h9"/><circle cx="17.6" cy="17.5" r="1.4" fill="#fff" stroke="none"/></svg>`;
+
+function buildLabReportHTML(samples) {
+  const sum = labSummary(samples);
+  const n = (x, d) => x === null || x === undefined || !Number.isFinite(x) ? '—' : x.toFixed(d);
+  const today = new Date();
+  const reportNo = 'LR-' + today.toISOString().slice(0, 10).replace(/-/g, '');
+  const rows = sum.qc.map(({ s, q }) => {
+    const b = q.calc.fractions.BULK, depth = q.input.depthCm !== null ? `${q.input.depthTopCm}–${q.input.depthBottomCm}` : '—';
+    const pass = q.calc.flags.length === 0;
+    return `<tr>
+      <td class="mono">${escHtml(s.id)}</td><td>${escHtml(s.label || '')}</td><td>${escHtml(q.input.site || '—')}</td>
+      <td class="num">${depth}</td><td class="num">${n(b.cMean, 2)}</td><td class="num">${n(b.cGkg, 2)}</td>
+      <td class="num">${n(b.stockMgHa, 1)}</td>
+      <td class="num">${q.calc.carbonRecovery === null ? '—' : (q.calc.carbonRecovery * 100).toFixed(0) + ' %'}</td>
+      <td><span class="qc ${pass ? 'pass' : 'fail'}">${pass ? 'Pass' : q.calc.flags.length + ' flag' + (q.calc.flags.length !== 1 ? 's' : '')}</span></td>
+    </tr>`;
+  }).join('');
+  const checkRows = Object.entries(sum.byCheck).sort((a, b) => b[1] - a[1])
+    .map(([c, k]) => `<tr><td class="mono">${escHtml(c)}</td><td class="num">${k}</td></tr>`).join('');
+  const details = sum.qc.filter(x => x.q.calc.flags.length).map(({ s, q }) =>
+    `<li><strong class="mono">${escHtml(s.id)}</strong><ul>${q.calc.flags.map(f => `<li><span class="mono">${escHtml(f.check)}</span> · ${escHtml(f.message)}</li>`).join('')}</ul></li>`).join('');
+
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<title>${escHtml(BRAND.name)} · Carbon report ${reportNo}</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @page { size: letter; margin: 14mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #14171b; font-size: 11px; line-height: 1.45; margin: 0; padding: 24px; }
+  .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0a6c86; padding-bottom: 12px; margin-bottom: 16px; }
+  .brand { display: flex; gap: 10px; align-items: center; }
+  .mark { width: 36px; height: 36px; border-radius: 7px; background: #0a6c86; display: grid; place-items: center; }
+  .brand-name { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  .brand-sub { color: #4a5260; font-size: 11px; }
+  .doc { text-align: right; }
+  .doc-title { font-size: 14px; font-weight: 600; }
+  .doc-meta { color: #4a5260; }
+  h2 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #0a6c86; margin: 18px 0 8px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #d9dde3; border-radius: 6px; }
+  .kpis div { padding: 8px 10px; border-left: 1px solid #d9dde3; }
+  .kpis div:first-child { border-left: none; }
+  .kpis b { display: block; font-size: 16px; font-weight: 600; }
+  .kpis span { color: #4a5260; font-size: 10px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 600; font-size: 10px; color: #4a5260; border-bottom: 1px solid #14171b; padding: 5px 6px; }
+  th.num { text-align: right; }
+  td { padding: 5px 6px; border-bottom: 1px solid #e6e9ed; vertical-align: top; }
+  tr { break-inside: avoid; }
+  .qc { font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 3px; white-space: nowrap; }
+  .qc.pass { background: #e3f1e8; color: #276a43; }
+  .qc.fail { background: #f9e4e3; color: #9e2a26; }
+  .two { display: grid; grid-template-columns: 1fr 2fr; gap: 18px; }
+  ul { margin: 0; padding-left: 16px; } li { margin-bottom: 3px; }
+  .note { color: #4a5260; font-size: 10px; }
+  .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 28px; }
+  .sign div { border-top: 1px solid #14171b; padding-top: 4px; color: #4a5260; font-size: 10px; }
+  footer { margin-top: 20px; padding-top: 8px; border-top: 1px solid #d9dde3; color: #747d8a; font-size: 9.5px; display: flex; justify-content: space-between; }
+  .toolbar { position: sticky; top: 0; background: #f5f6f8; border: 1px solid #d9dde3; border-radius: 6px; padding: 8px 10px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .toolbar button { font: inherit; font-weight: 600; background: #0a6c86; color: #fff; border: 0; border-radius: 5px; padding: 6px 12px; cursor: pointer; }
+  @media print { .toolbar { display: none; } body { padding: 0; } }
+</style></head><body>
+<div class="toolbar"><span>Use Print, then "Save as PDF" for a PDF copy.</span><button onclick="window.print()">Print</button></div>
+<header>
+  <div class="brand"><div class="mark">${LOGO_SVG}</div>
+    <div><div class="brand-name">${escHtml(BRAND.name)}</div><div class="brand-sub">${escHtml(BRAND.lab)}</div></div></div>
+  <div class="doc"><div class="doc-title">Soil organic carbon report</div>
+    <div class="doc-meta">Report ${reportNo} · ${today.toLocaleDateString(undefined, { year:'numeric', month:'long', day:'numeric' })}</div></div>
+</header>
+
+<h2>Summary</h2>
+<div class="kpis">
+  <div><b>${sum.qcN}</b><span>samples with results</span></div>
+  <div><b>${sum.qcRate === null ? '—' : Math.round(sum.qcRate * 100) + ' %'}</b><span>passed every QC check</span></div>
+  <div><b>${sum.inProgress}</b><span>samples still in progress</span></div>
+  <div><b>${sum.tatMedian === null ? '—' : sum.tatMedian.toFixed(1) + ' d'}</b><span>median turnaround</span></div>
+</div>
+
+<h2>Results</h2>
+${rows ? `<table><thead><tr><th>Sample</th><th>Label</th><th>Site</th><th class="num">Depth (cm)</th>
+  <th class="num">Bulk % C</th><th class="num">g C/kg</th><th class="num">Stock (Mg C/ha)</th><th class="num">C recovery</th><th>QC</th></tr></thead>
+  <tbody>${rows}</tbody></table>
+  <p class="note">Bulk soil values. Stock = g C/kg × bulk density × depth × 0.1 × (1 − coarse fragments). C recovery is the sum of the fractions as a share of bulk carbon.</p>`
+  : `<p class="note">No samples have carbon results yet.</p>`}
+
+<div class="two">
+  <div><h2>QC flags by check</h2>
+    ${checkRows ? `<table><thead><tr><th>Check</th><th class="num">Flags</th></tr></thead><tbody>${checkRows}</tbody></table>` : '<p class="note">No flags.</p>'}</div>
+  <div><h2>Flag details</h2>${details ? `<ul>${details}</ul>` : '<p class="note">Every sample with results passed.</p>'}</div>
+</div>
+
+<div class="sign"><div>Analyst / date</div><div>Reviewed by / date</div></div>
+<footer><span>${escHtml(BRAND.footer)}</span><span>Generated ${today.toLocaleString()}</span></footer>
+</body></html>`;
+}
+
+function openLabReport() {
+  const samples = getSamples();
+  if (!samples.length) { toast('⚠ No samples yet'); return; }
+  const win = window.open('', '_blank');
+  if (!win) { toast('⚠ Allow pop-ups to open the report'); return; }
+  win.document.write(buildLabReportHTML(samples));
+  win.document.close();
 }
 
 function filterByStatus(status) {
@@ -3526,7 +3798,7 @@ function renderToday() {
   });
 
   let html = `<div class="print-only" style="margin-bottom:1rem;font-size:0.85rem;color:#555;">
-    Printed: ${new Date().toLocaleString()} · SOC Fractionation Lab · UNL IANR
+    Printed: ${new Date().toLocaleString()} · ${escHtml(BRAND.footer)}
   </div>`;
 
   sorted.forEach(sample => {
@@ -4048,7 +4320,7 @@ function exportJSON() {
 
   const payload = {
     exported_at: new Date().toISOString(),
-    lab: 'SOC Fractionation Lab · UNL IANR',
+    lab: BRAND.lab,
     protocol: 'Airori 2026 — Sequential Fractionation (4 parts, 29 steps)',
     fractions: ['Dry FPOM', 'Wet FPOM', 'DOM', 'OPOM', 'MAOM'],
     sample_count: samples.length,
@@ -4195,7 +4467,7 @@ function buildReportHTML(sample) {
 
   html += `<div class="report-footer">
     <span>Generated: ${new Date().toLocaleString()}</span>
-    <span>SOC Fractionation Tracker · UNL IANR</span>
+    <span>${escHtml(BRAND.footer)}</span>
   </div></div>`;
 
   return html;
@@ -4294,12 +4566,13 @@ function initTheme() {
    INIT
 ══════════════════════════════════════ */
 initTheme();
+applyBrand();
 
 // Show loading state while fetching from Supabase
 document.getElementById('dashboard-recent').innerHTML = `
   <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;
     padding:4rem 1rem;gap:1rem;color:var(--text-dim);">
-    <div style="font-size:2rem;color:var(--gold)"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></div>
+    <div style="font-size:2rem;color:var(--brand)"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></div>
     <div style="font-size:0.875rem">Loading lab data…</div>
   </div>`;
 

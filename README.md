@@ -24,6 +24,10 @@ It helps manage sample status, protocol progress, timestamps, notes, and exports
 - Export data for analysis and reporting.
 - View protocol references and sample details in the browser.
 
+## Branding
+
+The product name, lab name and report footer are placeholders in `BRAND` near the top of the script in `index.html`. The brand color is the four `--brand` variables in the CSS (one set for dark mode, one for light). The logo mark is the `i-logo` symbol. Change those to rebrand; nothing else depends on them.
+
 ## Data Source
 
 The app is connected to Supabase for backend storage and uses browser localStorage as a fallback when network access is unavailable.
