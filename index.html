@@ -51,6 +51,7 @@
   --brand-dim:    rgba(58,125,90,0.18);
   --brand-ink:    #ffffff;
   --brand-text:   #7cbf98;
+  --rail: 60px; --rail-open: 224px; --topbar: 68px;
   --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
 
   --radius:       6px;
@@ -1399,7 +1400,8 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
 
 @media print {
   .topnav, .page-header button, .today-sample-actions,
-  .modal-overlay, #toast, .nav-tabs, .theme-toggle { display: none !important; }
+  .modal-overlay, #toast, .nav-tabs, .theme-toggle, .sidenav, .bg-art { display: none !important; }
+  body { padding-left: 0 !important; }
   body { background: white !important; color: black !important; font-size: 12px; }
   .today-sample-block { border: 1px solid #ccc !important; margin-bottom: 1rem; break-inside: avoid; }
   .today-sample-header { background: #f5f5f5 !important; }
@@ -1763,25 +1765,30 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
 }
 
 /* ══════════════════════════════════════
-   APP SHELL — pages menu, profile menu, demo banner
+   APP SHELL — left sidebar, profile menu, demo banner
 ══════════════════════════════════════ */
 @media screen {
   .topnav { flex-wrap: nowrap; }
-  .nav-menu { position: relative; }
-  .nav-menu-btn { display: inline-flex; align-items: center; gap: 0.45rem; height: 34px; padding: 0 0.75rem;
-                  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
-                  color: var(--text); font-size: 0.875rem; font-weight: 500; white-space: nowrap; }
-  .nav-menu-btn:hover { background: var(--surface2); }
-  .nav-menu-btn .i { width: 15px; height: 15px; color: var(--text-dim); transition: transform 0.15s; }
-  .nav-menu.open .nav-menu-btn .i { transform: rotate(180deg); }
-  .nav-menu .nav-tabs { display: none; position: absolute; top: calc(100% + 6px); left: 0; z-index: 300;
-                        flex-direction: column; gap: 2px; min-width: 220px; width: auto; margin: 0; padding: 0.35rem;
-                        overflow: visible; order: 0; background: var(--bg2); border: 1px solid var(--border);
-                        border-radius: var(--radius-lg); box-shadow: 0 12px 32px rgba(0,0,0,0.28); }
-  .nav-menu.open .nav-tabs { display: flex; }
-  .nav-menu .nav-tabs .nav-tab { width: 100%; text-align: left; padding: 0.5rem 0.75rem; font-size: 0.875rem; box-shadow: none; }
-  .nav-menu .nav-tabs .nav-tab span { display: inline; }
-  .nav-menu .nav-tabs .nav-tab.active { background: var(--brand-dim); color: var(--brand-text); box-shadow: none; }
+  /* Left sidebar: a thin icon rail that slides out with page names on hover, focus or tap */
+  body { padding-left: var(--rail); }
+  .topnav { margin-left: calc(-1 * var(--rail)); padding-left: calc((var(--rail) - 40px) / 2) !important; }
+  .sidenav { position: fixed; top: var(--topbar); left: 0; bottom: 0; z-index: 90; width: var(--rail);
+             display: flex; flex-direction: column; gap: 0.25rem; padding: 0.6rem 0.5rem; overflow: hidden;
+             background: var(--bg2); border-right: 1px solid var(--border);
+             transition: width 0.18s ease, box-shadow 0.18s ease; }
+  .sidenav:hover, .sidenav.open, .sidenav:has(:focus-visible) { width: var(--rail-open); box-shadow: 8px 0 28px rgba(0,0,0,0.22); }
+  .sidenav .nav-tabs { display: flex; flex-direction: column; gap: 2px; width: auto; margin: 0; padding: 0; overflow: visible; order: 0; }
+  .sidenav .nav-tabs .nav-tab, .sidenav-toggle {
+    display: flex; align-items: center; gap: 0.9rem; flex-shrink: 0; width: calc(var(--rail-open) - 1rem); height: 40px;
+    padding: 0 0.6rem 0 calc((var(--rail) - 1rem - 20px) / 2); border-radius: var(--radius);
+    font-family: var(--font-body); font-size: 0.875rem; font-weight: 500; text-transform: none; letter-spacing: 0;
+    color: var(--text-mid); text-align: left; white-space: nowrap; box-shadow: none; }
+  .sidenav .nav-tabs .nav-tab .i, .sidenav-toggle .i { width: 20px; height: 20px; flex-shrink: 0; }
+  .sidenav .nav-tabs .nav-tab span, .sidenav-toggle span { display: inline; opacity: 0; transition: opacity 0.12s; }
+  .sidenav:hover span, .sidenav.open span, .sidenav:has(:focus-visible) span { opacity: 1; }
+  .sidenav .nav-tabs .nav-tab:hover, .sidenav-toggle:hover { background: var(--surface2); color: var(--text); }
+  .sidenav .nav-tabs .nav-tab.active { background: var(--brand-dim); color: var(--brand-text); box-shadow: inset 3px 0 0 var(--brand); }
+  .sidenav-toggle { color: var(--text-dim); margin-bottom: 0.35rem; }
 
   .profile-menu { position: relative; }
   .profile-btn { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
@@ -1809,12 +1816,30 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
   .home-demo { text-align: center; color: var(--text-mid); font-size: 0.85rem; margin-top: 1.5rem; }
   .home-demo:empty { display: none; }
 }
+/* Taller top bar: bigger logo, title and buttons */
+@media screen {
+  .topnav { height: var(--topbar); gap: 1.25rem; padding-right: 1.5rem !important; }
+  .nav-brand { gap: 0.8rem; }
+  .nav-logo { width: 40px; height: 40px; font-size: 1.45rem; border-radius: 8px; }
+  .nav-title { font-size: 1.2rem; }
+  .nav-sub { font-size: 0.8rem; }
+  .nav-actions { gap: 0.8rem; }
+  .nav-sync { font-size: 0.82rem; }
+  .theme-toggle { width: 40px; height: 40px; font-size: 1.1rem; }
+  .profile-btn { width: 40px; height: 40px; }
+  .profile-btn .i { width: 21px; height: 21px; }
+}
 @media screen and (max-width: 1023px) {
-  .topnav { flex-wrap: nowrap; height: 56px; padding-top: 0; }
-  .nav-menu .nav-tabs { width: auto; margin: 0; padding: 0.35rem; overflow: visible; }
+  .topnav { flex-wrap: nowrap; height: var(--topbar); padding-top: 0; }
+}
+@media screen and (hover: hover) {
+  .sidenav-toggle { display: none; }
 }
 @media screen and (max-width: 600px) {
-  .topnav { gap: 0.75rem; }
+  :root { --rail: 52px; --topbar: 60px; }
+  .topnav { gap: 0.75rem; padding-left: 8px !important; padding-right: 0.9rem !important; }
+  .nav-logo { width: 36px; height: 36px; }
+  .nav-title { font-size: 1.05rem; }
   .nav-sub, .nav-sync { display: none; }
 }
 
@@ -1858,6 +1883,56 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
 @media screen and (max-width: 900px) {
   .ov-charts { grid-template-columns: 1fr; }
 }
+
+/* ══════════════════════════════════════
+   PROJECTS and background art
+══════════════════════════════════════ */
+@media screen {
+  .proj-badge { --pc: var(--brand); display: inline-grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px;
+                border-radius: 7px; color: var(--pc); background: color-mix(in srgb, var(--pc) 16%, transparent);
+                border: 1px solid color-mix(in srgb, var(--pc) 35%, transparent); }
+  .proj-badge .i { width: 16px; height: 16px; }
+  .proj-badge.sm { width: 20px; height: 20px; border-radius: 5px; margin-right: 0.45rem; vertical-align: -5px; }
+  .proj-badge.sm .i { width: 12px; height: 12px; }
+  .proj-badge.lg { width: 42px; height: 42px; border-radius: 10px; }
+  .proj-badge.lg .i { width: 24px; height: 24px; }
+  .detail-proj { display: flex; align-items: center; font-size: 0.85rem; color: var(--text-mid); margin-top: 0.35rem; }
+  .proj-select-row { display: flex; gap: 0.5rem; align-items: center; }
+  .proj-select-row select { flex: 1; }
+  .proj-filter { display: inline-flex; align-items: center; gap: 0.1rem; margin: 0; }
+  .proj-filter select { width: auto; max-width: 240px; padding: 0.42rem 0.6rem; font-size: 0.85rem; }
+  .proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+  .proj-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.1rem;
+               display: flex; flex-direction: column; gap: 0.8rem; }
+  .proj-card-head { display: flex; align-items: center; gap: 0.8rem; }
+  .proj-card-title { flex: 1; min-width: 0; }
+  .proj-name { font-weight: 600; font-size: 1rem; color: var(--text); }
+  .proj-meta { font-size: 0.8rem; color: var(--text-dim); }
+  .proj-progress { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.76rem; color: var(--text-dim); }
+  .proj-stages { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .proj-stage { font-size: 0.74rem; color: var(--text-mid); background: var(--surface2); border-radius: 999px; padding: 0.15rem 0.55rem; }
+  .proj-stage b { color: var(--text); font-weight: 600; margin-left: 0.15rem; }
+  .proj-qc { display: flex; gap: 0.75rem; font-size: 0.8rem; color: var(--text-dim); }
+  .proj-qc-pass { color: var(--text-mid); }
+  .proj-qc-flag { color: var(--clay); font-weight: 500; }
+  .proj-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: auto; }
+  .proj-pick { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .proj-pick-btn { width: 38px; height: 38px; border-radius: 8px; display: grid; place-items: center; color: var(--text-mid);
+                   border: 1px solid var(--border); background: var(--surface); }
+  .proj-pick-btn .i { width: 20px; height: 20px; }
+  .proj-pick-btn[aria-pressed="true"] { border-color: var(--brand); color: var(--brand-text); box-shadow: 0 0 0 2px var(--brand-dim); }
+  .proj-swatch { background: var(--pc); }
+  .proj-swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg2), 0 0 0 4px var(--pc); }
+  .proj-preview { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0.8rem; margin-top: 0.4rem;
+                  border: 1px dashed var(--border); border-radius: var(--radius); font-weight: 600; }
+
+  .bg-art { position: fixed; left: var(--rail); right: 0; bottom: 0; height: 40vh; min-height: 220px; z-index: 0;
+            pointer-events: none; color: var(--brand-text); opacity: 0; transition: opacity 0.3s; }
+  .bg-art svg { width: 100%; height: 100%; display: block; }
+  body[data-view="home"] .bg-art { opacity: 0.16; }
+  body[data-view="dashboard"] .bg-art, body[data-view="projects"] .bg-art { opacity: 0.045; }
+  .main { position: relative; z-index: 1; }
+}
 </style>
 </head>
 <body>
@@ -1866,6 +1941,18 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <symbol id="i-logo" viewBox="0 0 24 24"><path d="M9.5 5.5 8.5 3M12 5.5V2.5M14.5 5.5l1-2.5"/><rect x="7" y="5.5" width="10" height="16" rx="1.8"/><path d="M7 10.5h10M7 15.5h10"/><path d="M7 7.3c0-1 .8-1.8 1.8-1.8h6.4c1 0 1.8.8 1.8 1.8v3.2H7Z" fill="currentColor" stroke="none"/><circle cx="10" cy="13" r=".7" fill="currentColor" stroke="none"/><circle cx="13.6" cy="18.4" r=".7" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12C12 8 9.5 5.5 5 5.5c0 4 2.5 6.5 7 6.5Z"/><path d="M12 14.5c0-3.4 2.2-5.5 6-5.5 0 3.4-2.2 5.5-6 5.5Z"/><path d="M7 21h10"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11Z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-beaker" viewBox="0 0 24 24"><path d="M5 3h14M7 3v15a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3V3"/><path d="M7 12h10"/><path d="M10 7h2"/></symbol>
+  <symbol id="i-microscope" viewBox="0 0 24 24"><path d="M4 21h16"/><path d="M8 21v-1.5a5.5 5.5 0 0 1 5.5-5.5"/><path d="m9.5 4.5 3-1.6 4.2 8-3 1.6Z"/><path d="m13.8 12.6 1.4 2.4"/><path d="M11 18h6"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="m9 13 2 2 4-4"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><path d="M12 14v-4M10 2h4M12 2v5M18 7.5l1.5-1.5"/></symbol>
+  <symbol id="i-tubes" viewBox="0 0 24 24"><path d="M7 3v13a2 2 0 0 0 4 0V3M13 3v13a2 2 0 0 0 4 0V3"/><path d="M5.5 3h7M11.5 3h7"/><path d="M7 10h4M13 12h4"/><path d="M4 21h16"/></symbol>
+  <symbol id="i-tray" viewBox="0 0 24 24"><path d="M12 3v11M7.5 9.5 12 14l4.5-4.5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-notebook" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12.5 8h3.5M12.5 12h3.5"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></symbol>
@@ -1890,6 +1977,32 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
 <div class="toast" id="toast"></div>
 
 <!-- ══════ ADD / EDIT SAMPLE MODAL ══════ -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="projectModal-title">New project</span>
+      <button class="modal-close" onclick="closeProjectModal()">×</button>
+    </div>
+    <div class="form-row">
+      <label for="proj-name">Project name *</label>
+      <input type="text" id="proj-name" placeholder="e.g. Sandhills SOC fractionation" autocomplete="off" oninput="renderProjectPreview()">
+    </div>
+    <div class="form-row">
+      <label>Icon</label>
+      <div class="proj-pick" id="proj-icons" role="group" aria-label="Project icon"></div>
+    </div>
+    <div class="form-row">
+      <label>Color</label>
+      <div class="proj-pick" id="proj-colors" role="group" aria-label="Project color"></div>
+    </div>
+    <div class="proj-preview" id="proj-preview"></div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeProjectModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveProject()">Save project</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="addModal">
   <div class="modal">
     <div class="modal-header">
@@ -1903,6 +2016,13 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
     <div class="form-row">
       <label>Sample Label / Site Name</label>
       <input type="text" id="inp-label" placeholder="e.g. Saline Wetland — Site A" autocomplete="off">
+    </div>
+    <div class="form-row">
+      <label for="inp-project">Project</label>
+      <div class="proj-select-row">
+        <select id="inp-project"></select>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="openProjectModal()">New project</button>
+      </div>
     </div>
     <div class="form-grid">
       <div>
@@ -1947,20 +2067,6 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
         <div class="nav-sub" data-brand="product">Fractionation LIMS</div>
       </div>
     </div>
-    <div class="nav-menu" id="nav-menu">
-    <button class="nav-menu-btn" id="nav-menu-btn" onclick="toggleMenu('nav-menu', event)" aria-haspopup="true" aria-expanded="false">
-      <span id="nav-current">Home</span><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg>
-    </button>
-    <div class="nav-tabs" role="menu">
-      <button class="nav-tab active" data-view="home" onclick="showView('home', this)"><span>Home</span></button>
-      <button class="nav-tab" data-view="dashboard" onclick="showView('dashboard', this)"><span>Overview</span></button>
-      <button class="nav-tab" data-view="today" onclick="showView('today', this)"><span>Today</span></button>
-      <button class="nav-tab" data-view="timeline" onclick="showView('timeline', this)"><span>Timeline</span></button>
-      <button class="nav-tab" data-view="samples" onclick="showView('samples', this)"><span>Samples</span></button>
-      <button class="nav-tab" data-view="export" onclick="showView('export', this)"><span>Export</span></button>
-      <button class="nav-tab" data-view="protocol" onclick="showView('protocol', this)"><span>Protocol</span></button>
-    </div>
-    </div>
     <div class="nav-actions">
       <span id="sync-status" class="nav-sync">☁ Connecting…</span>
       <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle light/dark mode" aria-label="Toggle light/dark mode"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
@@ -1982,12 +2088,35 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
       </div>
     </div>
   </nav>
+  <aside class="sidenav" id="sidenav" aria-label="Pages">
+    <button class="sidenav-toggle" onclick="toggleSidenav(event)" aria-expanded="false" title="Show page names"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg><span>Pages</span></button>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-view="home" onclick="showView('home', this)" title="Home"><svg class="i" aria-hidden="true"><use href="#i-beaker"/></svg><span>Home</span></button>
+      <button class="nav-tab" data-view="dashboard" onclick="showView('dashboard', this)" title="Overview"><svg class="i" aria-hidden="true"><use href="#i-microscope"/></svg><span>Overview</span></button>
+      <button class="nav-tab" data-view="projects" onclick="showView('projects', this)" title="Projects"><svg class="i" aria-hidden="true"><use href="#i-flask"/></svg><span>Projects</span></button>
+      <button class="nav-tab" data-view="today" onclick="showView('today', this)" title="Today"><svg class="i" aria-hidden="true"><use href="#i-clipboard"/></svg><span>Today</span></button>
+      <button class="nav-tab" data-view="timeline" onclick="showView('timeline', this)" title="Timeline"><svg class="i" aria-hidden="true"><use href="#i-timer"/></svg><span>Timeline</span></button>
+      <button class="nav-tab" data-view="samples" onclick="showView('samples', this)" title="Samples"><svg class="i" aria-hidden="true"><use href="#i-tubes"/></svg><span>Samples</span></button>
+      <button class="nav-tab" data-view="export" onclick="showView('export', this)" title="Export"><svg class="i" aria-hidden="true"><use href="#i-tray"/></svg><span>Export</span></button>
+      <button class="nav-tab" data-view="protocol" onclick="showView('protocol', this)" title="Protocol"><svg class="i" aria-hidden="true"><use href="#i-notebook"/></svg><span>Protocol</span></button>
+    </div>
+  </aside>
   <div class="demo-banner" id="demo-banner" hidden>
     <strong>Demo mode.</strong> These are 40 made-up Sandhills samples. Nothing you change here is saved.
     <a href="./">Exit demo</a>
   </div>
 
   <!-- MAIN -->
+  <div class="bg-art" aria-hidden="true">
+    <svg viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M0 118 C140 70 300 76 430 104 S720 140 860 96 S1080 62 1200 92" opacity=".55"/>
+      <path d="M0 150 C150 112 300 112 420 138 S700 198 830 150 S1060 108 1200 136"/>
+      <path d="M150 128 l-7 -20 M150 128 l1 -25 M150 128 l8 -19 M154 128 l11 -14"/><path d="M205 124 l-7 -20 M205 124 l1 -25 M205 124 l8 -19 M209 124 l11 -14"/><path d="M262 126 l-7 -20 M262 126 l1 -25 M262 126 l8 -19 M266 126 l11 -14"/><path d="M560 180 l-7 -20 M560 180 l1 -25 M560 180 l8 -19 M564 180 l11 -14"/><path d="M610 172 l-7 -20 M610 172 l1 -25 M610 172 l8 -19 M614 172 l11 -14"/><path d="M905 128 l-7 -20 M905 128 l1 -25 M905 128 l8 -19 M909 128 l11 -14"/><path d="M960 122 l-7 -20 M960 122 l1 -25 M960 122 l8 -19 M964 122 l11 -14"/><path d="M1015 124 l-7 -20 M1015 124 l1 -25 M1015 124 l8 -19 M1019 124 l11 -14"/><path d="M1100 130 l-7 -20 M1100 130 l1 -25 M1100 130 l8 -19 M1104 130 l11 -14"/><path d="M380 140 l-7 -20 M380 140 l1 -25 M380 140 l8 -19 M384 140 l11 -14"/>
+      <path d="M0 214 C200 204 400 222 600 212 S1000 202 1200 214" stroke-dasharray="2 9"/>
+      <path d="M0 238 C220 230 420 246 640 236 S1010 228 1200 238"/>
+      <circle cx="90" cy="262" r="3"/><circle cx="240" cy="288" r="4"/><circle cx="330" cy="258" r="2.5"/><circle cx="470" cy="276" r="3.5"/><circle cx="640" cy="292" r="3"/><circle cx="720" cy="262" r="2.5"/><circle cx="880" cy="284" r="4"/><circle cx="990" cy="266" r="3"/><circle cx="1130" cy="290" r="3.5"/><circle cx="560" cy="250" r="2.5"/><circle cx="170" cy="240" r="3"/><circle cx="1060" cy="244" r="2.5"/>
+    </svg>
+  </div>
   <main class="main">
 
     <!-- ══════ HOME (landing) ══════ -->
@@ -2032,6 +2161,10 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
           <div class="page-sub" id="ov-sub">Soil organic carbon fractionation</div>
         </div>
         <div class="page-actions">
+          <label class="proj-filter" title="Show one project">
+            <span id="ov-proj-badge"></span>
+            <select id="ov-project" onchange="setProjectFilter(this.value)" aria-label="Project"></select>
+          </label>
           <button class="btn btn-ghost" onclick="openLabReport()"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg> Lab report</button>
           <button class="btn btn-primary" onclick="openAddModal()"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> New sample</button>
         </div>
@@ -2294,6 +2427,18 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
         <button class="btn btn-primary" onclick="openAddModal()"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> New Sample</button>
       </div>
       <div id="samples-list"></div>
+    </div>
+
+    <!-- ══════ PROJECTS VIEW ══════ -->
+    <div class="view" id="view-projects">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Projects</div>
+          <div class="page-sub" id="projects-sub">Each project with its samples, progress and QC</div>
+        </div>
+        <button class="btn btn-primary" onclick="openProjectModal()"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> New project</button>
+      </div>
+      <div id="projects-list"></div>
     </div>
 
     <!-- ══════ SAMPLE DETAIL VIEW ══════ -->
@@ -2719,8 +2864,6 @@ function showView(id, btn) {
   if (btn) btn.classList.add('active');
   closeMenus();
   const navBtn = document.querySelector(`.nav-tab[data-view=${id === 'detail' ? 'samples' : id}]`);
-  const cur = document.getElementById('nav-current');
-  if (cur && navBtn) cur.textContent = navBtn.textContent.trim();
   if (!btn && navBtn) navBtn.classList.add('active');
 
   // Update nav active for non-nav-triggered transitions
@@ -2729,6 +2872,7 @@ function showView(id, btn) {
   }
 
   currentView = id;
+  document.body.dataset.view = id;
   renderView(id);
 }
 
@@ -2741,19 +2885,28 @@ function toggleMenu(id, ev) {
   const b = el.querySelector('[aria-expanded]');
   if (b) b.setAttribute('aria-expanded', String(open));
 }
+function toggleSidenav(ev) {
+  if (ev) ev.stopPropagation();
+  const el = document.getElementById('sidenav');
+  const open = !el.classList.contains('open');
+  closeMenus();
+  el.classList.toggle('open', open);
+  el.querySelector('.sidenav-toggle').setAttribute('aria-expanded', String(open));
+}
 function closeMenus() {
-  document.querySelectorAll('.nav-menu.open, .profile-menu.open').forEach(m => {
+  document.querySelectorAll('.sidenav.open, .profile-menu.open').forEach(m => {
     m.classList.remove('open');
     const b = m.querySelector('[aria-expanded]');
     if (b) b.setAttribute('aria-expanded', 'false');
   });
 }
-document.addEventListener('click', e => { if (!e.target.closest('.nav-menu, .profile-menu')) closeMenus(); });
+document.addEventListener('click', e => { if (!e.target.closest('.sidenav-toggle, .profile-menu')) closeMenus(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
 
 function renderView(id) {
   if (id === 'home') renderHome();
   else if (id === 'dashboard') renderDashboard();
+  else if (id === 'projects') renderProjects();
   else if (id === 'today') renderToday();
   else if (id === 'timeline') renderTimeline();
   else if (id === 'export') renderExport();
@@ -2802,6 +2955,186 @@ function labSummary(samples) {
   qc.forEach(x => x.q.calc.flags.forEach(f => { byCheck[f.check] = (byCheck[f.check] || 0) + 1; }));
   return { inProgress: inProgress.length, notStarted, done30, tatMedian: median(tat), tatN: tat.length,
            qcN: qc.length, qcPassed: passed, qcRate: qc.length ? passed / qc.length : null, qc, byCheck };
+}
+
+/* ══════════════════════════════════════
+   PROJECTS — a project name, icon and color on each sample.
+   The name and style travel with the sample (so they sync).
+   Projects with no samples yet are kept in this browser only.
+══════════════════════════════════════ */
+const UNASSIGNED = 'Unassigned';
+const PROJ_KEY = 'soc_projects_v1';
+const PROJECT_ICONS = [
+  { id:'logo', label:'Soil core' }, { id:'beaker', label:'Beaker' }, { id:'flask', label:'Flask' },
+  { id:'tubes', label:'Test tubes' }, { id:'microscope', label:'Microscope' }, { id:'sprout', label:'Plant' },
+  { id:'drop', label:'Water' }, { id:'pin', label:'Field site' }, { id:'layers', label:'Soil layers' },
+];
+const PROJECT_COLORS = {
+  green:'var(--brand)', blue:'var(--series-1)', orange:'var(--series-2)',
+  aqua:'var(--series-3)', yellow:'var(--series-4)', slate:'var(--slate)',
+};
+let projectFilter = 'all';
+let _projectDefs = (() => {
+  try { return DEMO_MODE ? {} : (JSON.parse(localStorage.getItem(PROJ_KEY)) || {}); } catch (_) { return {}; }
+})();
+let _projEdit = null;
+
+function saveProjectDefs() {
+  if (!DEMO_MODE) localStorage.setItem(PROJ_KEY, JSON.stringify(_projectDefs));
+}
+function projectName(sample) {
+  return ((sample && sample.project) || '').trim() || UNASSIGNED;
+}
+function cleanStyle(st) {
+  st = st || {};
+  return { icon: PROJECT_ICONS.some(i => i.id === st.icon) ? st.icon : 'beaker',
+           color: PROJECT_COLORS[st.color] ? st.color : 'green' };
+}
+function projectStyle(name) {
+  if (name === UNASSIGNED) return { icon:'inbox', color:'slate' };
+  if (_projectDefs[name]) return cleanStyle(_projectDefs[name]);
+  const s = _cache.find(x => projectName(x) === name && x.projectStyle);
+  return cleanStyle(s && s.projectStyle);
+}
+function listProjects() {
+  const names = new Set(Object.keys(_projectDefs));
+  let unassigned = false;
+  _cache.forEach(s => { const n = projectName(s); if (n === UNASSIGNED) unassigned = true; else names.add(n); });
+  const out = [...names].sort((a, b) => a.localeCompare(b));
+  if (unassigned) out.push(UNASSIGNED);
+  return out;
+}
+function projectBadge(name, size) {
+  const st = projectStyle(name);
+  return `<span class="proj-badge ${size || ''}" style="--pc:${PROJECT_COLORS[st.color]}" title="${escHtml(name)}"><svg class="i" aria-hidden="true"><use href="#i-${st.icon}"/></svg></span>`;
+}
+function setSampleProject(sample, name) {
+  name = (name || '').trim();
+  if (!name || name === UNASSIGNED) { delete sample.project; delete sample.projectStyle; return; }
+  sample.project = name;
+  sample.projectStyle = projectStyle(name);
+}
+function filteredSamples() {
+  const all = getSamples();
+  return projectFilter === 'all' ? all : all.filter(s => projectName(s) === projectFilter);
+}
+function setProjectFilter(name) {
+  projectFilter = name || 'all';
+  renderDashboard();
+}
+function renderProjectFilter() {
+  const sel = document.getElementById('ov-project');
+  if (!sel) return;
+  const names = listProjects();
+  if (projectFilter !== 'all' && !names.includes(projectFilter)) projectFilter = 'all';
+  sel.innerHTML = `<option value="all">All projects</option>` +
+    names.map(n => `<option value="${escHtml(n)}">${escHtml(n)}</option>`).join('');
+  sel.value = projectFilter;
+  document.getElementById('ov-proj-badge').innerHTML = projectFilter === 'all'
+    ? `<span class="proj-badge sm" style="--pc:var(--text-dim)"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg></span>`
+    : projectBadge(projectFilter, 'sm');
+}
+function fillProjectSelect(selected) {
+  const sel = document.getElementById('inp-project');
+  const names = listProjects().filter(n => n !== UNASSIGNED);
+  sel.innerHTML = `<option value="">No project</option>` +
+    names.map(n => `<option value="${escHtml(n)}">${escHtml(n)}</option>`).join('');
+  sel.value = names.includes(selected) ? selected : '';
+}
+
+function renderProjects() {
+  const names = listProjects();
+  const all = getSamples();
+  const sub = document.getElementById('projects-sub');
+  if (sub) sub.textContent = names.length ? `${names.length} project${names.length !== 1 ? 's' : ''} · ${all.length} sample${all.length !== 1 ? 's' : ''}` : 'Group samples by study to track each one on its own';
+  const el = document.getElementById('projects-list');
+  if (!names.length) {
+    el.innerHTML = `<div class="empty-state">
+      <div class="empty-icon"><svg class="i" aria-hidden="true"><use href="#i-flask"/></svg></div>
+      <div class="empty-title">No projects yet</div>
+      <div class="empty-sub">Make a project, then pick it when you add or edit a sample</div></div>`;
+    return;
+  }
+  el.innerHTML = `<div class="proj-grid">` + names.map(name => {
+    const ss = all.filter(s => projectName(s) === name);
+    const sum = labSummary(ss);
+    const done = ss.filter(s => s.status === 'done').length;
+    const pct = ss.length ? Math.round(ss.reduce((a, s) => a + getProgress(s).pct, 0) / ss.length) : 0;
+    const stages = STATUS_STAGES.map(st => ({ st, n: ss.filter(s => s.status === st.id).length })).filter(x => x.n);
+    const flagged = sum.qcN - sum.qcPassed;
+    const js = escHtml(JSON.stringify(name));
+    return `<article class="proj-card">
+      <div class="proj-card-head">
+        ${projectBadge(name, 'lg')}
+        <div class="proj-card-title"><div class="proj-name">${escHtml(name)}</div>
+          <div class="proj-meta">${ss.length} sample${ss.length !== 1 ? 's' : ''} · ${done} done · ${ss.length - done} in progress</div></div>
+        ${name === UNASSIGNED ? '' : `<button class="btn btn-ghost btn-sm" onclick="openProjectModal(${js})"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg> Edit</button>`}
+      </div>
+      <div class="proj-progress"><div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div><span>${pct}% of protocol steps done</span></div>
+      <div class="proj-stages">${stages.length ? stages.map(x => `<span class="proj-stage">${x.st.label.replace('\n', ' ')} <b>${x.n}</b></span>`).join('') : '<span class="proj-stage">No samples yet</span>'}</div>
+      <div class="proj-qc">${sum.qcN ? `<span class="proj-qc-pass">${sum.qcPassed} passed QC</span>${flagged ? `<span class="proj-qc-flag">${flagged} flagged</span>` : ''}` : '<span>No carbon results yet</span>'}</div>
+      <div class="proj-actions">
+        <button class="btn btn-ghost btn-sm" onclick="projectFilter=${js}; showView('dashboard', document.querySelector('[data-view=dashboard]'))">Open in overview</button>
+        <button class="btn btn-ghost btn-sm" onclick="window._filterProject=${js}; showView('samples', document.querySelector('[data-view=samples]'))">See samples</button>
+      </div>
+    </article>`;
+  }).join('') + `</div>`;
+}
+
+function openProjectModal(name) {
+  const st = name ? projectStyle(name) : { icon:'beaker', color:'green' };
+  _projEdit = { orig: name || null, icon: st.icon, color: st.color };
+  document.getElementById('projectModal-title').textContent = name ? 'Edit project' : 'New project';
+  document.getElementById('proj-name').value = name || '';
+  renderProjectPickers();
+  document.getElementById('projectModal').classList.add('open');
+  setTimeout(() => document.getElementById('proj-name').focus(), 30);
+}
+function closeProjectModal() {
+  document.getElementById('projectModal').classList.remove('open');
+  _projEdit = null;
+}
+function pickProject(kind, value) {
+  _projEdit[kind] = value;
+  renderProjectPickers();
+}
+function renderProjectPickers() {
+  document.getElementById('proj-icons').innerHTML = PROJECT_ICONS.map(i =>
+    `<button type="button" class="proj-pick-btn" aria-pressed="${_projEdit.icon === i.id}" title="${i.label}" aria-label="${i.label}" onclick="pickProject('icon','${i.id}')"><svg class="i" aria-hidden="true"><use href="#i-${i.id}"/></svg></button>`).join('');
+  document.getElementById('proj-colors').innerHTML = Object.keys(PROJECT_COLORS).map(c =>
+    `<button type="button" class="proj-pick-btn proj-swatch" aria-pressed="${_projEdit.color === c}" title="${c}" aria-label="${c}" style="--pc:${PROJECT_COLORS[c]}" onclick="pickProject('color','${c}')"></button>`).join('');
+  renderProjectPreview();
+}
+function renderProjectPreview() {
+  if (!_projEdit) return;
+  const name = document.getElementById('proj-name').value.trim() || 'Project name';
+  document.getElementById('proj-preview').innerHTML =
+    `<span class="proj-badge lg" style="--pc:${PROJECT_COLORS[_projEdit.color]}"><svg class="i" aria-hidden="true"><use href="#i-${_projEdit.icon}"/></svg></span><span>${escHtml(name)}</span>`;
+}
+function saveProject() {
+  const name = document.getElementById('proj-name').value.trim();
+  if (!name) { toast('⚠ Give the project a name'); return; }
+  if (name.toLowerCase() === UNASSIGNED.toLowerCase()) { toast('⚠ Pick another name'); return; }
+  const orig = _projEdit.orig;
+  if (name !== orig && listProjects().includes(name)) { toast('⚠ A project with that name already exists'); return; }
+  const style = { icon: _projEdit.icon, color: _projEdit.color };
+  if (orig && orig !== name) delete _projectDefs[orig];
+  _projectDefs[name] = style;
+  saveProjectDefs();
+  // Carry a rename or a new icon or color onto the samples in the project
+  let changed = 0;
+  getSamples().forEach(s => {
+    const n = projectName(s);
+    if (n !== (orig || name)) return;
+    const before = JSON.stringify([s.project, s.projectStyle]);
+    setSampleProject(s, name);
+    if (JSON.stringify([s.project, s.projectStyle]) !== before) { saveSample(s); changed++; }
+  });
+  if (orig && orig === projectFilter) projectFilter = name;
+  closeProjectModal();
+  toast(`✓ Project ${name} saved${changed ? ` · ${changed} sample${changed !== 1 ? 's' : ''} updated` : ''}`);
+  if (document.getElementById('addModal').classList.contains('open')) fillProjectSelect(name);
+  renderView(currentView);
 }
 
 /* ══════════════════════════════════════
@@ -2922,7 +3255,15 @@ function renderOverviewCharts(samples, sum) {
    DEMO DATA — 40 made-up Sandhills samples for ?demo=1
    Deterministic, so the demo looks the same every time.
 ══════════════════════════════════════ */
+const DEMO_PROJECTS = { SHA:'Sandhills SOC fractionation', SHB:'Sandhills SOC fractionation',
+  SHG:'Grazing exclosure study', SHM:'Meadow and blowout restoration', SHR:'Meadow and blowout restoration' };
+
 function buildDemoSamples() {
+  _projectDefs = {
+    'Sandhills SOC fractionation':    { icon:'logo',   color:'green' },
+    'Grazing exclosure study':        { icon:'sprout', color:'orange' },
+    'Meadow and blowout restoration': { icon:'drop',   color:'blue' },
+  };
   let seed = 20261216;
   const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
   const between = (a, b) => a + (b - a) * rnd();
@@ -2958,6 +3299,7 @@ function buildDemoSamples() {
       dateReceived: iso(received).slice(0, 10), soilType: pick(soils),
       collectionDate: iso(received - between(3, 10) * day).slice(0, 10), notes: 'Demo sample with made-up values.' });
     s.demo = true;
+    setSampleProject(s, DEMO_PROJECTS[site.code]);
     s.status = status;
     s.createdAt = iso(received);
     if (done) s.completedAt = iso(end);
@@ -3030,10 +3372,11 @@ function renderHome() {
 }
 
 function renderDashboard() {
-  const samples = getSamples();
+  const samples = filteredSamples();
   const sum = labSummary(samples);
+  renderProjectFilter();
   const sub = document.getElementById('ov-sub');
-  if (sub) sub.textContent = `${BRAND.lab} · ${new Date().toLocaleDateString(undefined, { weekday:'long', month:'long', day:'numeric' })}`;
+  if (sub) sub.textContent = `${projectFilter === 'all' ? BRAND.lab : projectFilter} · ${new Date().toLocaleDateString(undefined, { weekday:'long', month:'long', day:'numeric' })}`;
 
   const kpi = (label, value, note, tone) => `
     <div class="ov-kpi">
@@ -3102,7 +3445,7 @@ function renderDashboard() {
 ══════════════════════════════════════ */
 const LOGO_SVG = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><path d="M9.5 5.5 8.5 3M12 5.5V2.5M14.5 5.5l1-2.5"/><rect x="7" y="5.5" width="10" height="16" rx="1.8"/><path d="M7 10.5h10M7 15.5h10"/><path d="M7 7.3c0-1 .8-1.8 1.8-1.8h6.4c1 0 1.8.8 1.8 1.8v3.2H7Z" fill="#fff" stroke="none"/><circle cx="10" cy="13" r=".7" fill="#fff" stroke="none"/><circle cx="13.6" cy="18.4" r=".7" fill="#fff" stroke="none"/></svg>`;
 
-function buildLabReportHTML(samples) {
+function buildLabReportHTML(samples, projectLabel) {
   const sum = labSummary(samples);
   const n = (x, d) => x === null || x === undefined || !Number.isFinite(x) ? '—' : x.toFixed(d);
   const today = new Date();
@@ -3169,7 +3512,8 @@ function buildLabReportHTML(samples) {
   <div class="brand"><div class="mark">${LOGO_SVG}</div>
     <div><div class="brand-name">${escHtml(BRAND.name)}</div><div class="brand-sub">${escHtml(BRAND.lab)}</div></div></div>
   <div class="doc"><div class="doc-title">Soil organic carbon report</div>
-    <div class="doc-meta">Report ${reportNo} · ${today.toLocaleDateString(undefined, { year:'numeric', month:'long', day:'numeric' })}</div></div>
+    <div class="doc-meta">Report ${reportNo} · ${today.toLocaleDateString(undefined, { year:'numeric', month:'long', day:'numeric' })}</div>
+    ${projectLabel ? `<div class="doc-meta">Project: ${escHtml(projectLabel)}</div>` : ''}</div>
 </header>
 
 <h2>Summary</h2>
@@ -3199,11 +3543,11 @@ ${rows ? `<table><thead><tr><th>Sample</th><th>Label</th><th>Site</th><th class=
 }
 
 function openLabReport() {
-  const samples = getSamples();
+  const samples = filteredSamples();
   if (!samples.length) { toast('⚠ No samples yet'); return; }
   const win = window.open('', '_blank');
   if (!win) { toast('⚠ Allow pop-ups to open the report'); return; }
-  win.document.write(buildLabReportHTML(samples));
+  win.document.write(buildLabReportHTML(samples, projectFilter === 'all' ? '' : projectFilter));
   win.document.close();
 }
 
@@ -3217,7 +3561,12 @@ function filterByStatus(status) {
 ══════════════════════════════════════ */
 function renderSamples() {
   let samples = getSamples();
-  if (window._filterStatus) {
+  if (window._filterProject) {
+    const name = window._filterProject;
+    samples = samples.filter(s => projectName(s) === name);
+    document.getElementById('samples-count-label').textContent = `Project: ${name} (${samples.length})`;
+    window._filterProject = null;
+  } else if (window._filterStatus) {
     samples = samples.filter(s => s.status === window._filterStatus);
     const stage = STATUS_STAGES.find(s => s.id === window._filterStatus);
     document.getElementById('samples-count-label').textContent = `Filtered: ${stage?.label || ''} (${samples.length})`;
@@ -3258,7 +3607,7 @@ function renderSampleCards(samples) {
       <div class="sample-card" onclick="openDetail('${sample.id}')">
         <div class="sample-id">${escHtml(sample.id)}</div>
         <div class="sample-info">
-          <div class="sample-label">${escHtml(sample.label)}</div>
+          <div class="sample-label">${projectBadge(projectName(sample), 'sm')}${escHtml(sample.label)}</div>
           <div class="sample-meta">${sample.weight}g · ${sample.dateReceived}${sample.soilType ? ' · ' + sample.soilType : ''}</div>
         </div>
         <div>
@@ -3296,6 +3645,7 @@ function renderDetail() {
         <div>
           <div class="detail-id">${escHtml(sample.id)}</div>
           <div class="detail-name">${escHtml(sample.label)}</div>
+          <div class="detail-proj">${projectBadge(projectName(sample), 'sm')}${escHtml(projectName(sample))}</div>
         </div>
         <button class="btn btn-ghost btn-sm" onclick="openEditModal('${sample.id}')"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg> Edit</button>
       </div>
@@ -3784,6 +4134,7 @@ function openAddModal() {
   document.getElementById('addModal-btn').textContent = 'Add Sample';
   document.getElementById('inp-id').disabled = false;
   document.getElementById('inp-date').value = new Date().toISOString().split('T')[0];
+  fillProjectSelect(projectFilter !== 'all' && projectFilter !== UNASSIGNED ? projectFilter : '');
   document.getElementById('addModal').classList.add('open');
 }
 
@@ -3802,6 +4153,7 @@ function openEditModal(sampleId) {
   document.getElementById('inp-type').value   = s.soilType || '';
   document.getElementById('inp-collection-date').value = s.collectionDate || s.collectionYear || '';
   document.getElementById('inp-notes').value  = s.notes || '';
+  fillProjectSelect((s.project || '').trim());
   document.getElementById('addModal').classList.add('open');
 }
 
@@ -3834,6 +4186,7 @@ function addSample() {
     collectionDate: document.getElementById('inp-collection-date').value,
     notes:          document.getElementById('inp-notes').value.trim(),
   });
+  setSampleProject(sample, document.getElementById('inp-project').value);
 
   saveSample(sample);
   closeAddModal();
@@ -3851,6 +4204,7 @@ function saveEditedSample() {
   sample.soilType       = document.getElementById('inp-type').value.trim();
   sample.collectionDate = document.getElementById('inp-collection-date').value || null;
   sample.notes          = document.getElementById('inp-notes').value.trim();
+  setSampleProject(sample, document.getElementById('inp-project').value);
 
   saveSample(sample);
   closeAddModal();
@@ -4839,7 +5193,7 @@ function exportCSV() {
   if (!samples.length) { toast('⚠ No samples to export'); return; }
 
   const headers = [
-    'sample_id','label','soil_type','collection_date','weight_g','date_received',
+    'sample_id','label','project','soil_type','collection_date','weight_g','date_received',
     'status','progress_pct','steps_done','steps_total',
     'part_I_done','part_IIA_done','part_IIB_done','part_III_done',
     'iia_step8_exact_soil_g',
@@ -4862,7 +5216,7 @@ function exportCSV() {
       return (state.values && state.values[key]) || (key ? '' : state.value) || '';
     };
     return [
-      s.id, s.label, s.soilType || '', s.collectionDate || s.collectionYear || '', s.weight,
+      s.id, s.label, s.project || '', s.soilType || '', s.collectionDate || s.collectionYear || '', s.weight,
       s.dateReceived, s.status, prog.pct, prog.done, prog.total,
       partDone(s,'I'), partDone(s,'IIA'), partDone(s,'IIB'), partDone(s,'III'),
       v('IIA', 8,  'iia_soil_weight_g'),
@@ -5201,6 +5555,7 @@ function initTheme() {
 initTheme();
 applyBrand();
 applyDemoChrome();
+document.body.dataset.view = currentView;
 
 // Show loading state while fetching from Supabase
 document.getElementById('dashboard-recent').innerHTML = `
