@@ -44,7 +44,10 @@ It helps manage sample status, protocol progress, timestamps, notes, and exports
 ## Screens
 
 - **Landing page.** The first screen. It names the app, says what it does, shows a one-line lab status, and has large buttons to log a sample, open the overview or print a report.
-- **Top bar and sidebar.** The top bar holds the logo at upper left (it goes back to the landing page), the sync status, light or dark mode, and a round profile button at upper right. The profile menu has export and backup and the lab report; the app has no accounts, so it says so, and nothing about sign-in or sync changed. The pages sit in a sidebar down the left side as a thin strip of lab icons (beaker for Home, microscope for Overview, clipboard for Today, timer for Timeline, test tubes for Samples, tray for Export, notebook for Protocol). Hovering over the strip slides it out to show the page names. Tabbing to it with the keyboard opens it too, and on a touch screen the menu button at its top opens it. The icons are simple inline SVG drawn for this app, with no icon library.
+- **Top bar and sidebar.** The top bar holds the logo at upper left (it goes back to the landing page), the sync status, light or dark mode, and a round profile button at upper right. The profile menu has export and backup and the lab report; the app has no accounts, so it says so, and nothing about sign-in or sync changed. The pages sit in a sidebar down the left side as a thin strip of lab icons (beaker for Home, microscope for Overview, flask for Projects, clipboard for Today, timer for Timeline, test tubes for Samples, tray for Export, notebook for Protocol). Hovering over the strip slides it out to show the page names. Tabbing to it with the keyboard opens it too, and on a touch screen the menu button at its top opens it. The icons are simple inline SVG drawn for this app, with no icon library.
+- **Projects.** Each sample can belong to a project, picked in the New sample and Edit forms. The Projects page shows one card per project with its sample count, how many are done, the average share of protocol steps finished, where the samples are in the protocol, and how many passed or were flagged by QC. Each project has its own icon (soil core, beaker, flask, test tubes, microscope, plant, water, field site or soil layers) and color, chosen when the project is made or edited, and the badge shows on the card, in the overview filter, next to each sample in the list and on the sample page. Samples with no project are listed under Unassigned. Renaming a project or changing its icon or color updates every sample in it.
+- **Project filter.** The overview has a project menu at the top, set to All projects by default. Picking a project limits the headline numbers, the charts, the review list and the lab report to that project, and the report names the project in its header.
+- **Background.** A faint line drawing of Sandhills dunes and grass over soil layers sits behind the landing page, drawn as inline SVG in the brand green at low strength. It is fainter behind the overview and Projects pages, hidden on the working pages, and left out of print.
 - **Overview charts.** Drawn as plain inline SVG and HTML, with no chart library, so they work on GitHub Pages. All three use data the app already stores:
   - **QC results:** a donut of samples that passed every check against samples flagged for review.
   - **Samples completed per week:** the last 12 weeks, counted from each sample's completion date.
@@ -52,9 +55,13 @@ It helps manage sample status, protocol progress, timestamps, notes, and exports
 
 ## Demo mode
 
-Add `?demo=1` to the address to load 40 made-up samples from five Sandhills sites at every stage of the protocol: 18 done with carbon results, the rest spread from received to analysis. Three of the finished samples are set up to fail one QC check each (replicate CV, carbon recovery and mass recovery), so the review list and the donut have something to show.
+Add `?demo=1` to the address to load 40 made-up samples from five Sandhills sites, split across three made-up projects (Sandhills SOC fractionation, Grazing exclosure study, and Meadow and blowout restoration), at every stage of the protocol: 18 done with carbon results, the rest spread from received to analysis. Three of the finished samples are set up to fail one QC check each (replicate CV, carbon recovery and mass recovery), so the review list and the donut have something to show.
 
 Demo mode never reads from or writes to Supabase or the saved localStorage records, and starts no live sync. Changes made in demo mode stay in the browser tab and are gone on reload. A banner at the top says demo mode is on, and every demo sample has an ID starting with `DEMO-`. The values are generated in `buildDemoSamples()` in `index.html` and are not real measurements.
+
+## How projects are stored
+
+The project name and its icon and color are saved on each sample, inside the same record as the rest of the sample, so they sync through Supabase with no new column or table. Old samples without a project show as Unassigned. The list of projects is also kept in the browser (localStorage key `soc_projects_v1`), so a project made before any sample is added to it is only on that computer until a sample uses it. CSV export has a `project` column.
 
 ## Branding
 
