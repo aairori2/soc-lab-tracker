@@ -35,16 +35,17 @@ from pathlib import Path
 import pandas as pd
 from scipy import stats
 
-FRACTIONS = ["BULK", "DRY_FPOM", "WET_FPOM", "DOM", "OPOM", "MAOM"]
-SOLID = ["DRY_FPOM", "WET_FPOM", "OPOM", "MAOM"]
-PARTS = ["DRY_FPOM", "WET_FPOM", "DOM", "OPOM", "MAOM"]
+# FPOM is one fraction: the dry (Part I) and wet (Part II-A) separations are
+# combined into one cup, weighed once and analyzed once.
+FRACTIONS = ["BULK", "FPOM", "DOM", "OPOM", "MAOM"]
+SOLID = ["FPOM", "OPOM", "MAOM"]
+PARTS = ["FPOM", "DOM", "OPOM", "MAOM"]
 
 # Keep in step with LIMITS in carbon.js.
 LIMITS = {
     "c_range": {  # % C, except DOM in mg C/L
         "BULK": (0.1, 15),
-        "DRY_FPOM": (5, 50),
-        "WET_FPOM": (2, 50),
+        "FPOM": (2, 50),
         "DOM": (0.5, 200),
         "OPOM": (0.05, 50),
         "MAOM": (0.1, 10),
@@ -141,9 +142,13 @@ def compute_sample(rows: pd.DataFrame, limits=LIMITS) -> tuple[dict, list[dict]]
         flag("SAMPLE", "MISSING_OR_ZERO", "Depth is missing or zero, so no stock is calculated.", depth)
 
     by_fraction = {r["fraction"]: r for _, r in rows.iterrows()}
-    dry_mass = num(by_fraction.get("DRY_FPOM", {}).get("fraction_mass_g")) or 0.0
-    # 10 g of Part I residue stands for sub × W / (W − dry FPOM) g of original soil
-    sub_equiv = sub * W / (W - dry_mass) if W and sub and W > dry_mass else None
+    fpom_mass = num(by_fraction.get("FPOM", {}).get("fraction_mass_g"))
+    # Optional: dry FPOM weighed before it was combined with wet FPOM
+    dry_mass = num(first.get("dry_fpom_mass_g")) if "dry_fpom_mass_g" in first else None
+    if not dry_mass or dry_mass <= 0 or (fpom_mass and dry_mass > fpom_mass):
+        dry_mass = None
+    # The Part II subsample stands for sub × W / (W − dry FPOM) g of original soil
+    sub_equiv = sub * W / (W - (dry_mass or 0.0)) if W and sub and W > (dry_mass or 0.0) else None
 
     fr = {}
     for key in FRACTIONS:
@@ -181,8 +186,14 @@ def compute_sample(rows: pd.DataFrame, limits=LIMITS) -> tuple[dict, list[dict]]
         else:
             if not mass or mass <= 0:
                 flag(key, "MISSING_OR_ZERO", f"Dry mass for {key} is missing or zero.", mass)
-            elif key == "DRY_FPOM":
-                proportion = mass / W if W else None
+            elif key == "FPOM":
+                # Dry part came from the Part I soil, wet part from the subsample.
+                # Without the dry mass, share over the Part I soil (exact when the
+                # whole Part I residue goes on to Part II).
+                if W and dry_mass is not None and sub_equiv:
+                    proportion = dry_mass / W + (mass - dry_mass) / sub_equiv
+                else:
+                    proportion = mass / W if W else None
             elif sub_equiv:
                 proportion = mass / sub_equiv
             # % C of the fraction × fraction mass share = g C per kg SOIL
@@ -361,7 +372,7 @@ def render_report(results, flags, tests, std_summary, anova) -> str:
               "|---|---|---|---|---|---|---|---|"]
     for r in results:
         f = r["fractions"]
-        pom = [f[k]["c_g_kg"] for k in ("DRY_FPOM", "WET_FPOM", "OPOM")]
+        pom = [f[k]["c_g_kg"] for k in ("FPOM", "OPOM")]
         pom_total = sum(pom) if all(x is not None for x in pom) else None
         n_flags = int((flags["sample_id"] == r["sample_id"]).sum()) if not flags.empty else 0
         pct = lambda x: "—" if x is None else f"{x * 100:.1f} %"

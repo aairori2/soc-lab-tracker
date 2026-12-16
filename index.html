@@ -550,6 +550,12 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
 .carbon-flags { list-style: none; padding: 0; margin: 0; font-size: 0.8rem; }
 .carbon-flags li { padding: 0.35rem 0.5rem; border-left: 3px solid var(--clay); margin-bottom: 0.3rem; background: var(--clay-dim); }
 .carbon-ok { font-size: 0.8rem; color: var(--green-lt); }
+.carbon-sub { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-mid); margin: 0.4rem 0 0.5rem; }
+.carbon-sub span { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--text-dim); margin-left: 0.4rem; }
+.carbon-used { font-size: 0.76rem; color: var(--text-mid); margin: -0.3rem 0 0.9rem; font-family: var(--font-mono); }
+.carbon-notes { list-style: none; padding: 0; margin: 0 0 0.6rem; font-size: 0.8rem; }
+.carbon-notes li { padding: 0.35rem 0.5rem; border-left: 3px solid var(--slate); margin-bottom: 0.3rem; background: var(--slate-dim); }
+.step-calc { margin-top: 0.4rem; font-size: 0.78rem; color: var(--text-mid); }
 
 /* Protocol parts */
 .protocol-part {
@@ -2053,7 +2059,9 @@ const PARTS = [
     bg: 'var(--gold-dim)',
     note: '⚠ Low humidity required. If humid, briefly dry soil with hair dryer before attracting. Large visible organic particles can also be removed with forceps.',
     steps: [
-      { n:1,  label:'Weigh soil',            desc:'Tare labeled tin. Add 20.00 g of air-dried, <2 mm sieved soil.' },
+      { n:1,  label:'Weigh soil',            desc:'Tare labeled tin. Add 20.00 g of air-dried, <2 mm sieved soil. Record exact weight below.', inputFields:[
+        { key:'i_soil_weight_g', label:'Exact soil weight (g)', type:'number', placeholder:'e.g. 20.0125', step:'0.0001' },
+      ]},
       { n:2,  label:'Sieve 250 μm',          desc:'Sieve soil through 250 μm sieve onto tinfoil. Spread >250 μm fraction on separate tinfoil. Do not crush aggregates.' },
       { n:3,  label:'Charge petri dish',     desc:'Warm plastic petri dish with hair dryer 10–15 sec (do not melt). Rub vigorously with cotton ~10 sec.' },
       { n:4,  label:'Attract organics',      desc:'Hold charged dish ~5 cm above spread soil, move slowly. Organic particles will cling. Tap gently with forceps to release mineral particles.' },
@@ -2575,8 +2583,8 @@ function renderDetail() {
                   <div class="step-label">${escHtml(step.label)}</div>
                   <div class="step-desc">${escHtml(step.desc)}</div>
                   ${timeFmt ? `<span class="step-timer-badge">⏱ ${timeFmt}</span>` : ''}
-                  ${(step.inputFields || (step.inputField ? [step.inputField] : [])).map(field => {
-                    const fieldVal = (state.values && state.values[field.key]) || state.value || '';
+                  ${stepFields(step).map(field => {
+                    const fieldVal = savedFieldValue(step, state, field.key) ?? '';
                     return `<div style="margin-top:0.5rem;display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
                       <span style="font-size:0.78rem;color:var(--text-mid);min-width:160px;">${field.label}:</span>
                       <input type="${field.type}" step="${field.step||'any'}"
@@ -2586,6 +2594,7 @@ function renderDetail() {
                         onchange="saveStepFieldValue('${sample.id}','${part.id}',${step.n},'${field.key}',this.value)">
                     </div>`;
                   }).join('')}
+                  ${STEP_TARGETS[part.id + '-' + step.n] ? `<div class="step-calc" id="stepcalc-${sample.id}-${part.id}-${step.n}">${stepTargetHint(sample, part.id, step.n)}</div>` : ''}
                   <div>
                     <button class="toggle-note-btn" onclick="toggleNote(this)">
                       ${state.note ? 'Note' : '+ add note'}
@@ -2604,7 +2613,7 @@ function renderDetail() {
       </div>`;
   });
 
-  html += renderCarbonPanel(sample);
+  html += `<div id="carbon-panel-wrap">${renderCarbonPanel(sample)}</div>`;
 
   // Danger zone
   html += `
@@ -2627,23 +2636,80 @@ const CARBON_FIELDS = [
   { key:'depthBottomCm',   label:'Depth bottom (cm)',                      type:'number', placeholder:'15' },
   { key:'bulkDensity',     label:'Bulk density (g/cm³)',                   type:'number', placeholder:'e.g. 1.45' },
   { key:'coarseFrag',      label:'Coarse fragments (0–1, optional)',       type:'number', placeholder:'0' },
-  { key:'dryFpomMassG',    label:'Dry FPOM dry mass (g)',                  type:'number', placeholder:'e.g. 0.0400' },
-  { key:'wetFpomMassG',    label:'Wet FPOM dry mass (g)',                  type:'number', placeholder:'e.g. 0.1200' },
+  { key:'fpomMassG',       label:'FPOM dry mass, dry + wet combined (g)',  type:'number', placeholder:'e.g. 0.1600' },
+  { key:'dryFpomMassG',    label:'Dry FPOM mass before combining (g, optional)', type:'number', placeholder:'makes the FPOM share exact' },
   { key:'opomGrossG',      label:'OPOM cup + dry sample (g)',              type:'number', placeholder:'cup tare from step 28 is subtracted' },
   { key:'maomGrossG',      label:'MAOM cup + dry sample (g)',              type:'number', placeholder:'cup tare from step 27 is subtracted' },
   { key:'bulkC',           label:'Bulk soil % C (reps)',                   type:'text',   placeholder:'e.g. 0.90, 0.91, 0.89' },
-  { key:'dryFpomC',        label:'Dry FPOM % C (reps)',                    type:'text',   placeholder:'e.g. 30.1' },
-  { key:'wetFpomC',        label:'Wet FPOM % C (reps)',                    type:'text',   placeholder:'e.g. 20.4' },
+  { key:'fpomC',           label:'FPOM % C (reps)',                        type:'text',   placeholder:'e.g. 22.5, 22.3' },
   { key:'domC',            label:'DOM mg C/L (reps)',                      type:'text',   placeholder:'e.g. 40.2, 39.8' },
   { key:'opomC',           label:'OPOM % C (reps)',                        type:'text',   placeholder:'e.g. 0.35' },
   { key:'maomC',           label:'MAOM % C (reps)',                        type:'text',   placeholder:'e.g. 2.10, 2.08' },
 ];
 
-function stepFieldValue(sample, partId, stepN, key) {
-  const state = sample.steps?.[partId]?.[stepN];
+function stepFields(step) {
+  return step.inputFields || (step.inputField ? [step.inputField] : []);
+}
+
+function findStep(partId, stepN) {
+  const part = PARTS.find(p => p.id === partId);
+  return part ? part.steps.find(s => s.n === stepN) : null;
+}
+
+/* The legacy single .value is only trusted on steps with one input field.
+   On a multi-field step it holds whichever field was saved last. */
+function savedFieldValue(step, state, key) {
   if (!state) return null;
-  const v = (state.values && state.values[key]) ?? state.value;
-  return v === '' || v === undefined ? null : v;
+  const v = state.values ? state.values[key] : undefined;
+  if (v !== undefined && v !== null && v !== '') return v;
+  if (step && stepFields(step).length === 1 && state.value !== undefined && state.value !== null && state.value !== '') return state.value;
+  return null;
+}
+
+function stepFieldValue(sample, partId, stepN, key) {
+  return savedFieldValue(findStep(partId, stepN), sample.steps?.[partId]?.[stepN], key);
+}
+
+/* Calculated targets shown under a step, from weights recorded in earlier steps. */
+const STEP_TARGETS = {
+  'IIB-14': { tare: ['IIB', 14, 'nalgene_tare_g'], waterG: 100, what: 'Nalgene tare + soil (step 8) + 100 g water' },
+  'III-22': { tare: ['III', 21, 'beaker_50ml_tare_g'], waterG: 30, what: 'beaker tare (step 21) + soil (step 8) + 30 g water' },
+};
+
+function stepTarget(sample, partId, stepN) {
+  const t = STEP_TARGETS[partId + '-' + stepN];
+  if (!t) return null;
+  const tare = numOrNull(stepFieldValue(sample, ...t.tare));
+  const soil = numOrNull(stepFieldValue(sample, 'IIA', 8, 'iia_soil_weight_g'));
+  return tare !== null && soil !== null ? tare + soil + t.waterG : null;
+}
+
+function stepTargetHint(sample, partId, stepN) {
+  const t = STEP_TARGETS[partId + '-' + stepN];
+  const v = stepTarget(sample, partId, stepN);
+  return v === null
+    ? `Calculated target: enter ${t.what.split(' + ').slice(0, 2).join(' and ')} first.`
+    : `Calculated target: <strong>${v.toFixed(4)} g</strong> (${t.what}).`;
+}
+
+function partISoilG(sample) {
+  const exact = numOrNull(stepFieldValue(sample, 'I', 1, 'i_soil_weight_g'));
+  return exact !== null ? { g: exact, from: 'step 1' } : { g: numOrNull(sample.weight), from: 'sample weight' };
+}
+
+/* Older records kept dry and wet FPOM apart. Combine them so they still compute. */
+function fpomResults(r) {
+  let mass = numOrNull(r.fpomMassG);
+  let cReps = r.fpomC;
+  const legacyWet = numOrNull(r.wetFpomMassG);
+  if (mass === null && legacyWet !== null) mass = (numOrNull(r.dryFpomMassG) || 0) + legacyWet;
+  if ((cReps === undefined || cReps === '') && (r.dryFpomC || r.wetFpomC)) {
+    const mean = x => { const a = SOCCarbon.parseReps(x); return a.length ? a.reduce((p, q) => p + q, 0) / a.length : null; };
+    const d = numOrNull(r.dryFpomMassG), w = legacyWet, cd = mean(r.dryFpomC), cw = mean(r.wetFpomC);
+    if (cd !== null && cw !== null && d && w) cReps = String(SOCCarbon.round((d * cd + w * cw) / (d + w), 3));
+    else cReps = cd !== null ? String(cd) : cw !== null ? String(cw) : '';
+  }
+  return { massG: mass, cReps };
 }
 
 function numOrNull(v) {
@@ -2661,11 +2727,21 @@ function buildCarbonInput(sample) {
   const maomTare = numOrNull(stepFieldValue(sample, 'III', 27, 'maom_cup_tare_g'));
   const opomGross = numOrNull(r.opomGrossG);
   const maomGross = numOrNull(r.maomGrossG);
+  const cupHint = (name, gross, tare, step) => gross === null && tare === null
+    ? `Enter the ${name} cup tare in step ${step} and the cup + dry sample weight below.`
+    : tare === null ? `The ${name} cup tare in step ${step} is blank.`
+    : gross === null ? `Enter the ${name} cup + dry sample weight.` : '';
   return {
     site: r.site || '',
     depthTopCm: top,
     depthBottomCm: bottom,
-    totalSoilG: sample.weight,
+    totalSoilG: partISoilG(sample).g,
+    dryFpomMassG: numOrNull(r.dryFpomMassG),
+    massHints: {
+      FPOM: 'Enter the combined FPOM dry mass.',
+      OPOM: cupHint('OPOM', opomGross, opomTare, 28),
+      MAOM: cupHint('MAOM', maomGross, maomTare, 27),
+    },
     subsampleG: numOrNull(stepFieldValue(sample, 'IIA', 8, 'iia_soil_weight_g')),
     bulkDensity: numOrNull(r.bulkDensity),
     depthCm: bottom !== null ? bottom - top : null,
@@ -2673,8 +2749,7 @@ function buildCarbonInput(sample) {
     domVolumeMl: numOrNull(stepFieldValue(sample, 'IIB', 18, 'dom_volume_ml')),
     fractions: {
       BULK:     { cReps: r.bulkC },
-      DRY_FPOM: { massG: numOrNull(r.dryFpomMassG), cReps: r.dryFpomC },
-      WET_FPOM: { massG: numOrNull(r.wetFpomMassG), cReps: r.wetFpomC },
+      FPOM:     fpomResults(r),
       DOM:      { cReps: r.domC },
       OPOM:     { massG: opomGross !== null && opomTare !== null ? opomGross - opomTare : null, cReps: r.opomC },
       MAOM:     { massG: maomGross !== null && maomTare !== null ? maomGross - maomTare : null, cReps: r.maomC },
@@ -2688,7 +2763,27 @@ function saveResultField(sampleId, key, value) {
   if (!sample.results) sample.results = {};
   sample.results[key] = value;
   saveSample(sample);
+  refreshCarbonPanel(sample);
+}
+
+/* Protocol values shown in Carbon Results. Editing one here writes it back to its step. */
+const PROTOCOL_LINKS = [
+  { part:'I',   n:1,  key:'i_soil_weight_g',   label:'Part I soil weight (g)',  step:'step 1' },
+  { part:'IIA', n:8,  key:'iia_soil_weight_g', label:'Part II soil weight (g)', step:'step 8' },
+  { part:'IIB', n:18, key:'dom_volume_ml',     label:'DOM volume (mL)',         step:'step 18' },
+  { part:'III', n:28, key:'opom_cup_tare_g',   label:'OPOM cup tare (g)',       step:'step 28' },
+  { part:'III', n:27, key:'maom_cup_tare_g',   label:'MAOM cup tare (g)',       step:'step 27' },
+];
+
+function saveProtocolLink(sampleId, partId, stepN, key, value) {
+  saveStepFieldValue(sampleId, partId, stepN, key, value);
   renderDetail();
+}
+
+function refreshCarbonPanel(sample) {
+  const wrap = document.getElementById('carbon-panel-wrap');
+  if (wrap) wrap.innerHTML = renderCarbonPanel(sample);
+  else renderDetail();
 }
 
 function fmt(x, d) {
@@ -2697,7 +2792,8 @@ function fmt(x, d) {
 
 function renderCarbonPanel(sample) {
   const r = sample.results || {};
-  const anyEntered = CARBON_FIELDS.some(f => r[f.key] !== undefined && r[f.key] !== '');
+  const anyEntered = CARBON_FIELDS.concat([{ key:'wetFpomMassG' }, { key:'dryFpomC' }, { key:'wetFpomC' }])
+    .some(f => r[f.key] !== undefined && r[f.key] !== '');
   const input = buildCarbonInput(sample);
   const calc = SOCCarbon.computeCarbon(input);
 
@@ -2705,8 +2801,24 @@ function renderCarbonPanel(sample) {
     <p class="section-label" style="margin-top:1.2rem">Carbon Results</p>
     <div class="carbon-panel">
       <p class="carbon-help">Enter analyzer results after freeze-drying. Separate replicates with commas.
-        Part II soil mass, DOM volume and the OPOM/MAOM cup tares come from the protocol steps above.
-        Carbon is converted to g C per kg soil using each fraction's mass, then to a stock in Mg C/ha.</p>
+        Carbon is converted to g C per kg soil using each fraction's mass, then to a stock in Mg C/ha.
+        Dry and wet FPOM are combined and analyzed together, so FPOM has one mass and one % C.</p>
+      <p class="carbon-sub">From the protocol steps <span>Filled from the steps above. Editing here updates the step.</span></p>
+      <div class="carbon-grid">
+        ${PROTOCOL_LINKS.map(l => {
+          const v = stepFieldValue(sample, l.part, l.n, l.key);
+          const ph = l.key === 'i_soil_weight_g' && numOrNull(sample.weight) !== null
+            ? 'using sample weight ' + sample.weight + ' g' : 'blank in ' + l.step;
+          return `<label class="carbon-field">
+            <span>${l.label} · ${l.step}</span>
+            <input type="number" step="any" value="${escHtml(String(v ?? ''))}" placeholder="${escHtml(ph)}"
+              onchange="saveProtocolLink('${sample.id}','${l.part}',${l.n},'${l.key}',this.value)">
+          </label>`;
+        }).join('')}
+      </div>
+      <p class="carbon-used">Used in the math: Part I soil ${fmt(input.totalSoilG, 4)} g (${partISoilG(sample).from}) ·
+        OPOM dry mass ${fmt(input.fractions.OPOM.massG, 4)} g · MAOM dry mass ${fmt(input.fractions.MAOM.massG, 4)} g</p>
+      <p class="carbon-sub">Lab results</p>
       <div class="carbon-grid">
         ${CARBON_FIELDS.map(f => `
           <label class="carbon-field">
@@ -2744,6 +2856,9 @@ function renderCarbonPanel(sample) {
         </tbody>
       </table>`;
 
+  if (calc.notes && calc.notes.length) {
+    html += `<ul class="carbon-notes">${calc.notes.map(n => `<li>${escHtml(n)}</li>`).join('')}</ul>`;
+  }
   html += calc.flags.length
     ? `<ul class="carbon-flags">${calc.flags.map(f => `<li><strong>${escHtml(f.check)}</strong> · ${escHtml(f.message)}</li>`).join('')}</ul>`
     : `<div class="carbon-ok">✓ All carbon checks passed</div>`;
@@ -2826,6 +2941,14 @@ function saveStepFieldValue(sampleId, partId, stepN, key, value) {
   // also write to legacy .value for single-field steps
   sample.steps[partId][stepN].value = value;
   saveSample(sample);
+  // carry the new value into calculated targets and Carbon Results
+  Object.keys(STEP_TARGETS).forEach(id => {
+    const [p, n] = id.split('-');
+    const el = document.getElementById(`stepcalc-${sampleId}-${p}-${n}`);
+    if (el) el.innerHTML = stepTargetHint(sample, p, Number(n));
+  });
+  const wrap = document.getElementById('carbon-panel-wrap');
+  if (wrap) wrap.innerHTML = renderCarbonPanel(sample);
 }
 
 function updateStatus(sampleId, newStatus) {
@@ -3989,7 +4112,7 @@ function exportCarbonCSV() {
 
   const headers = [
     'sample_id','site','depth_top_cm','depth_bottom_cm','bulk_density_g_cm3','coarse_frag_frac',
-    'total_soil_g','subsample_g','dom_volume_ml',
+    'total_soil_g','subsample_g','dom_volume_ml','dry_fpom_mass_g',
     'fraction','fraction_mass_g','c_reps','c_mean','c_g_per_kg_soil','stock_mg_ha'
   ];
   const rows = [];
@@ -4003,6 +4126,7 @@ function exportCarbonCSV() {
         s.id, input.site, input.depthTopCm ?? '', input.depthBottomCm ?? '',
         input.bulkDensity ?? '', input.coarseFrag ?? '',
         input.totalSoilG ?? '', input.subsampleG ?? '', input.domVolumeMl ?? '',
+        input.dryFpomMassG ?? '',
         key, f.massG === null ? '' : SOCCarbon.round(f.massG, 4), reps.join(';'),
         f.cMean === null ? '' : SOCCarbon.round(f.cMean, 4),
         f.cGkg === null ? '' : SOCCarbon.round(f.cGkg, 4),
@@ -4050,7 +4174,7 @@ function exportJSON() {
     exported_at: new Date().toISOString(),
     lab: 'SOC Fractionation Lab · UNL IANR',
     protocol: 'Airori 2026 — Sequential Fractionation (4 parts, 29 steps)',
-    fractions: ['Dry FPOM', 'Wet FPOM', 'DOM', 'OPOM', 'MAOM'],
+    fractions: ['FPOM (dry + wet combined)', 'DOM', 'OPOM', 'MAOM'],
     sample_count: samples.length,
     samples: samples.map(s => ({
       id: s.id,
@@ -4151,7 +4275,9 @@ function buildReportHTML(sample) {
   const iii28vals = sample.steps['III']?.[28]?.values || {};
   const domVol    = sample.steps['IIB']?.[18]?.value;
 
+  const i1soil = stepFieldValue(sample, 'I', 1, 'i_soil_weight_g');
   const measuredRows = [
+    ['Part I Step 1 — Exact soil weight',       i1soil ? i1soil + ' g' : '—'],
     ['Part II-A Step 8 — Exact soil weight',    iia8vals.iia_soil_weight_g  ? iia8vals.iia_soil_weight_g + ' g'  : '—'],
     ['Part II-B Step 14 — Nalgene tare',        iib14vals.nalgene_tare_g    ? iib14vals.nalgene_tare_g + ' g'   : '—'],
     ['Part II-B Step 14 — Target weight',       iib14vals.nalgene_target_g  ? iib14vals.nalgene_target_g + ' g' : '—'],

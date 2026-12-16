@@ -13,8 +13,7 @@
   // every other fraction is % C by mass (combustion analyzer).
   const FRACTIONS = [
     { key: 'BULK',     label: 'Bulk soil', unit: '% C' },
-    { key: 'DRY_FPOM', label: 'Dry FPOM',  unit: '% C' },
-    { key: 'WET_FPOM', label: 'Wet FPOM',  unit: '% C' },
+    { key: 'FPOM',     label: 'FPOM',      unit: '% C' },
     { key: 'DOM',      label: 'DOM',       unit: 'mg C/L' },
     { key: 'OPOM',     label: 'OPOM',      unit: '% C' },
     { key: 'MAOM',     label: 'MAOM',      unit: '% C' },
@@ -25,8 +24,7 @@
   const LIMITS = {
     cRange: {
       BULK:     [0.1, 15],
-      DRY_FPOM: [5, 50],
-      WET_FPOM: [2, 50],
+      FPOM:     [2, 50],
       DOM:      [0.5, 200],   // mg C/L
       OPOM:     [0.05, 50],
       MAOM:     [0.1, 10],
@@ -86,17 +84,30 @@
    * Compute per-fraction carbon content and stock, plus rule-based flags.
    *
    * input = {
-   *   totalSoilG,   // Part I soil mass (20 g)
-   *   subsampleG,   // Part II exact soil mass (≈10 g of the Part I residue)
+   *   totalSoilG,   // Part I exact soil mass (step 1, ≈20 g)
+   *   subsampleG,   // Part II exact soil mass (step 8, ≈10 g of the Part I residue)
    *   bulkDensity, depthCm, coarseFrag (0–1, optional),
    *   domVolumeMl,
-   *   fractions: { BULK:{cReps}, DRY_FPOM:{massG,cReps}, WET_FPOM:{massG,cReps},
-   *                DOM:{cReps}, OPOM:{massG,cReps}, MAOM:{massG,cReps} }
+   *   massHints,    // optional { KEY: 'what to enter' } added to a missing-mass flag
+   *   dryFpomMassG, // optional: dry FPOM mass weighed before it is combined with wet FPOM
+   *   fractions: { BULK:{cReps}, FPOM:{massG,cReps}, DOM:{cReps},
+   *                OPOM:{massG,cReps}, MAOM:{massG,cReps} }
    * }
    *
-   * Why the subsample correction: Dry FPOM is removed from the whole
-   * 20 g, then 10 g of what is left goes on to Parts II–III. So 10 g of
-   * residue stands for 10 × W / (W − m_dryFPOM) g of original soil.
+   * FPOM is one fraction: the dry (electrostatic, Part I) and wet
+   * (flotation, Part II-A) separations are combined into one cup, weighed
+   * once and analyzed once.
+   *
+   * Subsample correction: dry FPOM is removed from the whole Part I soil
+   * (W), then a subsample (sub) of what is left goes on to Parts II–III.
+   * So sub g of residue stands for sub × W / (W − dry FPOM) g of original soil.
+   *
+   * Combined FPOM basis: the dry part came from W, the wet part from the
+   * subsample. If dryFpomMassG is given the share is exact:
+   *   d / W + (M − d) / subEquiv.
+   * Without it the share is M / W, which is exact when the whole Part I
+   * residue goes on to Part II, and otherwise understates the wet part.
+   * A note says so in that case.
    */
   function computeCarbon(input, limits) {
     const L = limits || LIMITS;
@@ -111,6 +122,7 @@
     const cf = toNum(input.coarseFrag) || 0;
     const domVol = toNum(input.domVolumeMl);
     const fr = input.fractions || {};
+    const notes = [];
 
     // Sample-level inputs
     if (!(W > 0)) flag('SAMPLE', 'MISSING_OR_ZERO', 'Soil mass (Part I) is missing or zero.', W);
@@ -122,9 +134,14 @@
     }
     if (!(depth > 0)) flag('SAMPLE', 'MISSING_OR_ZERO', 'Depth is missing or zero, so no stock is calculated.', depth);
 
-    const dryMass = toNum(fr.DRY_FPOM && fr.DRY_FPOM.massG) || 0;
+    const fpomMass = toNum(fr.FPOM && fr.FPOM.massG);
+    let dryMass = toNum(input.dryFpomMassG);
+    if (!(dryMass > 0) || (fpomMass > 0 && dryMass > fpomMass)) dryMass = null;
     // Original-soil mass that the Part II subsample stands for
-    const subEquiv = W > 0 && sub > 0 && W > dryMass ? (sub * W) / (W - dryMass) : null;
+    const subEquiv = W > 0 && sub > 0 && W > (dryMass || 0) ? (sub * W) / (W - (dryMass || 0)) : null;
+    if (W > 0 && sub > 0 && dryMass === null && sub < 0.98 * W) {
+      notes.push(`Part II used ${round(sub, 4)} g of the ${round(W, 4)} g Part I soil, so FPOM is shared over the Part I soil and the wet part is slightly understated. Enter the dry FPOM mass before combining for an exact share.`);
+    }
 
     const out = {};
     FRACTIONS.forEach(({ key }) => {
@@ -162,9 +179,10 @@
         }
       } else {
         if (!(massG > 0)) {
-          flag(key, 'MISSING_OR_ZERO', `Dry mass for ${key} is missing or zero.`, massG);
-        } else if (key === 'DRY_FPOM') {
-          if (W > 0) proportion = massG / W;
+          flag(key, 'MISSING_OR_ZERO', `Dry mass for ${key} is missing or zero.${input.massHints && input.massHints[key] ? ' ' + input.massHints[key] : ''}`, massG);
+        } else if (key === 'FPOM') {
+          if (W > 0 && dryMass !== null && subEquiv) proportion = dryMass / W + (massG - dryMass) / subEquiv;
+          else if (W > 0) proportion = massG / W;
         } else if (subEquiv) {
           proportion = massG / subEquiv;
         }
@@ -186,7 +204,7 @@
     });
 
     // Mass balance: solid fractions should add back to ~100 % of the soil
-    const solid = ['DRY_FPOM', 'WET_FPOM', 'OPOM', 'MAOM'];
+    const solid = ['FPOM', 'OPOM', 'MAOM'];
     let massRecovery = null;
     if (solid.every(k => out[k].proportion !== null)) {
       massRecovery = solid.reduce((a, k) => a + out[k].proportion, 0);
@@ -197,7 +215,7 @@
     }
 
     // Carbon balance: fractions should add back to ~bulk carbon
-    const parts = ['DRY_FPOM', 'WET_FPOM', 'DOM', 'OPOM', 'MAOM'];
+    const parts = ['FPOM', 'DOM', 'OPOM', 'MAOM'];
     let carbonRecovery = null;
     const bulkC = out.BULK.cGkg;
     if (bulkC > 0) {
@@ -215,7 +233,7 @@
       }
     }
 
-    return { fractions: out, massRecovery, carbonRecovery, flags };
+    return { fractions: out, massRecovery, carbonRecovery, flags, notes, subEquiv };
   }
 
   function round(x, d) {

@@ -8,11 +8,10 @@ const C = require('../carbon.js');
 function cleanSample() {
   return {
     totalSoilG: 20, subsampleG: 10, bulkDensity: 1.45, depthCm: 15, coarseFrag: 0,
-    domVolumeMl: 100,
+    domVolumeMl: 100, dryFpomMassG: 0.04,
     fractions: {
       BULK:     { cReps: '0.90, 0.91, 0.89' },
-      DRY_FPOM: { massG: 0.04, cReps: '30.0' },
-      WET_FPOM: { massG: 0.12, cReps: '20.0' },
+      FPOM:     { massG: 0.16, cReps: '22.5' },   // dry 0.04 g + wet 0.12 g, one cup
       DOM:      { cReps: '40' },
       OPOM:     { massG: 8.6,  cReps: '0.35' },
       MAOM:     { massG: 1.05, cReps: '2.10, 2.08, 2.12' },
@@ -40,10 +39,10 @@ test('clean sample converts to per-kg-soil carbon and stock with no flags', () =
   const subEquiv = 10 * 20 / (20 - 0.04);
   close(f.BULK.cGkg, 9.0);
   close(f.BULK.stockMgHa, 9.0 * 1.45 * 15 * 0.1); // 19.575
-  close(f.DRY_FPOM.cGkg, 30 * 10 * (0.04 / 20));
+  close(f.FPOM.cGkg, 22.5 * 10 * (0.04 / 20 + 0.12 / subEquiv));
   close(f.MAOM.cGkg, 2.10 * 10 * (1.05 / subEquiv));
   close(f.DOM.cGkg, (40 * 0.1) / subEquiv);
-  close(r.carbonRecovery, 0.9554);
+  close(r.carbonRecovery, 0.9720);
   close(r.massRecovery, 0.9770);
   assert.deepEqual(r.flags, []);
 });
@@ -83,4 +82,36 @@ test('cup gross weight typed as fraction mass trips mass balance and fraction > 
 test('missing carbon value is flagged', () => {
   const s = cleanSample(); s.fractions.MAOM.cReps = '';
   assert.ok(checks(C.computeCarbon(s)).includes('MAOM:MISSING_OR_ZERO'));
+});
+
+test('FPOM is one fraction: Aldi test sample gives about 3.6 g C/kg, not 36', () => {
+  // 10 g soil, 0.2 g FPOM at 18 % C -> 18 × 10 × 0.2 / 10 = 3.6
+  const r = C.computeCarbon({ totalSoilG: 10, subsampleG: 10, bulkDensity: 1.3, depthCm: 15,
+    domVolumeMl: 100, fractions: { BULK: { cReps: '1.2' }, FPOM: { massG: 0.2, cReps: '18' } } });
+  close(r.fractions.FPOM.cGkg, 3.6);
+  assert.ok(!checks(r).includes('FPOM:FRACTION_GT_BULK'));
+});
+
+test('dry FPOM mass before combining gives the exact mixed-basis share', () => {
+  const s = cleanSample(); s.dryFpomMassG = 0.04;
+  const r = C.computeCarbon(s);
+  const subEquiv = 10 * 20 / (20 - 0.04);
+  close(r.fractions.FPOM.proportion, 0.04 / 20 + 0.12 / subEquiv);
+  assert.deepEqual(r.notes, []);
+});
+
+test('without the dry FPOM mass, a subsample run adds a basis note', () => {
+  const s = cleanSample(); delete s.dryFpomMassG;
+  const r = C.computeCarbon(s);
+  assert.equal(r.notes.length, 1);
+  close(r.fractions.FPOM.proportion, 0.16 / 20);
+  const whole = cleanSample(); delete whole.dryFpomMassG; whole.subsampleG = 20;
+  assert.deepEqual(C.computeCarbon(whole).notes, []);
+});
+
+test('missing cup mass flag says what to enter', () => {
+  const s = cleanSample(); s.fractions.OPOM.massG = null;
+  s.massHints = { OPOM: 'Enter the OPOM cup tare in step 28.' };
+  const f = C.computeCarbon(s).flags.find(x => x.fraction === 'OPOM');
+  assert.match(f.message, /step 28/);
 });
