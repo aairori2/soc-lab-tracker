@@ -3,12 +3,25 @@
 Soil Organic Carbon (SOC) sequential fractionation tracker for a lab workflow.
 https://aairori2.github.io/soc-lab-tracker/
 
+Try it with made-up data: https://aairori2.github.io/soc-lab-tracker/?demo=1
+
+## Screenshots
+
+> **Placeholders.** Screenshots are not added yet. To make them, open the demo link above, then save
+> the landing page, the Overview page and the printable lab report as `docs/screenshots/home.png`,
+> `docs/screenshots/overview.png` and `docs/screenshots/report.png`, and remove the comment markers below.
+
+<!--
+![Landing page](docs/screenshots/home.png)
+![Lab overview with charts](docs/screenshots/overview.png)
+![Printable lab report](docs/screenshots/report.png)
+-->
+
 ## Overview
 
 `soc-lab-tracker` is a web app for tracking the SOC sequential fractionation protocol across five fractions:
 
-- Dry Free POM (FPOM)
-- Wet Free POM (FPOM)
+- Free POM (FPOM), the dry and wet separations combined into one cup
 - Dissolved Organic Matter (DOM)
 - Occluded Particulate Organic Matter (OPOM)
 - Mineral-Associated Organic Matter (MAOM)
@@ -23,10 +36,29 @@ It helps manage sample status, protocol progress, timestamps, notes, and exports
 - Fallback to localStorage for offline access.
 - Export data for analysis and reporting.
 - View protocol references and sample details in the browser.
+- Landing page with three entry points: log samples, see progress, print a report.
+- Lab overview with one headline figure (samples in progress), three smaller figures and charts.
+- Printable lab report with carbon stock and QC results for every sample with results.
+- Demo mode with 40 made-up Sandhills samples, for showing the app without real data.
+
+## Screens
+
+- **Landing page.** The first screen. It names the app, says what it does, shows a one-line lab status, and has large buttons to log a sample, open the overview or print a report.
+- **Top bar.** The logo at upper left goes back to the landing page. The pages menu next to it lists Home, Overview, Today, Timeline, Samples, Export and Protocol and shows the page you are on. The round button at upper right opens a profile menu with export and backup, the lab report and light or dark mode. The app has no accounts, so the profile menu says so; nothing about sign-in or sync changed.
+- **Overview charts.** Drawn as plain inline SVG and HTML, with no chart library, so they work on GitHub Pages. All three use data the app already stores:
+  - **QC results:** a donut of samples that passed every check against samples flagged for review.
+  - **Samples completed per week:** the last 12 weeks, counted from each sample's completion date.
+  - **Carbon by fraction:** g C per kg soil for FPOM, DOM, OPOM and MAOM across the 8 most recent samples with results, with a small table of the averages and each fraction's share.
+
+## Demo mode
+
+Add `?demo=1` to the address to load 40 made-up samples from five Sandhills sites at every stage of the protocol: 18 done with carbon results, the rest spread from received to analysis. Three of the finished samples are set up to fail one QC check each (replicate CV, carbon recovery and mass recovery), so the review list and the donut have something to show.
+
+Demo mode never reads from or writes to Supabase or the saved localStorage records, and starts no live sync. Changes made in demo mode stay in the browser tab and are gone on reload. A banner at the top says demo mode is on, and every demo sample has an ID starting with `DEMO-`. The values are generated in `buildDemoSamples()` in `index.html` and are not real measurements.
 
 ## Branding
 
-The product name, lab name and report footer are placeholders in `BRAND` near the top of the script in `index.html`. The brand color is the four `--brand` variables in the CSS (one set for dark mode, one for light). The logo mark is the `i-logo` symbol. Change those to rebrand; nothing else depends on them.
+The product name, lab name and report footer are placeholders in `BRAND` near the top of the script in `index.html`. The brand color is the `--brand` variables in the CSS, a dark forest green (`#1f5a3f` in light mode, `#3a7d5a` in dark mode, both with white text at accessible contrast). Chart series colors are the four `--series-*` variables, one set per mode, checked for color-blind separation. The logo mark is the `i-logo` symbol, a soil core with horizons, also used in the lab report as `LOGO_SVG`. Change those to rebrand; nothing else depends on them.
 
 ## Data Source
 

@@ -46,10 +46,12 @@
 
   /* Brand: one color for the logo, primary buttons, focus and the active tab.
      Swap these four values (and BRAND in the script) to rebrand. */
-  --brand:        #4cb4cf;
-  --brand-hover:  #6cc3da;
-  --brand-dim:    rgba(76,180,207,0.14);
-  --brand-ink:    #06222b;
+  --brand:        #3a7d5a;
+  --brand-hover:  #44906a;
+  --brand-dim:    rgba(58,125,90,0.18);
+  --brand-ink:    #ffffff;
+  --brand-text:   #7cbf98;
+  --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
 
   --radius:       6px;
   --radius-lg:    8px;
@@ -97,10 +99,12 @@
   --text-mid:     #4a5260;
   --text-dim:     #747d8a;
 
-  --brand:        #0a6c86;
-  --brand-hover:  #085a70;
-  --brand-dim:    rgba(10,108,134,0.10);
+  --brand:        #1f5a3f;
+  --brand-hover:  #184a33;
+  --brand-dim:    rgba(31,90,63,0.12);
   --brand-ink:    #ffffff;
+  --brand-text:   #1f5a3f;
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600;
 
   --shadow:       0 1px 2px rgba(15,23,42,0.06), 0 8px 24px rgba(15,23,42,0.08);
 }
@@ -1660,7 +1664,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
   .ov-kpi-label { font-size: 0.78rem; font-weight: 500; color: var(--text-mid); }
   .ov-kpi-value { font-size: 2rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0.2rem 0 0.15rem;
                   font-variant-numeric: tabular-nums; color: var(--text); }
-  .ov-kpi-value.good { color: var(--green); } .ov-kpi-value.warn { color: var(--clay); } .ov-kpi-value.bad { color: var(--red); }
+  .ov-kpi-value.warn { color: var(--clay); } .ov-kpi-value.bad { color: var(--red); }
   .ov-unit { font-size: 0.95rem; font-weight: 500; color: var(--text-mid); letter-spacing: 0; }
   .ov-kpi-note { font-size: 0.75rem; color: var(--text-dim); }
 
@@ -1702,13 +1706,167 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
   .ov-kpi-value { font-size: 1.6rem; }
   .ov-bar-row { grid-template-columns: 6rem 1fr 1.6rem; gap: 0.5rem; }
 }
+
+/* ══════════════════════════════════════
+   HOME (landing) and overview headline
+══════════════════════════════════════ */
+@media screen {
+  .nav-brand { cursor: pointer; }
+  .home-hero { max-width: 720px; margin: 3.5rem auto 2.25rem; text-align: center; }
+  .home-mark { width: 64px; height: 64px; margin: 0 auto 1.25rem; border-radius: 14px; background: var(--brand);
+               color: var(--brand-ink); display: grid; place-items: center; font-size: 2.1rem; }
+  .home-title { font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; color: var(--text); }
+  .home-lead { font-size: 1.08rem; color: var(--text-mid); margin: 0.9rem auto 0; max-width: 560px; line-height: 1.55; }
+  .home-meta { display: inline-block; margin-top: 1.25rem; font-size: 0.82rem; color: var(--brand-text);
+               background: var(--brand-dim); padding: 0.3rem 0.8rem; border-radius: 999px; }
+  .home-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; max-width: 960px; margin: 0 auto; }
+  .home-action { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; text-align: left;
+                 padding: 1.4rem 1.4rem 1.5rem; border: 1px solid var(--border2); border-radius: 10px;
+                 background: var(--surface); color: var(--text); transition: border-color 0.15s, transform 0.15s, background 0.15s; }
+  .home-action:hover { border-color: var(--brand); background: var(--surface2); transform: translateY(-1px); }
+  .home-action:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .home-action-icon { width: 40px; height: 40px; border-radius: 9px; display: grid; place-items: center; font-size: 1.25rem;
+                      background: var(--brand-dim); color: var(--brand-text); margin-bottom: 0.55rem; }
+  .home-action-title { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .home-action-desc { font-size: 0.85rem; color: var(--text-mid); line-height: 1.45; }
+  .home-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 1.75rem auto 0; }
+  .home-links button { color: var(--text-mid); font-size: 0.875rem; padding: 0.3rem 0.2rem; border-bottom: 1px solid transparent; }
+  .home-links button:hover { color: var(--brand-text); border-bottom-color: currentColor; }
+  .home-foot { text-align: center; color: var(--text-dim); font-size: 0.78rem; margin-top: 3rem; }
+
+  .ov-headline { border: 1px solid var(--border); border-left: 4px solid var(--brand); border-radius: var(--radius-lg);
+                 background: var(--surface); padding: 1.2rem 1.4rem; margin-bottom: 0.9rem; }
+  .ov-headline .ov-kpi-label { font-size: 0.85rem; }
+  .ov-headline-value { font-size: 3.4rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; margin: 0.15rem 0 0.3rem;
+                       font-variant-numeric: tabular-nums; color: var(--text); }
+  .ov-headline-note { font-size: 0.875rem; color: var(--text-mid); }
+  .ov-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ov-kpi { padding: 0.75rem 1rem; }
+  .ov-kpi-value { font-size: 1.4rem; }
+  .ov-unit { font-size: 0.8rem; }
+}
+@media screen and (max-width: 1023px) {
+  .home-hero { margin-top: 2rem; }
+  .home-actions { grid-template-columns: 1fr; max-width: 520px; }
+  .home-action { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 0.9rem; padding: 1rem 1.1rem; }
+  .home-action-icon { margin-bottom: 0; }
+  .home-action-desc { flex-basis: 100%; }
+  .ov-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ov-kpi:nth-child(3) { border-left: 1px solid var(--border); }
+  .ov-kpi:nth-child(n+3) { border-top: none; }
+}
+@media screen and (max-width: 560px) {
+  .ov-kpis { grid-template-columns: 1fr; }
+  .ov-kpi { border-left: none !important; border-top: 1px solid var(--border) !important; }
+  .ov-kpi:first-child { border-top: none !important; }
+  .ov-headline-value { font-size: 2.8rem; }
+}
+
+/* ══════════════════════════════════════
+   APP SHELL — pages menu, profile menu, demo banner
+══════════════════════════════════════ */
+@media screen {
+  .topnav { flex-wrap: nowrap; }
+  .nav-menu { position: relative; }
+  .nav-menu-btn { display: inline-flex; align-items: center; gap: 0.45rem; height: 34px; padding: 0 0.75rem;
+                  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+                  color: var(--text); font-size: 0.875rem; font-weight: 500; white-space: nowrap; }
+  .nav-menu-btn:hover { background: var(--surface2); }
+  .nav-menu-btn .i { width: 15px; height: 15px; color: var(--text-dim); transition: transform 0.15s; }
+  .nav-menu.open .nav-menu-btn .i { transform: rotate(180deg); }
+  .nav-menu .nav-tabs { display: none; position: absolute; top: calc(100% + 6px); left: 0; z-index: 300;
+                        flex-direction: column; gap: 2px; min-width: 220px; width: auto; margin: 0; padding: 0.35rem;
+                        overflow: visible; order: 0; background: var(--bg2); border: 1px solid var(--border);
+                        border-radius: var(--radius-lg); box-shadow: 0 12px 32px rgba(0,0,0,0.28); }
+  .nav-menu.open .nav-tabs { display: flex; }
+  .nav-menu .nav-tabs .nav-tab { width: 100%; text-align: left; padding: 0.5rem 0.75rem; font-size: 0.875rem; box-shadow: none; }
+  .nav-menu .nav-tabs .nav-tab span { display: inline; }
+  .nav-menu .nav-tabs .nav-tab.active { background: var(--brand-dim); color: var(--brand-text); box-shadow: none; }
+
+  .profile-menu { position: relative; }
+  .profile-btn { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+                 background: var(--brand-dim); color: var(--brand-text); border: 1px solid var(--border); }
+  .profile-btn:hover { background: var(--brand); color: var(--brand-ink); }
+  .profile-btn .i { width: 18px; height: 18px; }
+  .profile-panel { display: none; position: absolute; right: 0; top: calc(100% + 6px); z-index: 300; width: 260px;
+                   padding: 0.35rem; background: var(--bg2); border: 1px solid var(--border);
+                   border-radius: var(--radius-lg); box-shadow: 0 12px 32px rgba(0,0,0,0.28); }
+  .profile-menu.open .profile-panel { display: block; }
+  .profile-head { padding: 0.55rem 0.75rem 0.7rem; border-bottom: 1px solid var(--border); margin-bottom: 0.3rem; }
+  .profile-name { font-weight: 600; font-size: 0.9rem; color: var(--text); }
+  .profile-lab { font-size: 0.78rem; color: var(--text-dim); margin-top: 0.1rem; }
+  .profile-item { display: block; width: 100%; text-align: left; padding: 0.5rem 0.75rem; border-radius: var(--radius);
+                  font-size: 0.875rem; color: var(--text-mid); text-decoration: none; }
+  .profile-item:hover { background: var(--surface2); color: var(--text); }
+  .profile-note { font-size: 0.75rem; line-height: 1.45; color: var(--text-dim); padding: 0.55rem 0.75rem 0.35rem;
+                  border-top: 1px solid var(--border); margin-top: 0.3rem; }
+
+  .demo-banner { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.35rem 0.75rem;
+                 padding: 0.5rem 1rem; background: var(--clay-dim); border-bottom: 1px solid var(--border);
+                 color: var(--text); font-size: 0.82rem; text-align: center; }
+  .demo-banner[hidden] { display: none; }
+  .demo-banner a, .home-demo a { color: var(--brand-text); font-weight: 600; }
+  .home-demo { text-align: center; color: var(--text-mid); font-size: 0.85rem; margin-top: 1.5rem; }
+  .home-demo:empty { display: none; }
+}
+@media screen and (max-width: 1023px) {
+  .topnav { flex-wrap: nowrap; height: 56px; padding-top: 0; }
+  .nav-menu .nav-tabs { width: auto; margin: 0; padding: 0.35rem; overflow: visible; }
+}
+@media screen and (max-width: 600px) {
+  .topnav { gap: 0.75rem; }
+  .nav-sub, .nav-sync { display: none; }
+}
+
+/* ══════════════════════════════════════
+   OVERVIEW CHARTS
+══════════════════════════════════════ */
+@media screen {
+  .ov-charts { display: grid; grid-template-columns: 2fr 3fr; gap: 1.25rem; margin-bottom: 1.5rem; }
+  .ov-panel-wide { grid-column: 1 / -1; }
+  .chart-donut { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; padding: 0.25rem 0; }
+  .chart-donut svg { width: 140px; height: 140px; flex-shrink: 0; }
+  .chart-big { font-size: 22px; font-weight: 600; fill: var(--text); font-family: var(--font-body); }
+  .chart-small { font-size: 10px; fill: var(--text-dim); font-family: var(--font-body); }
+  .chart-axis { font-size: 9.5px; fill: var(--text-dim); font-family: var(--font-body); }
+  .chart-grid { stroke: var(--border); stroke-width: 1; }
+  .chart-weekly { width: 100%; height: auto; display: block; }
+  .chart-legend { list-style: none; margin: 0 0 0.75rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem;
+                  font-size: 0.8rem; color: var(--text-mid); }
+  .chart-legend li { display: flex; align-items: center; gap: 0.4rem; }
+  .chart-legend-col { flex-direction: column; margin: 0; gap: 0.6rem; }
+  .chart-legend-col strong { margin-left: auto; padding-left: 1rem; color: var(--text); font-variant-numeric: tabular-nums; }
+  .chart-key { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
+  .chart-foot { font-size: 0.75rem; color: var(--text-dim); margin-top: 0.5rem; }
+  .frac-bars { display: flex; flex-direction: column; gap: 0.45rem; }
+  .frac-row { display: grid; grid-template-columns: 76px 1fr 44px; align-items: center; gap: 0.6rem; font-size: 0.78rem; }
+  .frac-id { font-family: var(--font-mono); color: var(--text-mid); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frac-track { display: block; height: 14px; }
+  .frac-stack { display: flex; gap: 2px; height: 100%; }
+  .frac-seg { display: block; height: 100%; min-width: 2px; }
+  .frac-seg:first-child { border-radius: 4px 0 0 4px; }
+  .frac-seg:last-child { border-radius: 0 4px 4px 0; }
+  .frac-seg:only-child { border-radius: 4px; }
+  .frac-total { text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
+  .chart-table { width: 100%; max-width: 520px; border-collapse: collapse; font-size: 0.8rem; margin-top: 1rem; }
+  .chart-table th, .chart-table td { padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--border); text-align: right;
+                                     font-variant-numeric: tabular-nums; }
+  .chart-table th { font-weight: 500; color: var(--text-dim); font-size: 0.74rem; }
+  .chart-table th:first-child, .chart-table td:first-child { text-align: left; }
+  .chart-table td:first-child { display: flex; align-items: center; gap: 0.45rem; color: var(--text); }
+}
+@media screen and (max-width: 900px) {
+  .ov-charts { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
 
 <!-- ══════ ICONS (inline SVG sprite) ══════ -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
-  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M4.5 8.5c2.5-1.6 5-1.6 7.5 0s5 1.6 7.5 0"/><path d="M4.5 13h15"/><path d="M4.5 17.5h9"/><circle cx="17.6" cy="17.5" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M9.5 5.5 8.5 3M12 5.5V2.5M14.5 5.5l1-2.5"/><rect x="7" y="5.5" width="10" height="16" rx="1.8"/><path d="M7 10.5h10M7 15.5h10"/><path d="M7 7.3c0-1 .8-1.8 1.8-1.8h6.4c1 0 1.8.8 1.8 1.8v3.2H7Z" fill="currentColor" stroke="none"/><circle cx="10" cy="13" r=".7" fill="currentColor" stroke="none"/><circle cx="13.6" cy="18.4" r=".7" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></symbol>
   <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.6 18.9A1.4 1.4 0 0 0 5.8 21h12.4a1.4 1.4 0 0 0 1.2-2.1L14 9V3"/><path d="M7.5 15h9"/></symbol>
@@ -1782,32 +1940,92 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
 
   <!-- NAV -->
   <nav class="topnav">
-    <div class="nav-brand">
+    <div class="nav-brand" onclick="showView('home', document.querySelector('[data-view=home]'))" title="Home">
       <span class="nav-logo"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></span>
       <div>
         <div class="nav-title" data-brand="name">SOC Lab</div>
         <div class="nav-sub" data-brand="product">Fractionation LIMS</div>
       </div>
     </div>
-    <div class="nav-tabs">
-      <button class="nav-tab active" data-view="dashboard" onclick="showView('dashboard', this)"><span>Overview</span></button>
+    <div class="nav-menu" id="nav-menu">
+    <button class="nav-menu-btn" id="nav-menu-btn" onclick="toggleMenu('nav-menu', event)" aria-haspopup="true" aria-expanded="false">
+      <span id="nav-current">Home</span><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg>
+    </button>
+    <div class="nav-tabs" role="menu">
+      <button class="nav-tab active" data-view="home" onclick="showView('home', this)"><span>Home</span></button>
+      <button class="nav-tab" data-view="dashboard" onclick="showView('dashboard', this)"><span>Overview</span></button>
       <button class="nav-tab" data-view="today" onclick="showView('today', this)"><span>Today</span></button>
       <button class="nav-tab" data-view="timeline" onclick="showView('timeline', this)"><span>Timeline</span></button>
       <button class="nav-tab" data-view="samples" onclick="showView('samples', this)"><span>Samples</span></button>
       <button class="nav-tab" data-view="export" onclick="showView('export', this)"><span>Export</span></button>
       <button class="nav-tab" data-view="protocol" onclick="showView('protocol', this)"><span>Protocol</span></button>
     </div>
+    </div>
     <div class="nav-actions">
       <span id="sync-status" class="nav-sync">☁ Connecting…</span>
       <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle light/dark mode" aria-label="Toggle light/dark mode"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <div class="profile-menu" id="profile-menu">
+        <button class="profile-btn" onclick="toggleMenu('profile-menu', event)" aria-haspopup="true" aria-expanded="false" aria-label="Account">
+          <svg class="i" aria-hidden="true"><use href="#i-user"/></svg>
+        </button>
+        <div class="profile-panel" role="menu">
+          <div class="profile-head">
+            <div class="profile-name">Lab user</div>
+            <div class="profile-lab" data-brand="lab">Soil Carbon Laboratory</div>
+          </div>
+          <button class="profile-item" onclick="showView('export', document.querySelector('[data-view=export]'))">Export and backup</button>
+          <button class="profile-item" onclick="openLabReport()">Lab report</button>
+          <button class="profile-item" onclick="toggleTheme()">Switch light / dark</button>
+          <a class="profile-item" id="profile-demo" href="?demo=1">Open with demo data</a>
+          <div class="profile-note">Accounts aren't set up. Everyone on this lab shares one workspace.</div>
+        </div>
+      </div>
     </div>
   </nav>
+  <div class="demo-banner" id="demo-banner" hidden>
+    <strong>Demo mode.</strong> These are 40 made-up Sandhills samples. Nothing you change here is saved.
+    <a href="./">Exit demo</a>
+  </div>
 
   <!-- MAIN -->
   <main class="main">
 
+    <!-- ══════ HOME (landing) ══════ -->
+    <div class="view active" id="view-home">
+      <section class="home-hero">
+        <div class="home-mark"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></div>
+        <h1 class="home-title" data-brand="name">SOC Lab</h1>
+        <p class="home-lead">Track soil samples through carbon fractionation, from the first weighing to analyzer results, with carbon stock and QC checks built in.</p>
+        <p class="home-meta" id="home-meta">Loading lab data…</p>
+      </section>
+      <div class="home-actions">
+        <button class="home-action" onclick="openAddModal()">
+          <span class="home-action-icon"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span>
+          <span class="home-action-title">Log samples</span>
+          <span class="home-action-desc">Add a new sample and start its protocol steps.</span>
+        </button>
+        <button class="home-action" onclick="showView('dashboard', document.querySelector('[data-view=dashboard]'))">
+          <span class="home-action-icon"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span>
+          <span class="home-action-title">See progress</span>
+          <span class="home-action-desc">Samples in progress, turnaround and QC at a glance.</span>
+        </button>
+        <button class="home-action" onclick="openLabReport()">
+          <span class="home-action-icon"><svg class="i" aria-hidden="true"><use href="#i-printer"/></svg></span>
+          <span class="home-action-title">Print a report</span>
+          <span class="home-action-desc">Carbon results and QC summary, ready to print or save as PDF.</span>
+        </button>
+      </div>
+      <div class="home-links">
+        <button onclick="showView('today', document.querySelector('[data-view=today]'))">Today's checklist</button>
+        <button onclick="showView('samples', document.querySelector('[data-view=samples]'))">All samples</button>
+        <button onclick="showView('protocol', document.querySelector('[data-view=protocol]'))">Protocol</button>
+      </div>
+      <p class="home-demo" id="home-demo"></p>
+      <p class="home-foot" data-brand="lab">Soil Carbon Laboratory</p>
+    </div>
+
     <!-- ══════ DASHBOARD VIEW (lab overview) ══════ -->
-    <div class="view active" id="view-dashboard">
+    <div class="view" id="view-dashboard">
       <div class="page-header">
         <div>
           <div class="page-title">Lab overview</div>
@@ -1819,7 +2037,8 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
         </div>
       </div>
 
-      <div class="ov-kpis" id="ov-kpis"></div>
+      <div id="ov-kpis"></div>
+      <div id="ov-charts"></div>
 
       <div class="ov-grid">
         <section class="ov-panel">
@@ -2240,6 +2459,14 @@ const BRAND = {
   footer:  'SOC Lab · Fractionation LIMS',
 };
 
+function applyDemoChrome() {
+  if (!DEMO_MODE) return;
+  const b = document.getElementById('demo-banner');
+  if (b) b.hidden = false;
+  const p = document.getElementById('profile-demo');
+  if (p) { p.textContent = 'Exit demo'; p.setAttribute('href', './'); }
+}
+
 function applyBrand() {
   document.querySelectorAll('[data-brand]').forEach(el => { el.textContent = BRAND[el.dataset.brand] || el.textContent; });
   document.title = BRAND.name + ' · ' + BRAND.product;
@@ -2270,9 +2497,9 @@ function setSyncStatus(state) {
   // state: 'syncing' | 'ok' | 'error' | 'offline'
   let el = document.getElementById('sync-status');
   if (!el) return;
-  const icons = { syncing:'⟳', ok:'☁', error:'⚠', offline:'⊘' };
-  const colors = { syncing:'var(--slate)', ok:'var(--green)', error:'var(--red)', offline:'var(--clay)' };
-  const labels = { syncing:'Syncing…', ok:'Synced', error:'Sync error', offline:'Offline' };
+  const icons = { syncing:'⟳', ok:'☁', error:'⚠', offline:'⊘', demo:'◆' };
+  const colors = { syncing:'var(--slate)', ok:'var(--green)', error:'var(--red)', offline:'var(--clay)', demo:'var(--clay)' };
+  const labels = { syncing:'Syncing…', ok:'Synced', error:'Sync error', offline:'Offline', demo:'Demo data, not saved' };
   el.textContent = icons[state] + ' ' + labels[state];
   el.style.color = colors[state];
   if (state === 'syncing') el.style.animation = 'spin 1s linear infinite';
@@ -2285,8 +2512,25 @@ function setSyncStatus(state) {
 ══════════════════════════════════════ */
 const LS_KEY = 'soc_tracker_v1';
 
+/* Demo mode (?demo=1): made-up samples, kept in memory only.
+   Nothing is read from or written to Supabase or localStorage. */
+const DEMO_MODE = (() => {
+  try { return new URLSearchParams(location.search).get('demo') === '1'; } catch (_) { return false; }
+})();
+
+function lsWrite(db) {
+  if (DEMO_MODE) return;
+  localStorage.setItem(LS_KEY, JSON.stringify(db));
+}
+
 // Load all samples from Supabase
 async function loadFromSupabase() {
+  if (DEMO_MODE) {
+    _cache = buildDemoSamples();
+    _loaded = true;
+    setSyncStatus('demo');
+    return _cache;
+  }
   setSyncStatus('syncing');
   try {
     const res = await fetch(
@@ -2298,7 +2542,7 @@ async function loadFromSupabase() {
     _cache = rows.map(r => r.data);
     _loaded = true;
     // Mirror to localStorage as offline fallback
-    localStorage.setItem(LS_KEY, JSON.stringify({ samples: _cache }));
+    lsWrite({ samples: _cache });
     setSyncStatus('ok');
     return _cache;
   } catch(e) {
@@ -2316,6 +2560,7 @@ async function loadFromSupabase() {
 
 // Save a single sample to Supabase (upsert)
 async function saveToSupabase(sample) {
+  if (DEMO_MODE) return;
   setSyncStatus('syncing');
   try {
     const res = await fetch(
@@ -2337,6 +2582,7 @@ async function saveToSupabase(sample) {
 
 // Delete a sample from Supabase
 async function deleteFromSupabase(sampleId) {
+  if (DEMO_MODE) return;
   setSyncStatus('syncing');
   try {
     const res = await fetch(
@@ -2353,6 +2599,7 @@ async function deleteFromSupabase(sampleId) {
 
 /* ── Real-time subscription via Supabase Realtime ── */
 function startRealtimeSync() {
+  if (DEMO_MODE) return;
   // Supabase Realtime uses WebSocket
   const wsUrl = SUPA_URL.replace('https://', 'wss://') + '/realtime/v1/websocket?apikey=' + SUPA_KEY + '&vsn=1.0.0';
   let ws;
@@ -2415,14 +2662,14 @@ function saveSample(sample) {
   if (idx >= 0) _cache[idx] = sample;
   else _cache.unshift(sample);
   // Mirror to localStorage
-  localStorage.setItem(LS_KEY, JSON.stringify({ samples: _cache }));
+  lsWrite({ samples: _cache });
   // Async save to Supabase (non-blocking)
   saveToSupabase(sample);
 }
 
 function deleteSample(sampleId) {
   _cache = _cache.filter(s => s.id !== sampleId);
-  localStorage.setItem(LS_KEY, JSON.stringify({ samples: _cache }));
+  lsWrite({ samples: _cache });
   deleteFromSupabase(sampleId);
 }
 
@@ -2430,7 +2677,7 @@ function deleteSample(sampleId) {
 function loadDB()  { return { samples: _cache }; }
 function saveDB(db) {
   _cache = db.samples;
-  localStorage.setItem(LS_KEY, JSON.stringify(db));
+  lsWrite(db);
 }
 
 /* ══════════════════════════════════════
@@ -2463,13 +2710,18 @@ function createSample({ id, label, weight, dateReceived, soilType, collectionDat
 /* ══════════════════════════════════════
    VIEW ROUTING
 ══════════════════════════════════════ */
-let currentView = 'dashboard';
+let currentView = 'home';
 
 function showView(id, btn) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
   document.getElementById('view-' + id).classList.add('active');
   if (btn) btn.classList.add('active');
+  closeMenus();
+  const navBtn = document.querySelector(`.nav-tab[data-view=${id === 'detail' ? 'samples' : id}]`);
+  const cur = document.getElementById('nav-current');
+  if (cur && navBtn) cur.textContent = navBtn.textContent.trim();
+  if (!btn && navBtn) navBtn.classList.add('active');
 
   // Update nav active for non-nav-triggered transitions
   if (id === 'detail') {
@@ -2480,8 +2732,28 @@ function showView(id, btn) {
   renderView(id);
 }
 
+function toggleMenu(id, ev) {
+  if (ev) ev.stopPropagation();
+  const el = document.getElementById(id);
+  const open = !el.classList.contains('open');
+  closeMenus();
+  el.classList.toggle('open', open);
+  const b = el.querySelector('[aria-expanded]');
+  if (b) b.setAttribute('aria-expanded', String(open));
+}
+function closeMenus() {
+  document.querySelectorAll('.nav-menu.open, .profile-menu.open').forEach(m => {
+    m.classList.remove('open');
+    const b = m.querySelector('[aria-expanded]');
+    if (b) b.setAttribute('aria-expanded', 'false');
+  });
+}
+document.addEventListener('click', e => { if (!e.target.closest('.nav-menu, .profile-menu')) closeMenus(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
+
 function renderView(id) {
-  if (id === 'dashboard') renderDashboard();
+  if (id === 'home') renderHome();
+  else if (id === 'dashboard') renderDashboard();
   else if (id === 'today') renderToday();
   else if (id === 'timeline') renderTimeline();
   else if (id === 'export') renderExport();
@@ -2532,6 +2804,231 @@ function labSummary(samples) {
            qcN: qc.length, qcPassed: passed, qcRate: qc.length ? passed / qc.length : null, qc, byCheck };
 }
 
+/* ══════════════════════════════════════
+   OVERVIEW CHARTS — inline SVG/HTML, computed from existing data
+══════════════════════════════════════ */
+const FRACTION_SERIES = [
+  { key:'FPOM', color:'var(--series-1)' },
+  { key:'DOM',  color:'var(--series-2)' },
+  { key:'OPOM', color:'var(--series-3)' },
+  { key:'MAOM', color:'var(--series-4)' },
+];
+
+function chartQCDonut(sum) {
+  if (!sum.qcN) return `<div class="ov-empty">QC runs once carbon results are entered on a sample.</div>`;
+  const flagged = sum.qcN - sum.qcPassed;
+  const parts = [
+    { label:'Passed every check', n: sum.qcPassed, color:'var(--green)' },
+    { label:'Flagged for review', n: flagged, color:'var(--clay)' },
+  ];
+  const r = 46, C = 2 * Math.PI * r, gap = parts.every(p => p.n) ? 2 : 0;
+  let off = 0;
+  const segs = parts.filter(p => p.n).map(p => {
+    const len = p.n / sum.qcN * C;
+    const seg = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${p.color}" stroke-width="14"
+      stroke-dasharray="${Math.max(0.5, len - gap).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"
+      transform="rotate(-90 60 60)"><title>${p.label}: ${p.n} of ${sum.qcN}</title></circle>`;
+    off += len;
+    return seg;
+  }).join('');
+  return `<div class="chart-donut">
+    <svg viewBox="0 0 120 120" role="img" aria-label="QC: ${sum.qcPassed} passed, ${flagged} flagged">
+      ${segs}
+      <text x="60" y="58" text-anchor="middle" class="chart-big">${Math.round(sum.qcRate * 100)}%</text>
+      <text x="60" y="74" text-anchor="middle" class="chart-small">passed</text>
+    </svg>
+    <ul class="chart-legend chart-legend-col">
+      ${parts.map(p => `<li><span class="chart-key" style="background:${p.color}"></span>${p.label}<strong>${p.n}</strong></li>`).join('')}
+    </ul>
+  </div>`;
+}
+
+function chartWeekly(samples) {
+  const weeks = 12, day = 86400000;
+  const start = new Date(); start.setHours(0, 0, 0, 0);
+  start.setDate(start.getDate() - ((start.getDay() + 6) % 7));   // Monday of this week
+  const bins = Array.from({ length: weeks }, (_, i) => ({ t: start.getTime() - (weeks - 1 - i) * 7 * day, n: 0 }));
+  samples.forEach(s => {
+    if (!s.completedAt) return;
+    const t = new Date(s.completedAt).getTime();
+    const i = Math.floor((t - bins[0].t) / (7 * day));
+    if (i >= 0 && i < weeks) bins[i].n++;
+  });
+  const total = bins.reduce((a, b) => a + b.n, 0);
+  const max = Math.max(2, ...bins.map(b => b.n));
+  const W = 360, H = 150, padL = 22, padB = 22, padT = 10, plotH = H - padB - padT;
+  const slot = (W - padL) / weeks, bw = Math.min(18, slot - 8);
+  const fmtD = t => new Date(t).toLocaleDateString(undefined, { month:'short', day:'numeric' });
+  const bars = bins.map((b, i) => {
+    const x = padL + i * slot + (slot - bw) / 2, h = b.n / max * plotH, y = padT + plotH - h, rr = Math.min(4, bw / 2, h);
+    const shape = b.n ? `<path d="M${x},${padT + plotH} V${y + rr} Q${x},${y} ${x + rr},${y} H${x + bw - rr} Q${x + bw},${y} ${x + bw},${y + rr} V${padT + plotH} Z" fill="var(--brand)"/>` : '';
+    const lbl = i % 3 === 2 || i === weeks - 1 ? `<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle" class="chart-axis">${i === weeks - 1 ? 'This wk' : fmtD(b.t)}</text>` : '';
+    return `<g><rect x="${padL + i * slot}" y="${padT}" width="${slot}" height="${plotH}" fill="transparent"><title>Week of ${fmtD(b.t)}: ${b.n} completed</title></rect>${shape}${lbl}</g>`;
+  }).join('');
+  const grid = [0, max].map(v => { const y = padT + plotH - v / max * plotH;
+    return `<line x1="${padL}" x2="${W}" y1="${y}" y2="${y}" class="chart-grid"/><text x="${padL - 6}" y="${y + 3}" text-anchor="end" class="chart-axis">${v}</text>`; }).join('');
+  return `<svg class="chart-weekly" viewBox="0 0 ${W} ${H}" role="img" aria-label="${total} samples completed in the last 12 weeks">${grid}${bars}</svg>
+    <div class="chart-foot">${total ? `${total} completed in the last 12 weeks` : 'No samples completed in the last 12 weeks.'}</div>`;
+}
+
+function chartFractions(sum) {
+  const rows = sum.qc
+    .map(({ s, q }) => ({ s, f: q.calc.fractions, t: new Date(s.completedAt || s.createdAt || 0).getTime() }))
+    .filter(r => FRACTION_SERIES.some(x => Number.isFinite(r.f[x.key] && r.f[x.key].cGkg)))
+    .sort((a, b) => b.t - a.t).slice(0, 8);
+  if (!rows.length) return `<div class="ov-empty">Carbon by fraction appears once fraction results are entered.</div>`;
+  const val = (r, k) => { const v = r.f[k] && r.f[k].cGkg; return Number.isFinite(v) && v > 0 ? v : 0; };
+  const totals = rows.map(r => FRACTION_SERIES.reduce((a, x) => a + val(r, x.key), 0));
+  const max = Math.max(...totals) || 1;
+  const legend = `<ul class="chart-legend">${FRACTION_SERIES.map(x => `<li><span class="chart-key" style="background:${x.color}"></span>${x.key}</li>`).join('')}</ul>`;
+  const bars = rows.map((r, i) => `
+    <div class="frac-row">
+      <span class="frac-id" title="${escHtml(r.s.label || r.s.id)}">${escHtml(r.s.id)}</span>
+      <span class="frac-track"><span class="frac-stack" style="width:${(totals[i] / max * 100).toFixed(1)}%">${FRACTION_SERIES.map(x => {
+        const v = val(r, x.key);
+        return v ? `<span class="frac-seg" style="flex:${v.toFixed(3)};background:${x.color}" title="${escHtml(r.s.id)} · ${x.key}: ${v.toFixed(2)} g C/kg"></span>` : '';
+      }).join('')}</span></span>
+      <span class="frac-total">${totals[i].toFixed(1)}</span>
+    </div>`).join('');
+  const avg = FRACTION_SERIES.map(x => ({ k: x.key, color: x.color, v: rows.reduce((a, r) => a + val(r, x.key), 0) / rows.length }));
+  const avgTotal = avg.reduce((a, x) => a + x.v, 0) || 1;
+  const table = `<table class="chart-table">
+    <thead><tr><th>Fraction</th><th>Average g C/kg</th><th>Share of fraction C</th></tr></thead>
+    <tbody>${avg.map(x => `<tr><td><span class="chart-key" style="background:${x.color}"></span>${x.k}</td><td>${x.v.toFixed(2)}</td><td>${Math.round(x.v / avgTotal * 100)} %</td></tr>`).join('')}</tbody>
+  </table>`;
+  return `${legend}<div class="frac-bars">${bars}</div>
+    <div class="chart-foot">g C per kg soil, most recent ${rows.length} sample${rows.length !== 1 ? 's' : ''} with results. Bar length is the sum of the four fractions.</div>
+    ${table}`;
+}
+
+function renderOverviewCharts(samples, sum) {
+  return `<div class="ov-charts">
+    <section class="ov-panel">
+      <div class="ov-panel-head"><div class="ov-panel-title">QC results</div><div class="ov-panel-sub">Samples with carbon results</div></div>
+      ${chartQCDonut(sum)}
+    </section>
+    <section class="ov-panel">
+      <div class="ov-panel-head"><div class="ov-panel-title">Samples completed per week</div><div class="ov-panel-sub">Last 12 weeks</div></div>
+      ${chartWeekly(samples)}
+    </section>
+    <section class="ov-panel ov-panel-wide">
+      <div class="ov-panel-head"><div class="ov-panel-title">Carbon by fraction</div><div class="ov-panel-sub">FPOM, DOM, OPOM and MAOM across recent samples</div></div>
+      ${chartFractions(sum)}
+    </section>
+  </div>`;
+}
+
+/* ══════════════════════════════════════
+   DEMO DATA — 40 made-up Sandhills samples for ?demo=1
+   Deterministic, so the demo looks the same every time.
+══════════════════════════════════════ */
+function buildDemoSamples() {
+  let seed = 20261216;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const between = (a, b) => a + (b - a) * rnd();
+  const pick = xs => xs[Math.floor(rnd() * xs.length)];
+  const r4 = x => Number(x.toFixed(4));
+  const reps = (m, cv, n) => Array.from({ length: n }, () => Number((m * (1 + (rnd() * 2 - 1) * cv)).toFixed(3))).join(', ');
+  const day = 86400000, now = Date.now();
+  const iso = t => new Date(t).toISOString();
+  const sites = [
+    { code:'SHA', name:'Sandhills upland pasture A' },
+    { code:'SHB', name:'Sandhills upland pasture B' },
+    { code:'SHM', name:'Sandhills subirrigated meadow' },
+    { code:'SHR', name:'Sandhills restored blowout' },
+    { code:'SHG', name:'Sandhills grazing exclosure' },
+  ];
+  const soils = ['Valentine fine sand', 'Dunday loamy fine sand', 'Els loamy fine sand'];
+  const plan = [].concat(Array(18).fill('done'), Array(3).fill('analysis'), Array(3).fill('freezeDrying'),
+    Array(3).fill('partIII'), Array(3).fill('partIIB'), Array(3).fill('partIIA'), Array(3).fill('partI'), Array(4).fill('received'));
+  const stepsFor = { received: [0, 0], partI: [2, 5], partIIA: [8, 12], partIIB: [14, 19], partIII: [21, 28],
+                     freezeDrying: [29, 29], analysis: [29, 29], done: [29, 29] };
+  const flagPlan = { 3: 'REP_CV', 8: 'C_RECOVERY', 13: 'MASS_RECOVERY' };
+  const order = PARTS.flatMap(p => p.steps.map(st => [p.id, st.n]));
+
+  const out = plan.map((status, i) => {
+    const site = pick(sites);
+    const topsoil = rnd() < 0.6;
+    const [top, bottom] = topsoil ? [0, 15] : [15, 30];
+    const id = 'DEMO-' + String(i + 1).padStart(3, '0');
+    const done = status === 'done';
+    const end = done ? now - between(1, 82) * day : now - between(0.2, 2) * day;
+    const received = end - (done ? between(9, 24) : between(2, 20)) * day;
+    const s = createSample({ id, label: `${site.name}, ${top}–${bottom} cm (demo)`, weight: 20,
+      dateReceived: iso(received).slice(0, 10), soilType: pick(soils),
+      collectionDate: iso(received - between(3, 10) * day).slice(0, 10), notes: 'Demo sample with made-up values.' });
+    s.demo = true;
+    s.status = status;
+    s.createdAt = iso(received);
+    if (done) s.completedAt = iso(end);
+
+    const W = r4(between(19.9, 20.1)), sub = r4(between(9.95, 10.05));
+    const vals = {
+      'I-1':   { i_soil_weight_g: W },
+      'IIA-8': { iia_soil_weight_g: sub },
+      'IIB-14': (() => { const t = r4(between(28, 32)); return { nalgene_tare_g: t, nalgene_target_g: r4(t + sub + 100) }; })(),
+      'IIB-18': { dom_volume_ml: Number(between(98, 102).toFixed(1)) },
+      'III-21': { beaker_50ml_tare_g: r4(between(30, 34)) },
+      'III-25': { sonication_vol_ml: Number(between(29, 31).toFixed(1)) },
+      'III-27': { maom_cup_tare_g: r4(between(2.0, 2.4)) },
+      'III-28': { opom_cup_tare_g: r4(between(2.0, 2.4)) },
+    };
+    const [lo, hi] = stepsFor[status];
+    const nDone = Math.round(between(lo, hi));
+    const stepEnd = status === 'freezeDrying' || status === 'analysis' || done ? end - between(1, 4) * day : end;
+    order.slice(0, nDone).forEach(([pid, n], k) => {
+      const st = s.steps[pid][n];
+      st.done = true;
+      st.timestamp = iso(received + (stepEnd - received) * (k + 1) / Math.max(nDone, 1));
+      const v = vals[pid + '-' + n];
+      if (v) { st.values = { ...v }; const keys = Object.keys(v); if (keys.length === 1) st.value = v[keys[0]]; }
+    });
+
+    if (done) {
+      const flag = flagPlan[i];
+      const dry = between(0.03, 0.07), wet = between(0.05, 0.11);
+      const maom = between(0.9, 1.8) * (topsoil ? 1.15 : 0.9);
+      const opom = sub * (flag === 'MASS_RECOVERY' ? between(0.84, 0.86) : between(0.95, 0.99)) - wet - maom;
+      const maomTare = vals['III-27'].maom_cup_tare_g, opomTare = vals['III-28'].opom_cup_tare_g;
+      const k = topsoil ? 1.25 : 0.8;
+      s.results = {
+        site: site.code, depthTopCm: top, depthBottomCm: bottom,
+        bulkDensity: Number(between(1.38, 1.58).toFixed(2)), coarseFrag: 0,
+        fpomMassG: r4(dry + wet), dryFpomMassG: r4(dry),
+        opomGrossG: r4(opomTare + opom), maomGrossG: r4(maomTare + maom),
+        fpomC: reps(between(18, 32), 0.02, 2), domC: reps(between(25, 60) * k, 0.02, 2),
+        opomC: reps(between(0.08, 0.2) * k, 0.03, 2),
+        maomC: flag === 'REP_CV' ? `${(2.3 * k).toFixed(3)}, ${(2.95 * k).toFixed(3)}` : reps(between(1.6, 3.2) * k, 0.02, 2),
+        bulkC: '1',
+      };
+      // Bulk carbon set from the fraction sum, so carbon recovery is realistic (about 88–102 %).
+      const calc = SOCCarbon.computeCarbon(buildCarbonInput(s));
+      const sumGkg = FRACTION_SERIES.reduce((a, x) => a + (calc.fractions[x.key].cGkg || 0), 0);
+      const recovery = flag === 'C_RECOVERY' ? between(0.7, 0.74) : between(0.88, 1.02);
+      s.results.bulkC = reps(sumGkg / recovery / 10, 0.012, 3);
+    }
+    return s;
+  });
+  const last = s => new Date(s.completedAt || Object.values(s.steps).flatMap(p => Object.values(p))
+    .map(st => st.timestamp).filter(Boolean).sort().pop() || s.createdAt).getTime();
+  return out.sort((a, b) => last(b) - last(a));
+}
+
+function renderHome() {
+  const demo = document.getElementById('home-demo');
+  if (demo) demo.innerHTML = DEMO_MODE
+    ? 'You are looking at made-up demo samples. <a href="./">Exit demo</a>'
+    : 'Just looking around? <a href="?demo=1">Open it with demo data</a>';
+  const el = document.getElementById('home-meta');
+  if (!el) return;
+  const samples = getSamples();
+  if (!samples.length) { el.textContent = 'No samples yet. Log your first sample to get started.'; return; }
+  const sum = labSummary(samples);
+  const review = sum.qc.filter(x => x.q.calc.flags.length).length;
+  el.textContent = `${sum.inProgress} sample${sum.inProgress !== 1 ? 's' : ''} in progress · ` +
+    `${sum.done30} completed in the last 30 days · ${review} need${review === 1 ? 's' : ''} review`;
+}
+
 function renderDashboard() {
   const samples = getSamples();
   const sum = labSummary(samples);
@@ -2545,13 +3042,23 @@ function renderDashboard() {
       <div class="ov-kpi-note">${note}</div>
     </div>`;
   const rateTone = sum.qcRate === null ? '' : sum.qcRate >= 0.9 ? 'good' : sum.qcRate >= 0.7 ? 'warn' : 'bad';
-  document.getElementById('ov-kpis').innerHTML =
-    kpi('In progress', sum.inProgress, `${sum.notStarted} received, not started`) +
+  const busiest = STATUS_STAGES.filter(st => st.id !== 'done' && st.id !== 'received')
+    .map(st => ({ st, n: samples.filter(s => s.status === st.id).length })).sort((a, b) => b.n - a.n)[0];
+  const started = sum.inProgress - sum.notStarted;
+  document.getElementById('ov-kpis').innerHTML = `
+    <div class="ov-headline">
+      <div class="ov-kpi-label">Samples in progress</div>
+      <div class="ov-headline-value">${sum.inProgress}</div>
+      <div class="ov-headline-note">${started} in the protocol, ${sum.notStarted} received and not started${busiest && busiest.n ? ` · most are at ${busiest.st.label.replace('\n', ' ')} (${busiest.n})` : ''}</div>
+    </div>
+    <div class="ov-kpis">` +
     kpi('Completed, last 30 days', sum.done30, `${samples.filter(s => s.status === 'done').length} completed in total`) +
     kpi('Median turnaround', sum.tatMedian === null ? '—' : sum.tatMedian.toFixed(1) + '<span class="ov-unit"> days</span>',
         sum.tatN ? `received to done, ${sum.tatN} sample${sum.tatN !== 1 ? 's' : ''}` : 'no completed samples yet') +
     kpi('QC pass rate', sum.qcRate === null ? '—' : Math.round(sum.qcRate * 100) + '<span class="ov-unit"> %</span>',
-        sum.qcN ? `${sum.qcPassed} of ${sum.qcN} with results passed every check` : 'no carbon results entered yet', rateTone);
+        sum.qcN ? `${sum.qcPassed} of ${sum.qcN} with results passed every check` : 'no carbon results entered yet', rateTone) +
+    `</div>`;
+  document.getElementById('ov-charts').innerHTML = renderOverviewCharts(samples, sum);
 
   // Work in progress by step
   const stages = STATUS_STAGES.filter(st => st.id !== 'done');
@@ -2593,7 +3100,7 @@ function renderDashboard() {
 /* ══════════════════════════════════════
    LAB REPORT — printable, branded, all samples with results
 ══════════════════════════════════════ */
-const LOGO_SVG = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><path d="M4.5 8.5c2.5-1.6 5-1.6 7.5 0s5 1.6 7.5 0"/><path d="M4.5 13h15"/><path d="M4.5 17.5h9"/><circle cx="17.6" cy="17.5" r="1.4" fill="#fff" stroke="none"/></svg>`;
+const LOGO_SVG = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><path d="M9.5 5.5 8.5 3M12 5.5V2.5M14.5 5.5l1-2.5"/><rect x="7" y="5.5" width="10" height="16" rx="1.8"/><path d="M7 10.5h10M7 15.5h10"/><path d="M7 7.3c0-1 .8-1.8 1.8-1.8h6.4c1 0 1.8.8 1.8 1.8v3.2H7Z" fill="#fff" stroke="none"/><circle cx="10" cy="13" r=".7" fill="#fff" stroke="none"/><circle cx="13.6" cy="18.4" r=".7" fill="#fff" stroke="none"/></svg>`;
 
 function buildLabReportHTML(samples) {
   const sum = labSummary(samples);
@@ -2625,15 +3132,15 @@ function buildLabReportHTML(samples) {
   body { font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #14171b; font-size: 11px; line-height: 1.45; margin: 0; padding: 24px; }
   .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
   .num { text-align: right; font-variant-numeric: tabular-nums; }
-  header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0a6c86; padding-bottom: 12px; margin-bottom: 16px; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1f5a3f; padding-bottom: 12px; margin-bottom: 16px; }
   .brand { display: flex; gap: 10px; align-items: center; }
-  .mark { width: 36px; height: 36px; border-radius: 7px; background: #0a6c86; display: grid; place-items: center; }
+  .mark { width: 36px; height: 36px; border-radius: 7px; background: #1f5a3f; display: grid; place-items: center; }
   .brand-name { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
   .brand-sub { color: #4a5260; font-size: 11px; }
   .doc { text-align: right; }
   .doc-title { font-size: 14px; font-weight: 600; }
   .doc-meta { color: #4a5260; }
-  h2 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #0a6c86; margin: 18px 0 8px; }
+  h2 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #1f5a3f; margin: 18px 0 8px; }
   .kpis { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #d9dde3; border-radius: 6px; }
   .kpis div { padding: 8px 10px; border-left: 1px solid #d9dde3; }
   .kpis div:first-child { border-left: none; }
@@ -2654,7 +3161,7 @@ function buildLabReportHTML(samples) {
   .sign div { border-top: 1px solid #14171b; padding-top: 4px; color: #4a5260; font-size: 10px; }
   footer { margin-top: 20px; padding-top: 8px; border-top: 1px solid #d9dde3; color: #747d8a; font-size: 9.5px; display: flex; justify-content: space-between; }
   .toolbar { position: sticky; top: 0; background: #f5f6f8; border: 1px solid #d9dde3; border-radius: 6px; padding: 8px 10px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
-  .toolbar button { font: inherit; font-weight: 600; background: #0a6c86; color: #fff; border: 0; border-radius: 5px; padding: 6px 12px; cursor: pointer; }
+  .toolbar button { font: inherit; font-weight: 600; background: #1f5a3f; color: #fff; border: 0; border-radius: 5px; padding: 6px 12px; cursor: pointer; }
   @media print { .toolbar { display: none; } body { padding: 0; } }
 </style></head><body>
 <div class="toolbar"><span>Use Print, then "Save as PDF" for a PDF copy.</span><button onclick="window.print()">Print</button></div>
@@ -4495,7 +5002,7 @@ function importBackup(input) {
       if (!data.samples) { toast('⚠ Invalid backup file'); return; }
       if (!confirm(`Restore ${data.samples.length} samples? This will overwrite all current data.`)) return;
       _cache = data.samples;
-      localStorage.setItem(LS_KEY, JSON.stringify({ samples: _cache }));
+      lsWrite({ samples: _cache });
       // Push all restored samples to Supabase
       toast('Uploading to cloud…');
       for (const s of _cache) { await saveToSupabase(s); }
@@ -4693,6 +5200,7 @@ function initTheme() {
 ══════════════════════════════════════ */
 initTheme();
 applyBrand();
+applyDemoChrome();
 
 // Show loading state while fetching from Supabase
 document.getElementById('dashboard-recent').innerHTML = `
@@ -4703,6 +5211,7 @@ document.getElementById('dashboard-recent').innerHTML = `
   </div>`;
 
 loadFromSupabase().then(() => {
+  renderHome();
   renderDashboard();
   startRealtimeSync();
 });
