@@ -4,46 +4,49 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>SOC Fractionation Tracker</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ══════════════════════════════════════
    CSS VARIABLES — Soil Science Palette
 ══════════════════════════════════════ */
 :root {
-  --bg:           #131009;
-  --bg2:          #1c1710;
-  --bg3:          #241e14;
-  --surface:      rgba(255,255,255,0.045);
-  --surface2:     rgba(255,255,255,0.07);
+  --bg:           #0e1013;
+  --bg2:          #16191d;
+  --bg3:          #1d2126;
+  --surface:      rgba(255,255,255,0.035);
+  --surface2:     rgba(255,255,255,0.065);
   --border:       rgba(255,255,255,0.08);
-  --border2:      rgba(255,255,255,0.13);
+  --border2:      rgba(255,255,255,0.14);
 
-  --gold:         #c9963a;
-  --gold-lt:      #ddb55a;
-  --gold-dim:     rgba(201,150,58,0.15);
-  --green:        #7faa5e;
-  --green-lt:     #9ec47e;
-  --green-dim:    rgba(127,170,94,0.15);
-  --clay:         #b06840;
-  --clay-dim:     rgba(176,104,64,0.15);
-  --slate:        #6a8fa8;
-  --slate-dim:    rgba(106,143,168,0.15);
-  --mauve:        #9a7db8;
-  --mauve-dim:    rgba(154,125,184,0.15);
-  --red:          #c05050;
-  --red-dim:      rgba(192,80,80,0.15);
+  /* One soil-toned accent. The other colors mark status only. */
+  --gold:         #c8875a;
+  --gold-lt:      #d99c70;
+  --gold-dim:     rgba(200,135,90,0.14);
+  --green:        #5fae7b;
+  --green-lt:     #7cc394;
+  --green-dim:    rgba(95,174,123,0.14);
+  --clay:         #c9a24a;
+  --clay-dim:     rgba(201,162,74,0.14);
+  --slate:        #6b9bc8;
+  --slate-dim:    rgba(107,155,200,0.14);
+  --mauve:        #9a8cc9;
+  --mauve-dim:    rgba(154,140,201,0.14);
+  --red:          #e0605c;
+  --red-dim:      rgba(224,96,92,0.14);
 
-  --text:         #e8dcc8;
-  --text-mid:     #b8a898;
-  --text-dim:     #7a6e60;
+  --text:         #e7e9ec;
+  --text-mid:     #a9b0b9;
+  --text-dim:     #7a828d;
 
-  --font-display: 'DM Serif Display', Georgia, serif;
-  --font-body:    'DM Sans', system-ui, sans-serif;
-  --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+  --font-display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  --radius:       10px;
-  --radius-lg:    14px;
-  --shadow:       0 4px 24px rgba(0,0,0,0.4);
+  --radius:       6px;
+  --radius-lg:    8px;
+  --shadow:       0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.25);
 
   /* Type scale */
   --text-xs:   0.75rem;
@@ -60,47 +63,41 @@
    LIGHT MODE OVERRIDES
 ══════════════════════════════════════ */
 [data-theme="light"] {
-  --bg:           #f5f0e8;
-  --bg2:          #ede6d8;
-  --bg3:          #e4dbc8;
-  --surface:      rgba(0,0,0,0.04);
-  --surface2:     rgba(0,0,0,0.07);
-  --border:       rgba(0,0,0,0.1);
-  --border2:      rgba(0,0,0,0.16);
+  --bg:           #f5f6f8;
+  --bg2:          #ffffff;
+  --bg3:          #eceef2;
+  --surface:      #ffffff;
+  --surface2:     #f1f3f6;
+  --border:       rgba(15,23,42,0.09);
+  --border2:      rgba(15,23,42,0.16);
 
-  --gold:         #a8731a;
-  --gold-lt:      #8a5e10;
-  --gold-dim:     rgba(168,115,26,0.12);
-  --green:        #4a7a2e;
-  --green-lt:     #3a6220;
-  --green-dim:    rgba(74,122,46,0.12);
-  --clay:         #8a4820;
-  --clay-dim:     rgba(138,72,32,0.12);
-  --slate:        #3a6880;
-  --slate-dim:    rgba(58,104,128,0.12);
-  --mauve:        #6a4e90;
-  --mauve-dim:    rgba(106,78,144,0.12);
-  --red:          #a03030;
-  --red-dim:      rgba(160,48,48,0.1);
+  --gold:         #9c5a2e;
+  --gold-lt:      #8a4e26;
+  --gold-dim:     rgba(156,90,46,0.10);
+  --green:        #2f7d4f;
+  --green-lt:     #276a43;
+  --green-dim:    rgba(47,125,79,0.10);
+  --clay:         #94700f;
+  --clay-dim:     rgba(148,112,15,0.10);
+  --slate:        #2f6596;
+  --slate-dim:    rgba(47,101,150,0.10);
+  --mauve:        #5f4ea0;
+  --mauve-dim:    rgba(95,78,160,0.10);
+  --red:          #b8322e;
+  --red-dim:      rgba(184,50,46,0.09);
 
-  --text:         #1e1608;
-  --text-mid:     #5a4e3a;
-  --text-dim:     #8a7a60;
+  --text:         #14171b;
+  --text-mid:     #4a5260;
+  --text-dim:     #747d8a;
 
-  --shadow:       0 4px 24px rgba(0,0,0,0.12);
-}
-
-[data-theme="light"] body {
-  background-image:
-    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(176,104,64,0.07) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(100,150,70,0.05) 0%, transparent 60%);
+  --shadow:       0 1px 2px rgba(15,23,42,0.06), 0 8px 24px rgba(15,23,42,0.08);
 }
 
 [data-theme="light"] .topnav {
-  background: rgba(240,234,220,0.94);
+  background: rgba(255,255,255,0.92);
 }
 
-[data-theme="light"] select option { background: #ede6d8; }
+[data-theme="light"] select option { background: var(--bg2); }
 
 /* Theme toggle button */
 .theme-toggle {
@@ -126,9 +123,6 @@ html { height: 100%; }
 body {
   min-height: 100vh;
   background: var(--bg);
-  background-image:
-    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(176,104,64,0.08) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(127,170,94,0.06) 0%, transparent 60%);
   font-family: var(--font-body);
   color: var(--text);
   font-size: 16px;
@@ -151,7 +145,7 @@ input, select, textarea {
   transition: border-color 0.2s;
 }
 input:focus, select:focus, textarea:focus { border-color: var(--gold); }
-select option { background: #1c1710; }
+select option { background: var(--bg2); }
 label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-mid); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.4rem; }
 
 /* ══════════════════════════════════════
@@ -167,7 +161,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
    TOP NAV
 ══════════════════════════════════════ */
 .topnav {
-  background: rgba(19,16,9,0.92);
+  background: rgba(14,16,19,0.9);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -287,10 +281,10 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
 .btn-ghost:hover { background: var(--surface2); color: var(--text); }
 .btn-danger {
   background: var(--red-dim);
-  border: 1px solid rgba(192,80,80,0.3);
+  border: 1px solid color-mix(in srgb, var(--red) 30%, transparent);
   color: var(--red);
 }
-.btn-danger:hover { background: rgba(192,80,80,0.25); }
+.btn-danger:hover { background: color-mix(in srgb, var(--red) 25%, transparent); }
 .btn-sm { padding: 0.38rem 0.75rem; font-size: 0.8rem; }
 
 /* ══════════════════════════════════════
@@ -312,7 +306,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
   cursor: pointer;
 }
 .pipeline-stage:hover { border-color: var(--border2); }
-.pipeline-stage.has-samples { border-color: rgba(201,150,58,0.3); }
+.pipeline-stage.has-samples { border-color: color-mix(in srgb, var(--gold) 30%, transparent); }
 .pipeline-count {
   font-family: var(--font-display);
   font-size: 1.75rem;
@@ -647,7 +641,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
   font-family: var(--font-mono);
   font-size: 0.7rem;
   background: var(--clay-dim);
-  border: 1px solid rgba(176,104,64,0.25);
+  border: 1px solid color-mix(in srgb, var(--clay) 25%, transparent);
   color: var(--clay);
   padding: 0.18rem 0.5rem;
   border-radius: 4px;
@@ -825,17 +819,17 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
 }
 .tl-warning.critical {
   background: var(--red-dim);
-  border: 1px solid rgba(192,80,80,0.3);
+  border: 1px solid color-mix(in srgb, var(--red) 30%, transparent);
   color: var(--red);
 }
 .tl-warning.caution {
   background: var(--clay-dim);
-  border: 1px solid rgba(176,104,64,0.3);
+  border: 1px solid color-mix(in srgb, var(--clay) 30%, transparent);
   color: var(--clay);
 }
 .tl-warning.info {
   background: var(--slate-dim);
-  border: 1px solid rgba(106,143,168,0.25);
+  border: 1px solid color-mix(in srgb, var(--slate) 25%, transparent);
   color: var(--slate);
 }
 .tl-warning-icon { font-size: 1rem; flex-shrink: 0; margin-top: 0.05rem; }
@@ -1033,7 +1027,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
   min-height: 80px;
 }
 .week-day.today-col {
-  border-color: rgba(201,150,58,0.4);
+  border-color: color-mix(in srgb, var(--gold) 40%, transparent);
   background: var(--gold-dim);
 }
 .week-day-name {
@@ -1066,7 +1060,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
 /* tl-view-btn active state */
 .tl-view-btn.active {
   background: var(--gold-dim);
-  border-color: rgba(201,150,58,0.4);
+  border-color: color-mix(in srgb, var(--gold) 40%, transparent);
   color: var(--gold-lt);
 }
 
@@ -1298,19 +1292,19 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
 .today-sample-actions { display: flex; gap: 0.4rem; flex-shrink: 0; }
 .btn-pause {
   background: var(--clay-dim);
-  border: 1px solid rgba(176,104,64,0.3);
+  border: 1px solid color-mix(in srgb, var(--clay) 30%, transparent);
   color: var(--clay);
 }
-.btn-pause:hover { background: rgba(176,104,64,0.25); }
+.btn-pause:hover { background: color-mix(in srgb, var(--clay) 25%, transparent); }
 .btn-resume {
   background: var(--green-dim);
-  border: 1px solid rgba(127,170,94,0.3);
+  border: 1px solid color-mix(in srgb, var(--green) 30%, transparent);
   color: var(--green);
 }
-.btn-resume:hover { background: rgba(127,170,94,0.25); }
+.btn-resume:hover { background: color-mix(in srgb, var(--green) 25%, transparent); }
 .paused-banner {
   background: var(--clay-dim);
-  border-bottom: 1px solid rgba(176,104,64,0.2);
+  border-bottom: 1px solid color-mix(in srgb, var(--clay) 20%, transparent);
   padding: 0.4rem 1rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -1496,9 +1490,160 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
   .fraction-row { grid-template-columns: repeat(2, 1fr); }
   .tl-stats { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ══════════════════════════════════════
+   UI REFRESH — look only (screen; print styles above are unchanged)
+══════════════════════════════════════ */
+@media screen {
+  body { line-height: 1.55; font-feature-settings: 'cv11', 'ss01'; }
+
+  /* Icons */
+  .i { width: 1em; height: 1em; flex-shrink: 0; fill: none; stroke: currentColor;
+       stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.125em; }
+  .btn .i { font-size: 1.05em; }
+
+  /* Forms */
+  label { text-transform: none; letter-spacing: 0; font-size: 0.8rem; font-weight: 500; }
+  input, select, textarea { border-radius: var(--radius); background: var(--bg2); }
+  input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-dim); }
+
+  /* Header: brand left, plain-text tabs, sync status and theme on the right */
+  .topnav { height: 56px; gap: 1.5rem; justify-content: flex-start; }
+  .nav-brand { gap: 0.65rem; flex-shrink: 0; }
+  .nav-logo { width: 30px; height: 30px; border-radius: var(--radius); background: var(--gold);
+              color: var(--bg); display: grid; place-items: center; font-size: 1rem; }
+  .nav-title { font-family: var(--font-body); font-weight: 600; font-size: 0.95rem;
+               color: var(--text); letter-spacing: -0.01em; line-height: 1.2; }
+  .nav-sub { font-family: var(--font-body); text-transform: none; letter-spacing: 0;
+             font-size: 0.72rem; margin-top: 0.1rem; }
+  .nav-tabs { gap: 0.15rem; }
+  .nav-tab { font-family: var(--font-body); text-transform: none; letter-spacing: 0;
+             font-size: 0.875rem; font-weight: 500; color: var(--text-mid);
+             padding: 0.4rem 0.75rem; border-radius: var(--radius); white-space: nowrap; }
+  .nav-tab:hover { background: var(--surface2); color: var(--text); }
+  .nav-tab.active { background: var(--surface2); color: var(--text); box-shadow: inset 0 -2px 0 var(--gold); }
+  .nav-actions { margin-left: auto; display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
+  .nav-sync { font-size: 0.75rem; color: var(--text-dim); white-space: nowrap; }
+  .theme-toggle { width: 32px; height: 32px; border-radius: var(--radius); margin-left: 0; }
+
+  /* Layout */
+  .main { max-width: 1280px; }
+  .view { animation-duration: 0.2s; }
+  .page-header { margin-bottom: 1.5rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--border); }
+  .page-title { font-family: var(--font-body); font-weight: 600; font-size: 1.5rem;
+                color: var(--text); letter-spacing: -0.02em; line-height: 1.25; }
+  .page-sub { font-size: 0.875rem; }
+  .section-label { font-family: var(--font-body); font-weight: 600; letter-spacing: 0.06em; font-size: 0.7rem; }
+
+  /* Buttons */
+  .btn { font-family: var(--font-body); letter-spacing: 0; border-radius: var(--radius);
+         padding: 0.5rem 0.9rem; font-weight: 500; line-height: 1.3; }
+  .btn-primary { font-weight: 600; color: #fff; }
+  [data-theme="dark"] .btn-primary, :root:not([data-theme]) .btn-primary { color: #1a1410; }
+  .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.8rem; }
+
+  /* Cards: flat, thin border, small radius */
+  .pipeline { gap: 0.6rem; }
+  .pipeline-stage { padding: 0.85rem 0.75rem; text-align: left; background: var(--surface); }
+  .pipeline-count { font-family: var(--font-body); font-weight: 600; font-size: 1.6rem;
+                    color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .pipeline-label { font-family: var(--font-body); text-transform: none; letter-spacing: 0;
+                    font-size: 0.78rem; color: var(--text-mid); }
+  .pipeline-dot { margin: 0.45rem 0 0; }
+  .fraction-card { padding: 0.85rem 0.9rem; }
+  .fraction-abbr { font-family: var(--font-body); font-weight: 600; letter-spacing: 0; font-size: 0.85rem; }
+
+  .modal { box-shadow: var(--shadow); }
+  .modal-title { font-weight: 600; font-size: 1.1rem; letter-spacing: -0.01em; }
+  .detail-name { font-weight: 600; letter-spacing: -0.02em; }
+  .detail-id { font-family: var(--font-mono); text-transform: none; letter-spacing: 0; }
+  .detail-back { font-family: var(--font-body); text-transform: none; letter-spacing: 0; font-size: 0.85rem; }
+  .detail-stat-label, .tl-stat-label, .exp-summary-label, .bottleneck-title,
+  .week-day-name, .today-part-divider, .reagent-section-title {
+    font-family: var(--font-body); font-weight: 600; letter-spacing: 0.05em;
+  }
+  .tl-stat-val, .exp-summary-val, .week-day-num {
+    font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--text);
+  }
+  .tl-warning-icon { display: flex; font-size: 1.05rem; }
+  .toast { border-radius: var(--radius); box-shadow: var(--shadow); font-family: var(--font-body); }
+
+  .empty-icon { font-size: 1.9rem; color: var(--text-dim); margin-bottom: 0.6rem; display: flex; justify-content: center; }
+  .exp-empty-icon { font-size: 1.6rem; display: flex; justify-content: center; }
+  .exp-export-icon { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; color: var(--text-mid);
+                     min-width: 46px; text-align: center; padding: 0.35rem 0.4rem;
+                     border: 1px solid var(--border2); border-radius: var(--radius); }
+
+  /* Sample list */
+  .samples-grid { display: flex; flex-direction: column; gap: 0.5rem; }
+  .sample-head { display: none; }
+  .sample-card { border-radius: var(--radius-lg); }
+  .sample-id { color: var(--text); }
+  .sample-status-badge { font-family: var(--font-body); text-transform: none; letter-spacing: 0;
+                         border-radius: 4px; font-size: 0.75rem; padding: 0.2rem 0.55rem; }
+  .progress-pct { font-variant-numeric: tabular-nums; }
+}
+
+/* Desktop: full width, dashboard grid, sample list as a table */
+@media screen and (min-width: 1024px) {
+  .main { padding: 2rem 2.5rem 5rem; }
+  .pipeline { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .fraction-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+  .samples-grid { gap: 0; border: 1px solid var(--border); border-radius: var(--radius-lg);
+                  background: var(--surface); overflow: hidden; }
+  .samples-grid .sample-card { border: none; border-radius: 0; border-top: 1px solid var(--border);
+                               background: transparent; padding: 0.7rem 1rem; }
+  .samples-grid .sample-card:hover { background: var(--surface2); }
+  .sample-head { display: flex; align-items: center; gap: 1rem; padding: 0.55rem 1rem;
+                 font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+                 color: var(--text-dim); background: var(--surface2); }
+  .sample-head .sample-id { font-family: var(--font-body); font-size: 0.7rem; color: var(--text-dim); font-weight: 600; }
+  .sample-head .sample-head-status { width: 120px; }
+  .samples-grid .sample-card > div:nth-child(3) { width: 120px; }
+  .sample-head .sample-progress { width: 90px; }
+  .samples-grid .sample-progress { width: 90px; }
+}
+
+/* Phones and tablets: tabs scroll under the brand row, text stays visible */
+@media screen and (max-width: 1023px) {
+  .topnav { flex-wrap: wrap; height: auto; padding-top: 0.55rem; row-gap: 0.35rem; }
+  .nav-tabs { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none;
+              margin: 0 -1rem; padding: 0 1rem 0.45rem; }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tabs .nav-tab span { display: inline; }
+  .nav-tab { padding: 0.38rem 0.7rem; font-size: 0.85rem; }
+}
+@media screen and (max-width: 767px) {
+  .topnav { height: auto; }
+  .page-title { font-size: 1.3rem; }
+  .nav-sync { font-size: 0.7rem; }
+}
 </style>
 </head>
 <body>
+
+<!-- ══════ ICONS (inline SVG sprite) ══════ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.6 18.9A1.4 1.4 0 0 0 5.8 21h12.4a1.4 1.4 0 0 0 1.2-2.1L14 9V3"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-8"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-octagon" viewBox="0 0 24 24"><path d="M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+</svg>
 
 <!-- ══════ TOAST ══════ -->
 <div class="toast" id="toast"></div>
@@ -1544,7 +1689,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
     </div>
     <div class="form-actions">
       <button class="btn btn-ghost" onclick="closeAddModal()">Cancel</button>
-      <button class="btn btn-primary" id="addModal-btn" onclick="submitSampleModal()">➕ Add Sample</button>
+      <button class="btn btn-primary" id="addModal-btn" onclick="submitSampleModal()">Add Sample</button>
     </div>
   </div>
 </div>
@@ -1555,23 +1700,23 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
   <!-- NAV -->
   <nav class="topnav">
     <div class="nav-brand">
-      <span class="nav-logo">🌱</span>
+      <span class="nav-logo"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></span>
       <div>
         <div class="nav-title">SOC Tracker</div>
         <div class="nav-sub">Fractionation Lab · UNL IANR</div>
       </div>
     </div>
-    <div style="display:flex; align-items:center; gap:0.1rem;">
-      <div class="nav-tabs">
-        <button class="nav-tab active" data-view="dashboard" onclick="showView('dashboard', this)">📊 <span>Dash</span></button>
-        <button class="nav-tab" data-view="today" onclick="showView('today', this)">📅 <span>Today</span></button>
-        <button class="nav-tab" data-view="timeline" onclick="showView('timeline', this)">📈 <span>Timeline</span></button>
-        <button class="nav-tab" data-view="samples" onclick="showView('samples', this)">🧪 <span>Samples</span></button>
-        <button class="nav-tab" data-view="export" onclick="showView('export', this)">💾 <span>Export</span></button>
-        <button class="nav-tab" data-view="protocol" onclick="showView('protocol', this)">📋 <span>Protocol</span></button>
-      </div>
-      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle light/dark mode">🌙</button>
-      <span id="sync-status" style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-dim);margin-left:0.5rem;white-space:nowrap;">☁ Connecting…</span>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-view="dashboard" onclick="showView('dashboard', this)"><span>Dashboard</span></button>
+      <button class="nav-tab" data-view="today" onclick="showView('today', this)"><span>Today</span></button>
+      <button class="nav-tab" data-view="timeline" onclick="showView('timeline', this)"><span>Timeline</span></button>
+      <button class="nav-tab" data-view="samples" onclick="showView('samples', this)"><span>Samples</span></button>
+      <button class="nav-tab" data-view="export" onclick="showView('export', this)"><span>Export</span></button>
+      <button class="nav-tab" data-view="protocol" onclick="showView('protocol', this)"><span>Protocol</span></button>
+    </div>
+    <div class="nav-actions">
+      <span id="sync-status" class="nav-sync">☁ Connecting…</span>
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle light/dark mode" aria-label="Toggle light/dark mode"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
     </div>
   </nav>
 
@@ -1585,7 +1730,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
           <div class="page-title">Lab Dashboard</div>
           <div class="page-sub">SOC Sequential Fractionation — 5 fractions, 29 steps</div>
         </div>
-        <button class="btn btn-primary" onclick="openAddModal()">➕ New Sample</button>
+        <button class="btn btn-primary" onclick="openAddModal()"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> New Sample</button>
       </div>
 
       <p class="section-label">Status Pipeline</p>
@@ -1593,27 +1738,27 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
 
       <p class="section-label">Fractions</p>
       <div class="fraction-row">
-        <div class="fraction-card" style="border-color:rgba(201,150,58,0.3)">
+        <div class="fraction-card" style="border-color:color-mix(in srgb, var(--gold) 30%, transparent)">
           <div class="fraction-abbr" style="color:var(--gold)">Dry FPOM</div>
           <div class="fraction-name">Free Particulate OM (dry)</div>
           <div class="fraction-cut">&gt;53 μm · electrostatic</div>
         </div>
-        <div class="fraction-card" style="border-color:rgba(127,170,94,0.3)">
+        <div class="fraction-card" style="border-color:color-mix(in srgb, var(--green) 30%, transparent)">
           <div class="fraction-abbr" style="color:var(--green)">Wet FPOM</div>
           <div class="fraction-name">Free Particulate OM (wet)</div>
           <div class="fraction-cut">&gt;53 μm · wet-sieve</div>
         </div>
-        <div class="fraction-card" style="border-color:rgba(106,143,168,0.3)">
+        <div class="fraction-card" style="border-color:color-mix(in srgb, var(--slate) 30%, transparent)">
           <div class="fraction-abbr" style="color:var(--slate)">DOM</div>
           <div class="fraction-name">Dissolved Organic Matter</div>
           <div class="fraction-cut">&lt;0.45 μm · 0.45μm filter</div>
         </div>
-        <div class="fraction-card" style="border-color:rgba(176,104,64,0.3)">
+        <div class="fraction-card" style="border-color:color-mix(in srgb, var(--clay) 30%, transparent)">
           <div class="fraction-abbr" style="color:var(--clay)">OPOM</div>
           <div class="fraction-name">Occluded POM</div>
           <div class="fraction-cut">&gt;20 μm · sonication</div>
         </div>
-        <div class="fraction-card" style="border-color:rgba(154,125,184,0.3)">
+        <div class="fraction-card" style="border-color:color-mix(in srgb, var(--mauve) 30%, transparent)">
           <div class="fraction-abbr" style="color:var(--mauve)">MAOM</div>
           <div class="fraction-name">Mineral-Associated OM</div>
           <div class="fraction-cut">&lt;20 μm · sonication</div>
@@ -1635,8 +1780,8 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
           <div class="page-sub" id="today-sub">Active samples needing attention</div>
         </div>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-          <button class="btn btn-ghost" onclick="openReagentCalc()">⚗️ Reagents</button>
-          <button class="btn btn-ghost" onclick="printToday()">🖨️ Print</button>
+          <button class="btn btn-ghost" onclick="openReagentCalc()"><svg class="i" aria-hidden="true"><use href="#i-flask"/></svg> Reagents</button>
+          <button class="btn btn-ghost" onclick="printToday()"><svg class="i" aria-hidden="true"><use href="#i-printer"/></svg> Print</button>
         </div>
       </div>
       <div id="today-content"></div>
@@ -1646,7 +1791,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
     <div class="modal-overlay" id="reagentModal">
       <div class="modal" style="max-width:520px;">
         <div class="modal-header">
-          <span class="modal-title">⚗️ Reagent Calculator</span>
+          <span class="modal-title">Reagent Calculator</span>
           <button class="modal-close" onclick="closeReagentCalc()">×</button>
         </div>
         <div class="form-row" style="margin-bottom:1.2rem;">
@@ -1663,7 +1808,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
         <div id="reagent-table"></div>
         <div class="form-actions">
           <button class="btn btn-ghost" onclick="closeReagentCalc()">Close</button>
-          <button class="btn btn-primary" onclick="printReagents()">🖨️ Print</button>
+          <button class="btn btn-primary" onclick="printReagents()"><svg class="i" aria-hidden="true"><use href="#i-printer"/></svg> Print</button>
         </div>
       </div>
     </div>
@@ -1723,14 +1868,14 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
       <div class="exp-section">
         <div class="exp-section-header">
           <div>
-            <div class="exp-section-title">📊 Throughput Chart</div>
+            <div class="exp-section-title">Throughput Chart</div>
             <div class="exp-section-sub">Samples completed per week over time</div>
           </div>
         </div>
         <div class="exp-card" id="exp-throughput-wrap">
           <canvas id="exp-throughput-chart" height="160"></canvas>
           <div id="exp-throughput-empty" style="display:none" class="exp-empty">
-            <div>📉</div><div>No completed samples yet</div>
+            <div class="exp-empty-icon"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></div><div>No completed samples yet</div>
           </div>
         </div>
       </div>
@@ -1739,14 +1884,14 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
       <div class="exp-section">
         <div class="exp-section-header">
           <div>
-            <div class="exp-section-title">📁 Data Export</div>
+            <div class="exp-section-title">Data Export</div>
             <div class="exp-section-sub">Download your lab data for analysis</div>
           </div>
         </div>
         <div class="exp-export-grid">
 
           <div class="exp-export-card">
-            <div class="exp-export-icon">📄</div>
+            <div class="exp-export-icon">CSV</div>
             <div class="exp-export-info">
               <div class="exp-export-name">CSV — All Samples</div>
               <div class="exp-export-desc">One row per sample. ID, label, weight, dates, status, step completion counts, DOM volume. Opens in Excel / R / Python.</div>
@@ -1755,7 +1900,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
           </div>
 
           <div class="exp-export-card">
-            <div class="exp-export-icon">🧪</div>
+            <div class="exp-export-icon">CSV</div>
             <div class="exp-export-info">
               <div class="exp-export-name">CSV — Carbon Results</div>
               <div class="exp-export-desc">One row per sample and fraction: inputs, replicate carbon values, g C/kg soil and Mg C/ha. This is the input for the QC pipeline in qc/soc_qc.py.</div>
@@ -1764,7 +1909,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
           </div>
 
           <div class="exp-export-card">
-            <div class="exp-export-icon">🐍</div>
+            <div class="exp-export-icon">JSON</div>
             <div class="exp-export-info">
               <div class="exp-export-name">JSON — Full Dataset</div>
               <div class="exp-export-desc">Complete structured data including per-step timestamps and notes. Use directly in Python soil carbon scripts.</div>
@@ -1773,7 +1918,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
           </div>
 
           <div class="exp-export-card">
-            <div class="exp-export-icon">📋</div>
+            <div class="exp-export-icon">CSV</div>
             <div class="exp-export-info">
               <div class="exp-export-name">CSV — Step Log</div>
               <div class="exp-export-desc">One row per completed step with timestamps. Useful for time-motion analysis of your fractionation workflow.</div>
@@ -1782,7 +1927,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
           </div>
 
           <div class="exp-export-card">
-            <div class="exp-export-icon">💾</div>
+            <div class="exp-export-icon">JSON</div>
             <div class="exp-export-info">
               <div class="exp-export-name">Full Backup</div>
               <div class="exp-export-desc">Export complete localStorage data as JSON. Use this to transfer your data to a new device or restore a backup.</div>
@@ -1797,7 +1942,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
       <div class="exp-section">
         <div class="exp-section-header">
           <div>
-            <div class="exp-section-title">📥 Import / Restore</div>
+            <div class="exp-section-title">Import / Restore</div>
             <div class="exp-section-sub">Restore from a backup file</div>
           </div>
         </div>
@@ -1811,7 +1956,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
       <div class="exp-section">
         <div class="exp-section-header">
           <div>
-            <div class="exp-section-title">🖨️ Per-Sample Lab Reports</div>
+            <div class="exp-section-title">Per-Sample Lab Reports</div>
             <div class="exp-section-sub">Printable protocol log with timestamps</div>
           </div>
           <button class="btn btn-ghost btn-sm" onclick="printAllReports()">Print all</button>
@@ -1831,7 +1976,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
         <div id="report-modal-body"></div>
         <div class="form-actions" style="margin-top:1rem;">
           <button class="btn btn-ghost" onclick="closeReportModal()">Close</button>
-          <button class="btn btn-primary" onclick="window.print()">🖨️ Print</button>
+          <button class="btn btn-primary" onclick="window.print()"><svg class="i" aria-hidden="true"><use href="#i-printer"/></svg> Print</button>
         </div>
       </div>
     </div>
@@ -1843,7 +1988,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
           <div class="page-title">Samples</div>
           <div class="page-sub" id="samples-count-label">All samples</div>
         </div>
-        <button class="btn btn-primary" onclick="openAddModal()">➕ New Sample</button>
+        <button class="btn btn-primary" onclick="openAddModal()"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> New Sample</button>
       </div>
       <div id="samples-list"></div>
     </div>
@@ -1866,7 +2011,7 @@ label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-m
       <!-- PDF Viewer -->
       <div class="pdf-viewer-section">
         <div class="pdf-viewer-header" onclick="togglePdfViewer()">
-          <span style="font-size:1rem">📄</span>
+          <span style="font-size:1.1rem;color:var(--text-mid);display:flex"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg></span>
           <div style="flex:1">
             <div style="font-size:0.92rem;font-weight:600">Full Protocol PDF — Airori 2026</div>
             <div style="font-size:0.75rem;color:var(--text-dim);margin-top:0.1rem">SOC_Fractionation_Protocol.pdf · click to expand</div>
@@ -1989,14 +2134,14 @@ const PARTS = [
 ];
 
 const STATUS_STAGES = [
-  { id:'received',      label:'Received',      color:'var(--text-dim)',  dot:'#7a6e60' },
-  { id:'partI',         label:'Part I',         color:'var(--gold)',      dot:'#c9963a' },
-  { id:'partIIA',       label:'Part II-A',      color:'var(--green)',     dot:'#7faa5e' },
-  { id:'partIIB',       label:'Part II-B',      color:'var(--slate)',     dot:'#6a8fa8' },
-  { id:'partIII',       label:'Part III',       color:'var(--clay)',      dot:'#b06840' },
-  { id:'freezeDrying',  label:'Freeze\nDrying', color:'var(--mauve)',     dot:'#9a7db8' },
-  { id:'analysis',      label:'Analysis',       color:'var(--green-lt)',  dot:'#9ec47e' },
-  { id:'done',          label:'Done',           color:'var(--gold-lt)',   dot:'#ddb55a' },
+  { id:'received',      label:'Received',      color:'var(--text-dim)',  dot:'var(--text-dim)' },
+  { id:'partI',         label:'Part I',         color:'var(--gold)',      dot:'var(--gold)' },
+  { id:'partIIA',       label:'Part II-A',      color:'var(--green)',     dot:'var(--green)' },
+  { id:'partIIB',       label:'Part II-B',      color:'var(--slate)',     dot:'var(--slate)' },
+  { id:'partIII',       label:'Part III',       color:'var(--clay)',      dot:'var(--clay)' },
+  { id:'freezeDrying',  label:'Freeze\nDrying', color:'var(--mauve)',     dot:'var(--mauve)' },
+  { id:'analysis',      label:'Analysis',       color:'var(--green-lt)',  dot:'var(--green-lt)' },
+  { id:'done',          label:'Done',           color:'var(--gold-lt)',   dot:'var(--gold-lt)' },
 ];
 
 /* ══════════════════════════════════════
@@ -2132,7 +2277,7 @@ function startRealtimeSync() {
             ['INSERT','UPDATE','DELETE'].includes(msg.payload?.type)) {
           await loadFromSupabase();
           renderView(currentView);   // refresh current view
-          toast('🔄 Data updated from another device');
+          toast('Data updated from another device');
         }
       } catch(_) {}
     };
@@ -2269,7 +2414,7 @@ function renderDashboard() {
   document.getElementById('dashboard-recent').innerHTML = recent.length
     ? renderSampleCards(recent)
     : `<div class="empty-state">
-        <div class="empty-icon">🌿</div>
+        <div class="empty-icon"><svg class="i" aria-hidden="true"><use href="#i-inbox"/></svg></div>
         <div class="empty-title">No samples yet</div>
         <div class="empty-sub">Add your first sample to begin tracking</div>
        </div>`;
@@ -2297,7 +2442,7 @@ function renderSamples() {
   document.getElementById('samples-list').innerHTML = samples.length
     ? renderSampleCards(samples)
     : `<div class="empty-state">
-        <div class="empty-icon">🧪</div>
+        <div class="empty-icon"><svg class="i" aria-hidden="true"><use href="#i-inbox"/></svg></div>
         <div class="empty-title">No samples here</div>
         <div class="empty-sub">Use "New Sample" to add one</div>
        </div>`;
@@ -2315,7 +2460,11 @@ function getProgress(sample) {
 }
 
 function renderSampleCards(samples) {
-  return samples.map(sample => {
+  return `<div class="samples-grid">
+    <div class="sample-head" aria-hidden="true">
+      <div class="sample-id">Sample</div><div class="sample-info">Label</div>
+      <div class="sample-head-status">Status</div><div class="sample-progress">Progress</div>
+    </div>` + samples.map(sample => {
     const stage = STATUS_STAGES.find(s => s.id === sample.status) || STATUS_STAGES[0];
     const prog = getProgress(sample);
     return `
@@ -2327,7 +2476,7 @@ function renderSampleCards(samples) {
         </div>
         <div>
           <span class="sample-status-badge"
-            style="background:${stage.color}22; color:${stage.color}; border:1px solid ${stage.color}33">
+            style="background:color-mix(in srgb, ${stage.color} 14%, transparent); color:${stage.color}; border:1px solid color-mix(in srgb, ${stage.color} 30%, transparent)">
             ${stage.label.replace('\n', ' ')}
           </span>
         </div>
@@ -2336,7 +2485,7 @@ function renderSampleCards(samples) {
           <div class="progress-pct">${prog.pct}%</div>
         </div>
       </div>`;
-  }).join('');
+  }).join('') + `</div>`;
 }
 
 /* ══════════════════════════════════════
@@ -2361,7 +2510,7 @@ function renderDetail() {
           <div class="detail-id">${escHtml(sample.id)}</div>
           <div class="detail-name">${escHtml(sample.label)}</div>
         </div>
-        <button class="btn btn-ghost btn-sm" onclick="openEditModal('${sample.id}')">✏️ Edit</button>
+        <button class="btn btn-ghost btn-sm" onclick="openEditModal('${sample.id}')"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg> Edit</button>
       </div>
       <div class="detail-stats">
         <div>
@@ -2439,7 +2588,7 @@ function renderDetail() {
                   }).join('')}
                   <div>
                     <button class="toggle-note-btn" onclick="toggleNote(this)">
-                      ${state.note ? '📝 Note' : '+ add note'}
+                      ${state.note ? 'Note' : '+ add note'}
                     </button>
                     <div class="step-note-wrap" ${state.note ? '' : 'style="display:none"'}>
                       <textarea class="step-note" rows="2"
@@ -2460,7 +2609,7 @@ function renderDetail() {
   // Danger zone
   html += `
     <div style="margin-top:2rem; padding-top:1rem; border-top:1px solid var(--border);">
-      <button class="btn btn-danger btn-sm" onclick="confirmDelete('${sample.id}')">🗑 Delete sample</button>
+      <button class="btn btn-danger btn-sm" onclick="confirmDelete('${sample.id}')"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg> Delete sample</button>
     </div>`;
 
   document.getElementById('detail-content').innerHTML = html;
@@ -2638,7 +2787,7 @@ function toggleStep(sampleId, partId, stepN) {
     sample.completedAt = new Date().toISOString();
     sample.status = 'done';
     saveSample(sample);
-    toast('🎉 All steps complete — sample marked Done!');
+    toast('All steps complete — sample marked Done');
   }
 }
 
@@ -2652,7 +2801,7 @@ function toggleNote(btn) {
   const wrap = btn.nextElementSibling;
   const visible = wrap.style.display !== 'none';
   wrap.style.display = visible ? 'none' : 'block';
-  btn.textContent = visible ? '+ add note' : '📝 Note';
+  btn.textContent = visible ? '+ add note' : 'Note';
 }
 
 function saveStepNote(sampleId, partId, stepN, value) {
@@ -2730,7 +2879,7 @@ let _editingId = null; // null = adding new, string = editing existing
 function openAddModal() {
   _editingId = null;
   document.getElementById('addModal-title').textContent = 'Add Sample';
-  document.getElementById('addModal-btn').textContent = '➕ Add Sample';
+  document.getElementById('addModal-btn').textContent = 'Add Sample';
   document.getElementById('inp-id').disabled = false;
   document.getElementById('inp-date').value = new Date().toISOString().split('T')[0];
   document.getElementById('addModal').classList.add('open');
@@ -2741,7 +2890,7 @@ function openEditModal(sampleId) {
   if (!s) return;
   _editingId = sampleId;
   document.getElementById('addModal-title').textContent = 'Edit Sample';
-  document.getElementById('addModal-btn').textContent = '💾 Save Changes';
+  document.getElementById('addModal-btn').textContent = 'Save Changes';
   // Pre-fill all fields
   document.getElementById('inp-id').value    = s.id;
   document.getElementById('inp-id').disabled = true; // ID cannot change
@@ -2875,10 +3024,10 @@ document.getElementById('reportModal').addEventListener('click', function(e) {
 
 // Part definitions for Gantt (step counts, colors)
 const GANTT_PARTS = [
-  { id:'I',   label:'I',   steps:7,  color:'var(--gold)',  hex:'#c9963a' },
-  { id:'IIA', label:'II-A',steps:6,  color:'var(--green)', hex:'#7faa5e' },
-  { id:'IIB', label:'II-B',steps:7,  color:'var(--slate)', hex:'#6a8fa8' },
-  { id:'III', label:'III', steps:9,  color:'var(--clay)',  hex:'#b06840' },
+  { id:'I',   label:'I',   steps:7,  color:'var(--gold)',  hex:'var(--gold)' },
+  { id:'IIA', label:'II-A',steps:6,  color:'var(--green)', hex:'var(--green)' },
+  { id:'IIB', label:'II-B',steps:7,  color:'var(--slate)', hex:'var(--slate)' },
+  { id:'III', label:'III', steps:9,  color:'var(--clay)',  hex:'var(--clay)' },
 ];
 const TOTAL_STEPS = 29;
 
@@ -3007,7 +3156,7 @@ function renderTimelineStats(samples) {
       <div class="tl-stat-sub">${etaDays ? 'estimated at current rate' : 'check more steps'}</div>
     </div>
     ${domWarnings > 0 ? `
-    <div class="tl-stat-card" style="border-color:rgba(192,80,80,0.35)">
+    <div class="tl-stat-card" style="border-color:color-mix(in srgb, var(--red) 35%, transparent)">
       <div class="tl-stat-val" style="color:var(--red)">${domWarnings}</div>
       <div class="tl-stat-label">DOM deadlines</div>
       <div class="tl-stat-sub">within 7 days</div>
@@ -3026,13 +3175,13 @@ function renderTimelineWarnings(samples) {
     if (dw) {
       const d = Math.ceil(dw.daysLeft);
       if (d <= 0) {
-        html += warning('critical', '🚨', `DOM storage overdue — ${escHtml(sample.id)}`,
+        html += warning('critical', 'octagon', `DOM storage overdue — ${escHtml(sample.id)}`,
           `DOM was extracted >14 days ago. Freeze-dry immediately or discard.`);
       } else if (d <= 3) {
-        html += warning('critical', '⚠️', `DOM storage deadline in ${d} day${d!==1?'s':''} — ${escHtml(sample.id)}`,
+        html += warning('critical', 'alert', `DOM storage deadline in ${d} day${d!==1?'s':''} — ${escHtml(sample.id)}`,
           `Refrigerate ≤2 weeks or freeze-dry. Deadline: ${dw.deadline.toLocaleDateString()}`);
       } else if (d <= 7) {
-        html += warning('caution', '⏰', `DOM storage deadline in ${d} days — ${escHtml(sample.id)}`,
+        html += warning('caution', 'clock', `DOM storage deadline in ${d} days — ${escHtml(sample.id)}`,
           `Plan freeze-dry before ${dw.deadline.toLocaleDateString()}`);
       }
     }
@@ -3041,7 +3190,7 @@ function renderTimelineWarnings(samples) {
     const prog = getProgress(sample);
     const age = daysSinceReceived(sample);
     if (prog.done === 0 && age > 3) {
-      html += warning('info', '📌', `${escHtml(sample.id)} has not been started`,
+      html += warning('info', 'info', `${escHtml(sample.id)} has not been started`,
         `Received ${Math.floor(age)} days ago — no steps completed yet.`);
     }
 
@@ -3049,7 +3198,7 @@ function renderTimelineWarnings(samples) {
     if (sample.paused && sample.pausedAt) {
       const pausedHrs = (Date.now() - new Date(sample.pausedAt).getTime()) / 3600000;
       if (pausedHrs > 24) {
-        html += warning('caution', '⏸', `${escHtml(sample.id)} paused for ${Math.floor(pausedHrs/24)} day(s)`,
+        html += warning('caution', 'pause', `${escHtml(sample.id)} paused for ${Math.floor(pausedHrs/24)} day(s)`,
           `Remember to resume when you return to the lab.`);
       }
     }
@@ -3068,7 +3217,7 @@ function renderTimelineWarnings(samples) {
     const bottleneckId = Object.keys(pending).find(k => pending[k] === maxPending);
     const gp = GANTT_PARTS.find(g => g.id === bottleneckId);
     if (gp) {
-      html += warning('info', '🔎', `Bottleneck: Part ${gp.label} (${gp.id === 'IIA' ? 'Wet FPOM' : gp.id === 'IIB' ? 'DOM' : gp.id === 'III' ? 'OPOM+MAOM' : 'Dry FPOM'})`,
+      html += warning('info', 'search', `Bottleneck: Part ${gp.label} (${gp.id === 'IIA' ? 'Wet FPOM' : gp.id === 'IIB' ? 'DOM' : gp.id === 'III' ? 'OPOM+MAOM' : 'Dry FPOM'})`,
         `${maxPending} pending steps across ${active.length} samples — most work concentrated here.`);
     }
   }
@@ -3095,9 +3244,14 @@ function renderTimelineWarnings(samples) {
   document.getElementById('tl-warnings').innerHTML = html;
 }
 
+// Inline SVG icon from the sprite at the top of <body>
+function uiIcon(name) {
+  return `<svg class="i" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+}
+
 function warning(type, icon, title, sub) {
   return `<div class="tl-warning ${type}">
-    <span class="tl-warning-icon">${icon}</span>
+    <span class="tl-warning-icon">${uiIcon(icon)}</span>
     <div class="tl-warning-text">
       <div class="tl-warning-title">${title}</div>
       <div class="tl-warning-sub">${sub}</div>
@@ -3109,7 +3263,7 @@ function warning(type, icon, title, sub) {
 function renderGantt(samples) {
   if (!samples.length) {
     document.getElementById('tl-gantt').innerHTML = `<div class="empty-state">
-      <div class="empty-icon">📊</div>
+      <div class="empty-icon"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></div>
       <div class="empty-title">No samples yet</div>
     </div>`;
     return;
@@ -3356,7 +3510,7 @@ function renderToday() {
   if (!all.length) {
     document.getElementById('today-content').innerHTML = `
       <div class="empty-state">
-        <div class="empty-icon">✅</div>
+        <div class="empty-icon"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></div>
         <div class="empty-title">Nothing active today</div>
         <div class="empty-sub">Add samples and set their status to see them here</div>
       </div>`;
@@ -3387,7 +3541,7 @@ function renderToday() {
     html += `<div class="today-sample-header">
       <span class="today-sample-id">${escHtml(sample.id)}</span>
       <span class="today-sample-label">${escHtml(sample.label)}</span>
-      <span class="sample-status-badge" style="background:${stage.color}22;color:${stage.color};border:1px solid ${stage.color}33">
+      <span class="sample-status-badge" style="background:color-mix(in srgb, ${stage.color} 14%, transparent);color:${stage.color};border:1px solid color-mix(in srgb, ${stage.color} 30%, transparent)">
         ${stage.label.replace('\n',' ')}
       </span>
       <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-dim)">${prog.pct}%</span>
@@ -3449,7 +3603,7 @@ function renderToday() {
     });
 
     if (!hasAnyPending) {
-      html += `<div class="today-all-done">🎉 All 29 steps complete — ready for freeze drying</div>`;
+      html += `<div class="today-all-done">✓ All 29 steps complete — ready for freeze drying</div>`;
     }
 
     html += `</div></div>`;
@@ -3665,9 +3819,9 @@ function renderThroughputChart(samples) {
   ctx.scale(dpr, dpr);
 
   const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-  const colBar      = isDark ? '#c9963a' : '#a8731a';
-  const colBarDone  = isDark ? '#7faa5e' : '#4a7a2e';
-  const colText     = isDark ? '#7a6e60' : '#8a7a60';
+  const colBar      = isDark ? '#c8875a' : '#9c5a2e';
+  const colBarDone  = isDark ? '#5fae7b' : '#2f7d4f';
+  const colText     = isDark ? '#7a828d' : '#747d8a';
   const colGrid     = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.07)';
 
   const pad = { top:10, right:10, bottom:36, left:28 };
@@ -3756,7 +3910,7 @@ function getISOWeekLabel(date) {
 /* ── Per-sample report list ── */
 function renderSampleReportList(samples) {
   if (!samples.length) {
-    document.getElementById('exp-sample-reports').innerHTML = `<div class="exp-empty"><div>🧪</div><div>No samples yet</div></div>`;
+    document.getElementById('exp-sample-reports').innerHTML = `<div class="exp-empty"><div class="exp-empty-icon"><svg class="i" aria-hidden="true"><use href="#i-inbox"/></svg></div><div>No samples yet</div></div>`;
     return;
   }
   document.getElementById('exp-sample-reports').innerHTML = samples.map(s => {
@@ -3768,7 +3922,7 @@ function renderSampleReportList(samples) {
       <span class="exp-report-meta" style="color:${stage.color}">${stage.label.replace('\n',' ')}</span>
       <span class="exp-report-meta">${prog.done}/${prog.total}</span>
       <button class="btn btn-ghost btn-sm" onclick="openReport('${s.id}')">View</button>
-      <button class="btn btn-ghost btn-sm" onclick="openReportAndPrint('${s.id}')">🖨️</button>
+      <button class="btn btn-ghost btn-sm" onclick="openReportAndPrint('${s.id}')" title="Print report" aria-label="Print report"><svg class="i" aria-hidden="true"><use href="#i-printer"/></svg></button>
     </div>`;
   }).join('');
 }
@@ -4125,7 +4279,7 @@ function toggleTheme() {
   const isLight = html.getAttribute('data-theme') === 'light';
   const next = isLight ? 'dark' : 'light';
   html.setAttribute('data-theme', next);
-  document.getElementById('themeToggle').textContent = next === 'light' ? '🌙' : '☀️';
+  document.getElementById('themeToggle').innerHTML = uiIcon(next === 'light' ? 'moon' : 'sun');
   localStorage.setItem('soc_theme', next);
 }
 
@@ -4133,7 +4287,7 @@ function initTheme() {
   const saved = localStorage.getItem('soc_theme') || 'dark';
   document.documentElement.setAttribute('data-theme', saved);
   const btn = document.getElementById('themeToggle');
-  if (btn) btn.textContent = saved === 'light' ? '🌙' : '☀️';
+  if (btn) btn.innerHTML = uiIcon(saved === 'light' ? 'moon' : 'sun');
 }
 
 /* ══════════════════════════════════════
@@ -4145,8 +4299,8 @@ initTheme();
 document.getElementById('dashboard-recent').innerHTML = `
   <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;
     padding:4rem 1rem;gap:1rem;color:var(--text-dim);">
-    <div style="font-size:2rem">🌱</div>
-    <div style="font-family:var(--font-mono);font-size:0.85rem">Loading lab data…</div>
+    <div style="font-size:2rem;color:var(--gold)"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></div>
+    <div style="font-size:0.875rem">Loading lab data…</div>
   </div>`;
 
 loadFromSupabase().then(() => {
